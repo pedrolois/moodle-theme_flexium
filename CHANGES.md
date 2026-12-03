@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.3 (2026-12-03)
+
+- Multi-language content (and the other text filters) in every text typed in the theme's editors (#2):
+  - home page: every section text, item lists included (features, steps, testimonials, FAQ, logos), and the HTML of
+    the text section;
+  - footer: titles, texts, links, contact details and copyright;
+  - catalogue: banner title and text, quick filter names and filter group names;
+  - course cards and catalogue filters: tags and keyword custom field values.
+
+  Plain texts follow Moodle's rule for strings such as course names: filtered when "Filter all strings" is on and
+  the filter applies to "Content and headings". The HTML of the home page text section is filtered as content. In
+  edit mode the editors show the saved texts, language tags included, so they can be changed.
+- Fixed: an "&" in a FAQ answer of the home page showed as "&amp;".
+
 ## 1.0.2 (2026-11-06)
 
 - Every source file carries the Moodle licence header, including the built JavaScript files (js/esm/build) and the

@@ -150,6 +150,67 @@ class home {
     }
 
     /**
+     * The page as visitors see it: its texts run through the filters (e.g. multi-language content).
+     *
+     * The editor keeps the saved texts (get_page()), so the language tags stay editable.
+     *
+     * @param array $page see self::get_page()
+     * @return array
+     */
+    public static function format(array $page): array {
+        $definitions = fields::definitions();
+        foreach ($page['sections'] as $index => $section) {
+            $page['sections'][$index]['settings'] = self::format_settings(
+                $section['settings'],
+                $definitions[$section['type']] ?? []
+            );
+        }
+        return $page;
+    }
+
+    /**
+     * Run the filters on the texts of saved settings (also used by the footer builder).
+     *
+     * Plain texts are strings (format_string: filtered as course names, see "Filter all strings"); the HTML of
+     * the text section is content (format_text: always filtered). Site context: these are site-wide settings.
+     *
+     * @param array $settings saved settings of a section or block
+     * @param array $fields their field definitions (fields::definitions())
+     * @return array
+     */
+    public static function format_settings(array $settings, array $fields): array {
+        $context = \core\context\system::instance();
+        foreach ($fields as $field) {
+            $key = $field['key'];
+            $value = $settings[$key] ?? null;
+            if ($field['type'] === 'items' && is_array($value)) {
+                foreach ($value as $index => $item) {
+                    if (is_array($item)) {
+                        $settings[$key][$index] = self::format_settings($item, $field['fields'] ?? []);
+                    }
+                }
+                continue;
+            }
+            $istext = in_array($field['type'], ['text', 'textarea'], true) && $key !== 'email';
+            if (!$istext || !is_string($value) || $value === '') {
+                continue;
+            }
+            if ($key === 'html') {
+                $settings[$key] = format_text($value, FORMAT_HTML, ['context' => $context]);
+                continue;
+            }
+            // Shown by React, which escapes it: no escaping here (an "&" would show as "&amp;").
+            $text = format_string($value, true, ['context' => $context, 'escape' => false]);
+            if (in_array($key, self::HTML_KEYS, true)) {
+                // Saved as cleaned HTML (FAQ answers) but shown as plain text: no entities left.
+                $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            }
+            $settings[$key] = $text;
+        }
+        return $settings;
+    }
+
+    /**
      * Data of the dynamic sections: categories, site figures and news. Visible to visitors (what any visitor of the
      * site home may see).
      *

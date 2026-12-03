@@ -55,6 +55,7 @@ class course_renderer extends \core_course_renderer {
             true
         );
 
+        $editor = self::editor_props();
         $perpage = (int) get_config('theme_flexium', 'perpage');
         $props = [
             'perpage' => in_array($perpage, catalog::PERPAGE_OPTIONS, true) ? $perpage : catalog::PERPAGE_OPTIONS[0],
@@ -66,8 +67,8 @@ class course_renderer extends \core_course_renderer {
                 'label' => get_string('sort_' . $sort, 'theme_flexium'),
             ], catalog::SORTS),
             'strings' => self::catalog_strings(),
-            'editor' => self::editor_props(),
-            'features' => features::get_all(),
+            'editor' => $editor,
+            'features' => $editor ? features::get_all() : features::format(features::get_all()),
             'loggedin' => isloggedin() && !isguestuser(),
             // Remembered by the catalogue (user preferences; visitors use the browser storage).
             'savedgroups' => (string) get_user_preferences('theme_flexium_catalog_groups', ''),
@@ -114,7 +115,7 @@ class course_renderer extends \core_course_renderer {
 
         $editing = $this->page->user_is_editing() && has_capability('moodle/site:config', \core\context\system::instance());
         $props = [
-            'page' => home::get_page(),
+            'page' => $editing ? home::get_page() : home::format(home::get_page()),
             // Moodle's own site home content, for the "Moodle content" section.
             'sitecontent' => parent::frontpage(),
             'sitename' => format_string($SITE->fullname, true, ['escape' => false]),

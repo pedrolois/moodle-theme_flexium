@@ -63,6 +63,27 @@ class footer {
     }
 
     /**
+     * The footer as visitors see it: its texts run through the filters (e.g. multi-language content).
+     *
+     * The editor keeps the saved texts (get_layout()), so the language tags stay editable.
+     *
+     * @param array $layout see self::get_layout()
+     * @return array
+     */
+    public static function format(array $layout): array {
+        $definitions = fields::definitions();
+        $blocks = fn(array $list): array => array_map(fn($block) => ['settings' => home::format_settings(
+            $block['settings'],
+            $definitions[$block['type']] ?? []
+        )] + $block, $list);
+        foreach ($layout['columns'] as $index => $column) {
+            $layout['columns'][$index]['blocks'] = $blocks($column['blocks']);
+        }
+        $layout['bottom'] = $blocks($layout['bottom']);
+        return $layout;
+    }
+
+    /**
      * Save the footer.
      *
      * @param array $layout

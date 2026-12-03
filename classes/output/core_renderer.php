@@ -125,7 +125,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
             $strings['network_' . $network] = get_string('network_' . $network, 'theme_flexium');
         }
         $html = \core\output\html_writer::react_component('@moodle/lms/theme_flexium/footer/SiteFooter', [
-            'layout' => $footer::get_layout(),
+            'layout' => $editing ? $footer::get_layout() : $footer::format($footer::get_layout()),
             'data' => $footer::get_data(),
             'networks' => $footer::NETWORKS,
             'palette' => \theme_flexium\local\catalog\features::palette_images(),
