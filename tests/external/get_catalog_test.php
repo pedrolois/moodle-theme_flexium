@@ -314,4 +314,34 @@ final class get_catalog_test extends \advanced_testcase {
         $this->assertSame([], $result['selected']);
         $this->assertSame(3, $result['total']);
     }
+
+    /**
+     * A filter group name typed in the filters editor reaches visitors through the filters (multi-language content).
+     */
+    public function test_group_label_filtered(): void {
+        $this->resetAfterTest();
+        filter_set_global_state('multilang', TEXTFILTER_ON);
+        filter_set_applies_to_strings('multilang', true);
+        set_config('filterall', 1);
+        \filter_manager::reset_caches();
+        $this->create_courses();
+        set_config('catalogfilters', json_encode([['source' => filter_config::SOURCE_CATEGORY, 'expanded' => true,
+            'label' => $this->ml('Areas', 'Áreas')]]), 'theme_flexium');
+        $this->purge();
+        $this->setUser($this->getDataGenerator()->create_user());
+
+        $groups = array_column($this->query()['groups'], 'label', 'source');
+        $this->assertSame('Areas', $groups[filter_config::SOURCE_CATEGORY]);
+    }
+
+    /**
+     * Multi-language content (Multi-Language Content filter), English and Spanish.
+     *
+     * @param string $en
+     * @param string $es
+     * @return string
+     */
+    private function ml(string $en, string $es): string {
+        return '<span lang="en" class="multilang">' . $en . '</span><span lang="es" class="multilang">' . $es . '</span>';
+    }
 }

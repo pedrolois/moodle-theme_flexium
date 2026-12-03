@@ -195,4 +195,45 @@ final class footer_test extends \advanced_testcase {
         $this->expectException(\moodle_exception::class);
         footer::save(['columns' => $columns]);
     }
+
+    /**
+     * Visitors get the footer texts through the filters (multi-language content), links included; the email address
+     * and URLs are left alone.
+     */
+    public function test_format(): void {
+        $this->resetAfterTest();
+        filter_set_global_state('multilang', TEXTFILTER_ON);
+        filter_set_applies_to_strings('multilang', true);
+        set_config('filterall', 1);
+        \filter_manager::reset_caches();
+        $layout = footer::clean(['columns' => [['id' => 'c1', 'blocks' => [
+            ['id' => 'l', 'type' => 'links', 'settings' => ['title' => $this->ml('Explore', 'Explorar'),
+                'items' => [['name' => $this->ml('Catalogue', 'Catálogo'), 'url' => 'https://example.com/']]]],
+            ['id' => 'm', 'type' => 'contact', 'settings' => ['email' => 'a@example.com',
+                'address' => $this->ml('Main street', 'Calle mayor')]],
+        ]]], 'bottom' => [['id' => 'r', 'type' => 'copyright', 'settings' => [
+            'text' => '© {year} ' . $this->ml('Rights', 'Derechos'),
+        ]]]]);
+        $formatted = footer::format($layout);
+
+        $blocks = $this->blocks_by_type($formatted);
+        $this->assertSame('Explore', $blocks['links']['settings']['title']);
+        $this->assertSame('Catalogue', $blocks['links']['settings']['items'][0]['name']);
+        $this->assertSame('https://example.com/', $blocks['links']['settings']['items'][0]['url']);
+        $this->assertSame('a@example.com', $blocks['contact']['settings']['email']);
+        $this->assertSame('Main street', $blocks['contact']['settings']['address']);
+        $this->assertSame('© {year} Rights', $blocks['copyright']['settings']['text']);
+        $this->assertSame(['id' => 'l', 'type' => 'links'], array_intersect_key($blocks['links'], ['id' => 0, 'type' => 0]));
+    }
+
+    /**
+     * Multi-language content (Multi-Language Content filter), English and Spanish.
+     *
+     * @param string $en
+     * @param string $es
+     * @return string
+     */
+    private function ml(string $en, string $es): string {
+        return '<span lang="en" class="multilang">' . $en . '</span><span lang="es" class="multilang">' . $es . '</span>';
+    }
 }

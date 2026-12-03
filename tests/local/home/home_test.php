@@ -135,4 +135,48 @@ final class home_test extends \advanced_testcase {
         $this->assertSame(3, $categories['Languages']['coursecount']);
         $this->assertSame(2, $data['stats']['courses']);
     }
+
+    /**
+     * Visitors get the texts through the filters (multi-language content), item lists included; the editor keeps the
+     * saved texts, and URLs and other settings are left alone.
+     */
+    public function test_format(): void {
+        $this->resetAfterTest();
+        filter_set_global_state('multilang', TEXTFILTER_ON);
+        filter_set_applies_to_strings('multilang', true);
+        set_config('filterall', 1);
+        \filter_manager::reset_caches();
+        $page = ['template' => 'x', 'sections' => [
+            ['id' => 'a', 'type' => 'hero', 'settings' => ['title' => $this->ml('Welcome', 'Bienvenida'),
+                'buttonurl' => 'https://example.com/?a=1&b=2', 'align' => 'center']],
+            ['id' => 'b', 'type' => 'faq', 'settings' => ['items' => [
+                ['question' => $this->ml('Why?', '¿Por qué?'), 'answer' => 'A & B'],
+            ]]],
+            ['id' => 'c', 'type' => 'text', 'settings' => ['html' => '<p>' . $this->ml('Hello', 'Hola') . '</p>']],
+        ]];
+        $formatted = home::format(home::clean($page));
+
+        $this->assertSame('Welcome', $formatted['sections'][0]['settings']['title']);
+        $this->assertSame('https://example.com/?a=1&b=2', $formatted['sections'][0]['settings']['buttonurl']);
+        $this->assertSame('center', $formatted['sections'][0]['settings']['align']);
+        $this->assertSame('Why?', $formatted['sections'][1]['settings']['items'][0]['question']);
+        $this->assertSame('A & B', $formatted['sections'][1]['settings']['items'][0]['answer']);
+        $this->assertStringContainsString('Hello', $formatted['sections'][2]['settings']['html']);
+        $this->assertStringNotContainsString('Hola', $formatted['sections'][2]['settings']['html']);
+
+        // The saved page keeps the language tags for the editor.
+        home::save($page);
+        $this->assertStringContainsString('multilang', home::get_page()['sections'][0]['settings']['title']);
+    }
+
+    /**
+     * Multi-language content (Multi-Language Content filter), English and Spanish.
+     *
+     * @param string $en
+     * @param string $es
+     * @return string
+     */
+    private function ml(string $en, string $es): string {
+        return '<span lang="en" class="multilang">' . $en . '</span><span lang="es" class="multilang">' . $es . '</span>';
+    }
 }

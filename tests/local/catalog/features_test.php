@@ -310,4 +310,36 @@ final class features_test extends \advanced_testcase {
         $this->assertSame($url, features::default_course_image(8));
         $this->assertSame($url, features::palette_images()['custom']);
     }
+
+    /**
+     * Visitors get the banner and quick filter names through the filters (multi-language content).
+     */
+    public function test_format(): void {
+        $this->resetAfterTest();
+        filter_set_global_state('multilang', TEXTFILTER_ON);
+        filter_set_applies_to_strings('multilang', true);
+        set_config('filterall', 1);
+        \filter_manager::reset_caches();
+        $values = features::get_all();
+        $values['bannertitle'] = $this->ml('Our courses', 'Nuestros cursos');
+        $values['bannertext'] = '';
+        $values['quicklabels'] = json_encode(['new' => $this->ml('Just added', 'Recién añadidos')]);
+
+        $formatted = features::format($values);
+        $this->assertSame('Our courses', $formatted['bannertitle']);
+        $this->assertSame('', $formatted['bannertext']);
+        $this->assertSame(['new' => 'Just added'], json_decode($formatted['quicklabels'], true));
+        $this->assertSame($values['banner'], $formatted['banner']);
+    }
+
+    /**
+     * Multi-language content (Multi-Language Content filter), English and Spanish.
+     *
+     * @param string $en
+     * @param string $es
+     * @return string
+     */
+    private function ml(string $en, string $es): string {
+        return '<span lang="en" class="multilang">' . $en . '</span><span lang="es" class="multilang">' . $es . '</span>';
+    }
 }

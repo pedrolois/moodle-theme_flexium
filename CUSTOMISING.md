@@ -160,6 +160,23 @@ pages.
 - Choose whether the footer and the top navigation bar follow the same margins.
 - Small screens always keep the normal margins.
 
+## Several languages
+
+Every text typed in the home page, footer and catalogue editors goes through Moodle's filters, so multi-language
+content works there as in course names, e.g. with the *Multi-Language Content* filter:
+
+```html
+<span lang="en" class="multilang">Our courses</span><span lang="es" class="multilang">Nuestros cursos</span>
+```
+
+1. In *Site administration > Plugins > Filters > Manage filters*, turn the filter on and set it to apply to
+   *Content and headings*.
+2. Short texts (titles, buttons, links, names) are filtered like course names: turn on *Filter all strings*
+   (*Site administration > Plugins > Filters > Common filter settings*). The HTML of the home page *Text* section is
+   content: filtered whenever the filter is on.
+
+Visitors see their language; in edit mode the editors show the texts as saved, language tags included.
+
 ## Theme settings (*Site administration > Appearance > Themes > Flexium*)
 
 - **Branding.**

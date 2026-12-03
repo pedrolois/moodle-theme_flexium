@@ -183,6 +183,30 @@ class features {
     }
 
     /**
+     * The features as visitors see them: the texts typed in the catalogue editor (banner, quick filter names) run
+     * through the filters (e.g. multi-language content). The editor keeps the saved texts (get_all()).
+     *
+     * @param array $values see self::get_all()
+     * @return array
+     */
+    public static function format(array $values): array {
+        $options = ['context' => \core\context\system::instance(), 'escape' => false];
+        foreach (['bannertitle', 'bannertext'] as $key) {
+            if (($values[$key] ?? '') !== '') {
+                $values[$key] = format_string($values[$key], true, $options);
+            }
+        }
+        $labels = json_decode((string) ($values['quicklabels'] ?? ''), true);
+        if (is_array($labels)) {
+            $values['quicklabels'] = json_encode(array_map(
+                fn($label) => format_string((string) $label, true, $options),
+                $labels
+            ));
+        }
+        return $values;
+    }
+
+    /**
      * Whether the current visitor can reach a course page (the course, or Moodle's enrolment page when not enrolled):
      * logged in (guests too), or the site lets visitors in as guests (automatic guest login or the guest login button).
      * Anonymous visitors of other sites are sent to the login page instead.

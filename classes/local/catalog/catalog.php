@@ -480,10 +480,14 @@ class catalog {
         }
         $ids = array_keys($data['courses']);
 
-        $addvalue = function (int $courseid, string $source, string $value) use (&$data, &$text): void {
+        // Values stay as saved (selection keys); what is shown (badges, filter options) and searched runs through the
+        // filters, as tags and keywords may hold multi-language content. Cached per language.
+        $system = \core\context\system::instance();
+        $addvalue = function (int $courseid, string $source, string $value) use (&$data, &$text, $system): void {
+            $label = format_string($value, true, ['context' => $system, 'escape' => false]);
             $data['values'][$courseid][$source][] = $value;
-            $data['labels'][$source][$value] = $value;
-            $text[$courseid][] = $value;
+            $data['labels'][$source][$value] = $label;
+            $text[$courseid][] = $label;
         };
 
         foreach (\core_tag_tag::get_items_tags('core', 'course', $ids) as $courseid => $tags) {
@@ -677,7 +681,10 @@ class catalog {
         return [
             'source' => $source,
             'type' => $this->sources[$source]['type'],
-            'label' => ($item['label'] ?? '') !== '' ? $item['label'] : $this->sources[$source]['label'],
+            // A name typed in the filters editor runs through the filters (e.g. multi-language content).
+            'label' => ($item['label'] ?? '') !== ''
+                ? format_string($item['label'], true, ['context' => \core\context\system::instance(), 'escape' => false])
+                : $this->sources[$source]['label'],
             'expanded' => $item['expanded'] || !empty($selected),
             'options' => $options,
         ];
