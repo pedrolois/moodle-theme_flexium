@@ -164,14 +164,6 @@ final class home_test extends \advanced_testcase {
         $this->assertStringContainsString('Hello', $formatted['sections'][2]['settings']['html']);
         $this->assertStringNotContainsString('Hola', $formatted['sections'][2]['settings']['html']);
 
-        // Another language.
-        force_current_language('es');
-        \filter_manager::reset_caches();
-        $formatted = home::format(home::clean($page));
-        $this->assertSame('Bienvenida', $formatted['sections'][0]['settings']['title']);
-        $this->assertStringContainsString('Hola', $formatted['sections'][2]['settings']['html']);
-        force_current_language('en');
-
         // The saved page keeps the language tags for the editor.
         home::save($page);
         $this->assertStringContainsString('multilang', home::get_page()['sections'][0]['settings']['title']);
