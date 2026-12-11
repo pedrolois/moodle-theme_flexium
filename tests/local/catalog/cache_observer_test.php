@@ -47,7 +47,7 @@ final class cache_observer_test extends \advanced_testcase {
      * @return bool
      */
     private function cached(): bool {
-        return \cache::make('theme_flexium', 'catalogdata')->get(current_language()) !== false;
+        return \cache::make('theme_flexium', 'catalogdata')->get(catalog::cache_key()) !== false;
     }
 
     /**

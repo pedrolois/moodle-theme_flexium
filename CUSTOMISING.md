@@ -177,6 +177,10 @@ content works there as in course names, e.g. with the *Multi-Language Content* f
 
 Visitors see their language; in edit mode the editors show the texts as saved, language tags included.
 
+Course cards (catalogue and home page) follow the same rules as the rest of Moodle: course full and short names and
+category names are short texts (both settings above), the course summary is content. Course contacts are people's
+names, shown as they are. Changing these filter settings shows in the catalogue at once, without purging caches.
+
 ## Theme settings (*Site administration > Appearance > Themes > Flexium*)
 
 - **Branding.**

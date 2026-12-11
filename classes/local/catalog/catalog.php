@@ -425,13 +425,33 @@ class catalog {
      */
     public static function get_course_data(): array {
         $cache = \cache::make('theme_flexium', 'catalogdata');
-        $key = current_language();
+        $key = self::cache_key();
         $data = $cache->get($key);
         if ($data === false) {
             $data = self::build_course_data();
             $cache->set($key, $data);
         }
         return $data;
+    }
+
+    /**
+     * Key of the cached course data: the language, and the filter settings the names and summaries were formatted
+     * with ("Filter all strings", the filters applied to headings, the site-wide state of each filter).
+     *
+     * Changing those settings fires no event to purge the cache: with them in the key, turning on the
+     * Multi-Language Content filter for course names shows in the next catalogue request.
+     *
+     * @return string
+     */
+    public static function cache_key(): string {
+        global $CFG;
+
+        $states = [];
+        foreach (filter_get_global_states() as $filter => $state) {
+            $states[] = $filter . ':' . (int) $state->active;
+        }
+        $settings = [(int) !empty($CFG->filterall), (string) ($CFG->stringfilters ?? ''), implode(',', $states)];
+        return current_language() . '_' . substr(md5(implode('|', $settings)), 0, 12);
     }
 
     /**
