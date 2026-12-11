@@ -63,6 +63,11 @@ h6,
 .flexium-catalog__drawerfilters {
     padding: 0 .25rem 1rem;
 
+    // Edit mode: room to scroll the filter editor above the floating wands (small screens keep them over the drawer).
+    body.editing & {
+        padding-bottom: 8rem;
+    }
+
     .flexium-filtergroup:first-of-type {
         border-top: 0;
     }
@@ -3689,6 +3694,16 @@ body.pagelayout-frontpage:has(.flexium-home) {
     left: auto;
     max-height: calc(100vh - 6rem);
     overflow-y: auto;
+}
+
+// With the left drawer open (catalogue filters), the wands and their panels move to its right so they do not cover it.
+@include media-breakpoint-up(md) {
+    body:has(#page.drawers.show-drawer-left) {
+        .flexium-marginswand:not(.flexium-marginswand--helpbutton),
+        .flexium-marginspanel:not(.flexium-marginspanel--navbar):not(.flexium-marginspanel--helpbutton) {
+            left: calc(#{$drawer-left-width} + 1rem);
+        }
+    }
 }
 
 // Help button wand: on the left of Moodle's "?" footer button; its panel opens above them, on the right.
