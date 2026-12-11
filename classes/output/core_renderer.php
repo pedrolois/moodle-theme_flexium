@@ -124,8 +124,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
         foreach (array_keys($footer::NETWORKS) as $network) {
             $strings['network_' . $network] = get_string('network_' . $network, 'theme_flexium');
         }
+        $layout = $footer::get_layout();
         $html = \core\output\html_writer::react_component('@moodle/lms/theme_flexium/footer/SiteFooter', [
-            'layout' => $editing ? $footer::get_layout() : $footer::format($footer::get_layout()),
+            'layout' => $editing ? $layout : $footer::format($layout),
+            // Edit mode: the saved texts as visitors see them, for the preview (the editors keep the typed texts).
+            'preview' => $editing ? $footer::format($layout) : null,
             'data' => $footer::get_data(),
             'networks' => $footer::NETWORKS,
             'palette' => \theme_flexium\local\catalog\features::palette_images(),
@@ -135,7 +138,99 @@ class core_renderer extends \theme_boost\output\core_renderer {
                 'types' => $footer::TYPES,
             ] : null,
         ]);
-        return $html . ($editing ? $this->margins_wand() : '');
+        return $html . ($editing ? $this->navbar_wand() . $this->background_wand() . $this->helpbutton_wand()
+            . $this->margins_wand() : '');
+    }
+
+    /**
+     * The top bar wand, on every page while a site administrator has edit mode on: see theme_flexium/margins/NavbarWand.
+     *
+     * @return string HTML
+     */
+    protected function navbar_wand(): string {
+        $strings = [];
+        $keys = [
+            'navbar_wand', 'navbar_title', 'navbar_help', 'navbar_background', 'navbar_picturesize', 'navbar_default',
+            'navbar_text', 'navbar_contrast', 'navbar_suggest', 'navbar_picturetext', 'navbar_active', 'navbar_activehelp',
+            'navbar_activebg', 'navbar_activetext',
+            'background_colour', 'background_delete', 'background_delete_confirm', 'background_upload',
+            'background_uploaded', 'background_uploaderror', 'background_uploading', 'image_noupload',
+            'background_direction', 'background_eyedropper', 'background_format', 'background_from', 'background_gradient',
+            'background_hue', 'background_own', 'background_solid', 'background_to', 'background_themecolour',
+            'editor_save', 'editor_saving', 'editor_saved', 'editor_error', 'editor_reset', 'editor_unsaved',
+            'editor_closepanel',
+        ];
+        foreach ($keys as $key) {
+            $strings[$key] = get_string($key, 'theme_flexium', '{$a}');
+        }
+        $config = get_config('theme_flexium');
+        return \core\output\html_writer::react_component('@moodle/lms/theme_flexium/margins/NavbarWand', [
+            // Colours of the settings page in full (#rgb); others the wand cannot edit (#rrggbbaa) as they are.
+            'background' => (string) (($config->navbarbackground ?? '') ?: (\theme_flexium\local\backgrounds::clean_colour(
+                (string) ($config->navbarbg ?? '')
+            ) ?: ($config->navbarbg ?? ''))),
+            'text' => \theme_flexium\local\backgrounds::clean_colour((string) ($config->navbartext ?? ''))
+                ?: (string) ($config->navbartext ?? ''),
+            'activebg' => \theme_flexium\local\backgrounds::clean_colour((string) ($config->navbaractivebg ?? '')),
+            'activetext' => \theme_flexium\local\backgrounds::clean_colour((string) ($config->navbaractivetext ?? '')),
+            'palette' => \theme_flexium\local\catalog\features::palette_images(),
+            'upload' => \theme_flexium\local\backgrounds::upload_props(),
+            'strings' => $strings,
+        ]);
+    }
+
+    /**
+     * The help button wand, next to Moodle's "?" footer button while a site administrator has edit mode on: see
+     * theme_flexium/margins/HelpButtonWand.
+     *
+     * @return string HTML
+     */
+    protected function helpbutton_wand(): string {
+        $strings = [];
+        $keys = [
+            'helpbutton_title', 'helpbutton_help', 'helpbutton_show', 'helpbutton_background', 'helpbutton_colour',
+            'helpbutton_contrast', 'background_eyedropper', 'background_format', 'background_hue', 'background_own',
+            'background_solid', 'background_themecolour',
+            'editor_save', 'editor_saving', 'editor_saved', 'editor_error', 'editor_reset', 'editor_unsaved',
+            'editor_closepanel',
+        ];
+        foreach ($keys as $key) {
+            $strings[$key] = get_string($key, 'theme_flexium', '{$a}');
+        }
+        return \core\output\html_writer::react_component(
+            '@moodle/lms/theme_flexium/margins/HelpButtonWand',
+            \theme_flexium\local\helpbutton::get() + ['strings' => $strings]
+        );
+    }
+
+    /**
+     * The background styles wand, on every page while a site administrator has edit mode on: see
+     * theme_flexium/margins/BackgroundWand.
+     *
+     * @return string HTML
+     */
+    protected function background_wand(): string {
+        $strings = [];
+        $keys = [
+            'pagebg_title', 'pagebg_help', 'pagebg_scope', 'pagebg_scope_site', 'pagebg_scope_home',
+            'pagebg_scope_catalog', 'pagebg_default', 'pagebg_override', 'pagebg_isdefault', 'pagebg_useall',
+            'background_colour', 'background_delete', 'background_delete_confirm', 'background_help', 'background_upload',
+            'background_uploaded', 'background_uploaderror', 'background_uploading', 'image_noupload',
+            'background_direction', 'background_eyedropper', 'background_format', 'background_from', 'background_gradient',
+            'background_hue', 'background_own', 'background_solid', 'background_to',
+            'editor_save', 'editor_saving', 'editor_saved', 'editor_error', 'editor_reset', 'editor_unsaved',
+            'editor_closepanel',
+        ];
+        foreach ($keys as $key) {
+            $strings[$key] = get_string($key, 'theme_flexium', '{$a}');
+        }
+        return \core\output\html_writer::react_component('@moodle/lms/theme_flexium/margins/BackgroundWand', [
+            'backgrounds' => \theme_flexium\local\pagebackgrounds::get(),
+            'pagescope' => \theme_flexium\local\margins::page_scope($this->page),
+            'palette' => \theme_flexium\local\catalog\features::palette_images(),
+            'upload' => \theme_flexium\local\backgrounds::upload_props(),
+            'strings' => $strings,
+        ]);
     }
 
     /**

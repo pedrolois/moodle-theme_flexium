@@ -16,6 +16,8 @@
 
 namespace theme_flexium\local\home;
 
+use theme_flexium\local\backgrounds;
+
 /**
  * The home page builder: the page is a list of sections (widgets), stored as JSON in the plugin config "homepage".
  *
@@ -40,6 +42,12 @@ class home {
 
     /** @var string[] Settings holding rich text (cleaned as HTML, not as plain text). */
     private const HTML_KEYS = ['html', 'answer'];
+
+    /** Setting keys holding a colour (#rrggbb) or nothing (the theme's colour). */
+    private const COLOUR_KEYS = ['iconcolor', 'color'];
+
+    /** Setting keys that may hold a background: a default header, an uploaded picture or a colour. */
+    private const BACKGROUND_KEYS = ['style', 'palette'];
 
     /**
      * Whether the home page builder replaces Moodle's site home.
@@ -140,6 +148,16 @@ class home {
             return $value;
         }
         $value = \core_text::substr((string) $value, 0, 5000);
+        if (in_array($key, self::COLOUR_KEYS, true)) {
+            return backgrounds::clean_colour($value);
+        }
+        if (in_array($key, self::BACKGROUND_KEYS, true)) {
+            // Backgrounds share their key ("style") with plain choices (e.g. "cards"): only colours and gradients are
+            // checked here, other values are cleaned as text below and fall back to the plain colour when unknown.
+            if (str_starts_with($value, '#') || str_starts_with($value, 'grad:')) {
+                return backgrounds::clean($value, '');
+            }
+        }
         if (in_array($key, self::HTML_KEYS, true)) {
             return clean_text($value, FORMAT_HTML);
         }
@@ -179,7 +197,6 @@ class home {
      * @return array
      */
     public static function format_settings(array $settings, array $fields): array {
-        $context = \core\context\system::instance();
         foreach ($fields as $field) {
             $key = $field['key'];
             $value = $settings[$key] ?? null;
@@ -195,19 +212,33 @@ class home {
             if (!$istext || !is_string($value) || $value === '') {
                 continue;
             }
-            if ($key === 'html') {
-                $settings[$key] = format_text($value, FORMAT_HTML, ['context' => $context]);
-                continue;
-            }
-            // Shown by React, which escapes it: no escaping here (an "&" would show as "&amp;").
-            $text = format_string($value, true, ['context' => $context, 'escape' => false]);
-            if (in_array($key, self::HTML_KEYS, true)) {
-                // Saved as cleaned HTML (FAQ answers) but shown as plain text: no entities left.
-                $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-            }
-            $settings[$key] = $text;
+            $settings[$key] = self::format_value($key, $value);
         }
         return $settings;
+    }
+
+    /**
+     * Run the filters on one text of the builders, as visitors see it (see self::format_settings()).
+     *
+     * Also used for the live preview of edit mode (theme_flexium_format_texts), so the preview shows what visitors
+     * will see while the editors keep the saved text, language tags included.
+     *
+     * @param string $key the setting the text belongs to: 'html' is content, the others are strings
+     * @param string $value the saved text
+     * @return string
+     */
+    public static function format_value(string $key, string $value): string {
+        $context = \core\context\system::instance();
+        if ($key === 'html') {
+            return format_text($value, FORMAT_HTML, ['context' => $context]);
+        }
+        // Shown by React, which escapes it: no escaping here (an "&" would show as "&amp;").
+        $text = format_string($value, true, ['context' => $context, 'escape' => false]);
+        if (in_array($key, self::HTML_KEYS, true)) {
+            // Saved as cleaned HTML (FAQ answers) but shown as plain text: no entities left.
+            $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        }
+        return $text;
     }
 
     /**

@@ -114,4 +114,40 @@ final class appearance_test extends \advanced_testcase {
         $this->assertStringNotContainsString('white', $css);
         $this->assertStringContainsString('padding-left: min(32px, 12vw);', $css);
     }
+
+    /**
+     * A gradient or picture of the top bar, and the page backgrounds, are applied at runtime.
+     */
+    public function test_runtime_css_backgrounds(): void {
+        $this->resetAfterTest();
+
+        set_config('pagebackgrounds', json_encode(['home' => '#123456']), 'theme_flexium');
+        $css = appearance::get_runtime_css((object) ['navbarbackground' => 'grad:90:#000000:#ffffff']);
+        $this->assertStringContainsString(
+            '.navbar.fixed-top { background-image: linear-gradient(90deg, #000000, #ffffff) !important;',
+            $css
+        );
+        $this->assertStringContainsString('{ background-color: #123456; background-image: none; }', $css);
+
+        // Unknown values add nothing.
+        set_config('pagebackgrounds', '', 'theme_flexium');
+        $css = appearance::get_runtime_css((object) ['navbarbackground' => 'url(evil)']);
+        $this->assertStringNotContainsString('background-image', $css);
+    }
+
+    /**
+     * Selected and hovered items of the top bar: their own colours, or a tint of the text colour.
+     */
+    public function test_navbar_active_css(): void {
+        $this->assertSame('', appearance::navbar_active_css('.bar', '', '', ''));
+        $this->assertSame('', appearance::navbar_active_css('.bar', 'white', 'url(evil)', ''));
+        $this->assertStringContainsString(
+            '{ background-color: color-mix(in srgb, #ffffff 18%, transparent) !important; color: #ffffff !important; }',
+            appearance::navbar_active_css('.bar', '#ffffff', '', '')
+        );
+        $css = appearance::navbar_active_css('.bar', '#ffffff', '#000000', '#ffff00');
+        $this->assertStringStartsWith('.bar .mds-nav-pill:hover, .bar .mds-nav-pill:focus-visible,', $css);
+        $this->assertStringContainsString('.bar .mds-nav-pill--selected {', $css);
+        $this->assertStringContainsString('{ background-color: #000000 !important; color: #ffff00 !important; }', $css);
+    }
 }

@@ -35,6 +35,7 @@ import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import ActiveFilters from '@moodle/lms/theme_flexium/catalog/ActiveFilters';
 import Banner from '@moodle/lms/theme_flexium/catalog/Banner';
+import {bandBackground, usePalette} from '@moodle/lms/theme_flexium/home/Background';
 import CatalogFooter from '@moodle/lms/theme_flexium/catalog/CatalogFooter';
 import CourseCard from '@moodle/lms/theme_flexium/catalog/CourseCard';
 import DateRange from '@moodle/lms/theme_flexium/catalog/DateRange';
@@ -42,12 +43,13 @@ import EditorPanel from '@moodle/lms/theme_flexium/catalog/EditorPanel';
 import {EditSidePanel, EditZone, EditZonesProvider, ExternalZone, useEditZones, type EditZonesValue}
     from '@moodle/lms/theme_flexium/catalog/EditZones';
 import FilterGroupPanel from '@moodle/lms/theme_flexium/catalog/FilterGroupPanel';
-import QuickFilters from '@moodle/lms/theme_flexium/catalog/QuickFilters';
+import QuickFilters, {parseLabels} from '@moodle/lms/theme_flexium/catalog/QuickFilters';
 import QuickView from '@moodle/lms/theme_flexium/catalog/QuickView';
 import ResultsToolbar from '@moodle/lms/theme_flexium/catalog/ResultsToolbar';
 import SearchBox from '@moodle/lms/theme_flexium/catalog/SearchBox';
 import WidgetList from '@moodle/lms/theme_flexium/catalog/WidgetList';
 import useCatalogEditor from '@moodle/lms/theme_flexium/catalog/useCatalogEditor';
+import {formatted, seedText, usePreviewTexts} from '@moodle/lms/theme_flexium/home/preview';
 import {getCatalog, setFavourite, setPreference} from './repository';
 import type {BadgeStyle, BulkToggle, CatalogOptions, CatalogProps, CatalogQuery, CatalogResponse, Course, EditorProps,
     Features, LayoutItem, Selection, Strings} from './types';
@@ -307,6 +309,14 @@ interface QuickFiltersZoneProps {
 }
 
 /**
+ * Names of the quick filters (JSON key => name) as visitors see them.
+ *
+ * @param labels as typed
+ */
+const shownLabels = (labels: string): string => (labels ? JSON.stringify(Object.fromEntries(
+    Object.entries(parseLabels(labels)).map(([key, label]) => [key, formatted('label', String(label))]))) : labels);
+
+/**
  * The quick filters. In edit mode they have their own wand (show, hide, reorder and rename them) and stay
  * even when all are hidden, so they can be shown again.
  */
@@ -320,7 +330,7 @@ function QuickFiltersZone({features, data, selected, loggedin, quickicons, strin
             {features.quickfilters.length > 0 ? (
                 <QuickFilters keys={features.quickfilters} quick={data?.quick ?? []} selected={selected}
                     loggedin={loggedin} icons={quickicons} onToggle={onToggle} showcount={features.optioncounts}
-                    strings={strings} labels={features.quicklabels} />
+                    strings={strings} labels={editing ? shownLabels(features.quicklabels) : features.quicklabels} />
             ) : <p className="flexium-filtergroup__empty">{str(strings, 'catalog_noquickfilters')}</p>}
         </EditZone>
     );
@@ -438,11 +448,13 @@ const badgeStyleOf = (edit: ReturnType<typeof useCatalogEditor>, saved: BadgeSty
  * @param edit editor state (useCatalogEditor)
  * @param onFeatureChange
  * @param palette default header images
+ * @param onImageUploaded
+ * @param onPaletteChange
  * @param zones open zone and accordion section, with their setters
  */
 const editZonesValue = (editor: EditorProps | null, edit: ReturnType<typeof useCatalogEditor>,
         onFeatureChange: (key: string, value: string) => void, palette: Record<string, string>,
-        onImageUploaded: (url: string) => void,
+        onImageUploaded: (url: string) => void, onPaletteChange: (palette: Record<string, string>) => void,
         zones: Pick<EditZonesValue, 'active' | 'setActive' | 'focus' | 'setFocus'>): EditZonesValue | null =>
     (editor && edit.draft ? {
         editor,
@@ -454,6 +466,7 @@ const editZonesValue = (editor: EditorProps | null, edit: ReturnType<typeof useC
         onFeatureChange,
         palette,
         onImageUploaded,
+        onPaletteChange,
         ...zones,
     } : null);
 
@@ -549,8 +562,9 @@ function BannerZone({features, palette, strings, editing}: BannerZoneProps) {
     return (
         <EditZone zone="banner" className="flexium-editzone--padded">
             {features.banner ? (
-                <Banner title={features.bannertitle} text={features.bannertext} image={palette[features.bannerstyle] ?? ''}
-                    strings={strings} />
+                <Banner title={editing ? formatted('bannertitle', features.bannertitle) : features.bannertitle}
+                    text={editing ? formatted('bannertext', features.bannertext) : features.bannertext}
+                    background={bandBackground(features.bannerstyle, palette)} strings={strings} />
             ) : (
                 <div className="flexium-banner flexium-banner--off">{str(strings, 'catalog_bannertitle')}</div>
             )}
@@ -603,7 +617,19 @@ function FiltersContainer({drawer, activecount, strings, children}: FiltersConta
 
 export default function Catalog({perpage: defaultperpage, userperpage, perpageoptions, initialcategory, sorts, strings,
         editor, features: savedfeatures, loggedin, savedgroups, savedview, palette, quickicons, canedit,
-        badgestyle, toggleicons, blockicons}: CatalogProps) {
+        badgestyle, toggleicons, blockicons, previewfeatures}: CatalogProps) {
+    // Edit mode: the editors keep the typed texts, the banner and quick filters show them as visitors will.
+    useState(() => {
+        if (!previewfeatures) {
+            return;
+        }
+        seedText('bannertitle', savedfeatures.bannertitle, previewfeatures.bannertitle);
+        seedText('bannertext', savedfeatures.bannertext, previewfeatures.bannertext);
+        const shown = parseLabels(previewfeatures.quicklabels);
+        Object.entries(parseLabels(savedfeatures.quicklabels))
+            .forEach(([key, label]) => seedText('label', label, shown[key]));
+    });
+    usePreviewTexts();
     const [query, setQuery] = useState<CatalogQuery>(() => readQueryFromUrl(initialcategory, savedfeatures.defaultsort));
     // Bumped after the editor saves, to reload the catalogue with the new layout.
     const [reload, setReload] = useState(0);
@@ -617,7 +643,7 @@ export default function Catalog({perpage: defaultperpage, userperpage, perpageop
     const [quickview, setQuickview] = useState<Course | null>(null);
     const [activezone, setActivezone] = useState('');
     // Default header images; the uploaded one ("custom") changes when an administrator uploads a new one.
-    const [palettestate, setPalettestate] = useState(palette);
+    const [palettestate, setPalettestate] = usePalette(palette);
     const [focuszone, setFocuszone] = useState('');
     // Left drawer slot rendered by the Flexium catalogue layout (absent with other layouts or themes).
     const [drawer] = useState(() => document.getElementById('flexium-catalog-filters'));
@@ -756,7 +782,7 @@ export default function Catalog({perpage: defaultperpage, userperpage, perpageop
         setFeature('defaultimage', 'custom');
         setReload(count => count + 1);
     };
-    const editzones = editZonesValue(editor, edit, setFeature, palettestate, imageUploaded,
+    const editzones = editZonesValue(editor, edit, setFeature, palettestate, imageUploaded, setPalettestate,
         {active: activezone, setActive: setActivezone, focus: focuszone, setFocus: setFocuszone});
 
     const page = (

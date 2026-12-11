@@ -19,8 +19,10 @@ namespace theme_flexium\local\home;
 /**
  * What can be set in each home page section: the side panel of the magic wand is generated from these fields.
  *
- * Field types: text, textarea, html, url, number, bool, select (choices), palette (the six default headers), icon,
- * items (a list of entries, each with its own fields) and checklist (several choices, in order).
+ * Field types: text, textarea, html, url, number, bool, select (choices), palette (the six default headers and the
+ * uploaded pictures; with 'colour' => true a colour too, see \theme_flexium\local\backgrounds), color (a colour, or
+ * empty for the theme's), icon, items (a list of entries, each with its own fields) and checklist (several choices,
+ * in order).
  *
  * @package   theme_flexium
  * @author    Pedro Luis Garcia Leiva
@@ -55,7 +57,7 @@ class fields {
                 ['key' => 'buttontext', 'type' => 'text'], ['key' => 'buttonurl', 'type' => 'url'],
                 ['key' => 'button2text', 'type' => 'text'], ['key' => 'button2url', 'type' => 'url'],
                 ['key' => 'search', 'type' => 'bool'],
-                ['key' => 'style', 'type' => 'palette'],
+                ['key' => 'style', 'type' => 'palette', 'colour' => true],
                 ['key' => 'align', 'type' => 'select', 'choices' => ['left', 'center']],
                 ['key' => 'height', 'type' => 'select', 'choices' => ['md', 'lg', 'xl']],
             ],
@@ -81,9 +83,10 @@ class fields {
             'features' => [
                 $title, $subtitle,
                 ['key' => 'columns', 'type' => 'select', 'choices' => ['2', '3', '4']],
+                ['key' => 'iconcolor', 'type' => 'color'],
                 ['key' => 'items', 'type' => 'items', 'fields' => [
-                    ['key' => 'icon', 'type' => 'icon'], ['key' => 'title', 'type' => 'text'],
-                    ['key' => 'text', 'type' => 'textarea'],
+                    ['key' => 'icon', 'type' => 'icon'], ['key' => 'color', 'type' => 'color'],
+                    ['key' => 'title', 'type' => 'text'], ['key' => 'text', 'type' => 'textarea'],
                 ]],
             ],
             'steps' => [
@@ -95,7 +98,7 @@ class fields {
             'cta' => [
                 $title, ['key' => 'text', 'type' => 'textarea'],
                 ['key' => 'buttontext', 'type' => 'text'], ['key' => 'buttonurl', 'type' => 'url'],
-                ['key' => 'style', 'type' => 'palette'],
+                ['key' => 'style', 'type' => 'palette', 'colour' => true],
             ],
             'testimonials' => [
                 $title,
@@ -160,6 +163,7 @@ class fields {
             'choices' => array_map(fn($choice) => ['key' => (string) $choice,
                 'label' => get_string('home_choice_' . $choice, 'theme_flexium')], $field['choices'] ?? []),
             'fields' => array_map([self::class, 'export_field'], $field['fields'] ?? []),
+            'colour' => !empty($field['colour']),
         ];
     }
 }

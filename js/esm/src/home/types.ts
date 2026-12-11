@@ -25,6 +25,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import type {ImageUpload} from '@moodle/lms/theme_flexium/catalog/types';
+
 /** Strings resolved on the server, keyed by identifier. Placeholders are a literal "{$a}". */
 export type Strings = Record<string, string>;
 
@@ -50,11 +52,14 @@ export interface Choice {
 /** A setting of a section type, as defined in \theme_flexium\local\home\fields. */
 export interface Field {
     key: string;
-    type: 'text' | 'textarea' | 'url' | 'bool' | 'select' | 'palette' | 'icon' | 'category' | 'checklist' | 'items';
+    type: 'text' | 'textarea' | 'url' | 'bool' | 'select' | 'palette' | 'color' | 'icon' | 'category' | 'checklist'
+        | 'items';
     label: string;
     choices: Choice[];
     /** Fields of each entry, for 'items'. */
     fields: Field[];
+    /** For 'palette': a colour can be chosen too. */
+    colour: boolean;
 }
 
 export interface Template {
@@ -71,6 +76,8 @@ export interface HomeEditorProps {
     icons: Record<string, string>;
     types: string[];
     strings: Strings;
+    /** Background pictures: Moodle's file picker upload, null when uploads are not available. */
+    upload: ImageUpload | null;
 }
 
 /** Props passed by theme_flexium\output\core\course_renderer::frontpage(). */
@@ -79,13 +86,15 @@ export interface HomePageProps {
     /** Moodle's own site home content (HTML). */
     sitecontent: string;
     sitename: string;
-    /** Default header images, number => URL. */
+    /** Background pictures: default headers (number), default course image ("custom"), uploaded ("img<id>") => URL. */
     palette: Record<string, string>;
     catalogurl: string;
     loggedin: boolean;
     strings: Strings;
     /** Present for site administrators while edit mode is on. */
     editor: HomeEditorProps | null;
+    /** Edit mode: the saved page with its texts as visitors see them, for the preview. */
+    preview?: Page | null;
     /** Site administrator outside edit mode (shown how to build the page). */
     canedit: boolean;
 }

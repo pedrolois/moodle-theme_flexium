@@ -26,9 +26,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_flexium';
-$plugin->version   = 2026121100;
+$plugin->version   = 2026121105;
 $plugin->requires  = 2026100500; // Moodle 5.3: ESM core APIs (@moodle/lms/core/ajax, stringUtils).
-$plugin->release   = '1.0.4';
+$plugin->release   = '1.1.0';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->supported = [503, 503];
 $plugin->dependencies = [

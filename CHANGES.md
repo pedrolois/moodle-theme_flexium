@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.1.0 (unreleased)
+
+- Your own backgrounds for the coloured bands (#6): the hero and call to action of the home page and the catalogue
+  header can use an uploaded picture, any colour or a two-colour gradient, besides the six default headers. Pictures
+  are kept in a library (up to 30) shared by every band. On light backgrounds texts and buttons turn dark.
+- Free icon colours for the feature boxes of the home page, for all boxes or for each one (#6).
+- *Background styles* (edit mode, bottom left): the page background, for all pages or only the home page or the
+  catalogue, which can each have their own.
+- *Top bar* (edit mode, navigation bar): the background (colour, gradient or picture, with a suggested picture size)
+  and text colour of the top bar, with a warning when the text is hard to read.
+- The top bar panel also sets the colours of the selected and hovered menu items; without them, these items follow
+  the text colour on a light tint of it, so they stay readable.
+- *Help button* (edit mode, next to Moodle's "?" button): show or hide the button, and its background and icon
+  colours.
+- A colour editor in every background panel: suggested colours and gradients, and a colour picker in the panel
+  itself (colour area, hue, eyedropper, HEX or RGB value).
+- The top bar text colour now also applies to Moodle 5.3's primary navigation items and the *Edit mode* label.
+- Fixed: in edit mode, the home page, the footer and the catalogue header and quick filters showed multi-language
+  texts with their language tags (`<span lang="en" class="multilang">…`). The editors still show the texts as typed,
+  tags included, but the page shows them as visitors will see them, also while typing: like Moodle's in-place
+  editing, the server runs the filters on them (the saved texts come with the page, the new ones are sent shortly
+  after typing stops).
+- New web services (site administrators): theme_flexium_save_background, theme_flexium_delete_background,
+  theme_flexium_save_page_backgrounds, theme_flexium_save_navbar_style, theme_flexium_save_help_button and
+  theme_flexium_format_texts.
+
 ## 1.0.4 (2026-12-11)
 
 - Fixed: course cards kept showing untranslated names after turning on the *Multi-Language Content* filter, *Filter

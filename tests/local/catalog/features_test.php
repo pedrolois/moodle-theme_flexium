@@ -35,13 +35,14 @@ final class features_test extends \advanced_testcase {
     public function test_definitions_are_valid(): void {
         foreach (features::definitions() as $key => $definition) {
             $this->assertMatchesRegularExpression('/^[a-z]+$/', $key);
-            $this->assertContains($definition['type'], ['bool', 'select', 'list', 'text'], $key);
+            $this->assertContains($definition['type'], ['bool', 'select', 'background', 'list', 'text'], $key);
             $this->assertIsString($definition['default'], $key);
             switch ($definition['type']) {
                 case 'bool':
                     $this->assertContains($definition['default'], ['0', '1'], $key);
                     break;
                 case 'select':
+                case 'background':
                     $this->assertContains($definition['default'], $definition['choices'], $key);
                     break;
                 case 'list':
@@ -114,6 +115,11 @@ final class features_test extends \advanced_testcase {
             'select colour invalid' => ['blockiconcolour', 'pink', 'default'],
             'list order kept, unknown and duplicates dropped' => ['listparts', 'footer, image,nope,image', 'footer,image'],
             'list empty' => ['listparts', '', ''],
+            'background header' => ['bannerstyle', '4', '4'],
+            'background colour' => ['bannerstyle', '#AABBCC', '#aabbcc'],
+            'background gradient' => ['bannerstyle', 'grad:90:#112233:#445566', 'grad:90:#112233:#445566'],
+            'background picture' => ['bannerstyle', 'img42', 'img42'],
+            'background invalid' => ['bannerstyle', 'url(evil)', '1'],
             'text stripped' => ['bannertitle', '<b>Hello</b> world', 'Hello world'],
             'text shortened' => ['bannertext', str_repeat('a', 300), str_repeat('a', 255)],
         ];
