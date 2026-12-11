@@ -114,9 +114,11 @@ class appearance {
     public static function get_head_html(): string {
         $config = get_config('theme_flexium');
         $html = self::get_font_links($config);
-        $css = self::get_runtime_css($config);
-        if ($css !== '') {
-            $html .= "<style id=\"theme-flexium-appearance\">\n{$css}</style>\n";
+        // One element per part: the wands switch off theirs while they preview the whole of it.
+        foreach (self::runtime_css_parts($config) as $id => $css) {
+            if ($css !== '') {
+                $html .= "<style id=\"{$id}\">\n{$css}</style>\n";
+            }
         }
         return $html;
     }
@@ -148,12 +150,22 @@ class appearance {
     }
 
     /**
-     * CSS custom properties and rules for the runtime settings.
+     * CSS custom properties and rules for the runtime settings, every part of runtime_css_parts().
      *
      * @param \stdClass $config theme_flexium config
      * @return string CSS, empty when nothing is customised
      */
     public static function get_runtime_css(\stdClass $config): string {
+        return implode('', self::runtime_css_parts($config));
+    }
+
+    /**
+     * CSS custom properties of the theme settings (fonts, colours) and the page margins.
+     *
+     * @param \stdClass $config theme_flexium config
+     * @return string
+     */
+    public static function settings_css(\stdClass $config): string {
         // Variables for every colour mode.
         $all = [];
         $body = self::font_stack($config->fontbody ?? '');
@@ -209,22 +221,65 @@ class appearance {
             $css .= 'html:root:not([data-bs-theme="dark"]) {' . self::declarations(array_filter($light)) . "}\n";
         }
 
+        // Page margins (margins wand): whole site, then home page and catalogue.
+        $css .= margins::css(margins::get());
+        return $css;
+    }
+
+    /**
+     * Runtime CSS of the page head, in parts: theme settings and page margins, then the top bar, the page backgrounds
+     * and Moodle's "?" footer button, each edited by its own wand.
+     *
+     * @param \stdClass $config theme_flexium plugin config
+     * @return string[] style element id => CSS
+     */
+    public static function runtime_css_parts(\stdClass $config): array {
+        return [
+            'theme-flexium-appearance' => self::settings_css($config),
+            'theme-flexium-navbar' => self::navbar_css($config),
+            'theme-flexium-pagebackgrounds' => pagebackgrounds::page_css(),
+            'theme-flexium-helpbutton' => helpbutton::page_css(),
+        ];
+    }
+
+    /**
+     * CSS of the top bar: colour, gradient or picture, text colour, selected and hovered items.
+     *
+     * @param \stdClass $config theme_flexium plugin config
+     * @return string
+     */
+    public static function navbar_css(\stdClass $config): string {
+        $css = '';
         $navbarbg = $config->navbarbg ?? '';
         $navbartext = $config->navbartext ?? '';
-        if (self::is_colour($navbarbg) || self::is_colour($navbartext)) {
+        $navbarimage = backgrounds::css_image((string) ($config->navbarbackground ?? ''));
+        if (
+            self::is_colour($navbarbg) || self::is_colour($navbartext) || $navbarimage !== null
+                || self::is_colour($config->navbaractivebg ?? '') || self::is_colour($config->navbaractivetext ?? '')
+        ) {
             $scope = 'html:not([data-bs-theme="dark"]) .navbar.fixed-top';
             if (self::is_colour($navbarbg)) {
                 $css .= "{$scope} { background-color: {$navbarbg} !important; border-bottom-color: transparent; }\n";
             }
+            if ($navbarimage !== null) {
+                // Mirrored by navbarCss() in js/esm/src/margins/NavbarWand.tsx (live preview).
+                $css .= "{$scope} { background-image: {$navbarimage} !important; background-size: cover;"
+                    . " background-position: center; border-bottom-color: transparent; }\n";
+            }
             if (self::is_colour($navbartext)) {
                 $css .= "{$scope}, {$scope} .nav-link, {$scope} .navbar-brand, {$scope} .btn, {$scope} .icon,"
-                    . " {$scope} .usermenu .login a { color: {$navbartext} !important; }\n";
+                    . " {$scope} .usermenu .login a, {$scope} .mds-nav-pill:not(.mds-nav-pill--selected),"
+                    . " {$scope} .mds-switch-label { color: {$navbartext} !important; }\n";
                 $css .= "{$scope} .nav-link.active, {$scope} .nav-link:hover { border-bottom-color: {$navbartext}; }\n";
             }
+            $css .= self::navbar_active_css(
+                $scope,
+                $navbartext,
+                (string) ($config->navbaractivebg ?? ''),
+                (string) ($config->navbaractivetext ?? '')
+            );
         }
 
-        // Page margins (margins wand): whole site, then home page and catalogue.
-        $css .= margins::css(margins::get());
         return $css;
     }
 
@@ -304,5 +359,33 @@ class appearance {
             $css .= " {$property}: {$value};";
         }
         return $css . ' ';
+    }
+
+    /**
+     * CSS of the selected and hovered items of the top bar (Moodle 5.3 primary navigation pills).
+     *
+     * Without their own colours they follow the text colour: the text in that colour on a translucent tint of it.
+     * Mirrored by navbarCss() in js/esm/src/margins/NavbarWand.tsx (live preview).
+     *
+     * @param string $scope selector of the bar
+     * @param string $text text colour of the bar, '' for the theme's
+     * @param string $background background of the items, '' to follow the text colour
+     * @param string $colour text colour of the items, '' to follow the text colour
+     * @return string
+     */
+    public static function navbar_active_css(string $scope, string $text, string $background, string $colour): string {
+        $text = self::is_colour($text) ? $text : '';
+        $background = self::is_colour($background) ? $background : '';
+        $colour = self::is_colour($colour) ? $colour : $text;
+        if ($background === '' && $text !== '') {
+            $background = "color-mix(in srgb, {$text} 18%, transparent)";
+        }
+        $rules = ($background !== '' ? "background-color: {$background} !important; " : '')
+            . ($colour !== '' ? "color: {$colour} !important; " : '');
+        if ($rules === '') {
+            return '';
+        }
+        return "{$scope} .mds-nav-pill:hover, {$scope} .mds-nav-pill:focus-visible, {$scope} .mds-nav-pill--selected"
+            . " { {$rules}}\n";
     }
 }

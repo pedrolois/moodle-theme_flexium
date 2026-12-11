@@ -26,13 +26,18 @@
  */
 
 import {useId, useState} from 'react';
+import type {ImageUpload} from '@moodle/lms/theme_flexium/catalog/types';
+import BackgroundPicker, {ColourInput, type Palette} from './Background';
 import type {Field, HomeData, Settings, Strings} from './types';
 
 interface FormContext {
     strings: Strings;
-    palette: Record<string, string>;
+    palette: Palette;
     icons: Record<string, string>;
     data: HomeData | null;
+    /** Background pictures can be uploaded (and deleted) when given. */
+    upload?: ImageUpload | null;
+    onPaletteChange?: (palette: Palette) => void;
 }
 
 interface FieldControlProps {
@@ -170,13 +175,16 @@ function FieldControl({field, value, onChange, context}: FieldControlProps) {
             return (
                 <div className="flexium-homeform__field" data-field={field.key}>
                     <span className="flexium-feature__label">{field.label}</span>
-                    <div className="flexium-feature__swatches" role="radiogroup" aria-label={field.label}>
-                        {Object.entries(context.palette).map(([key, url]) => (
-                            <button key={key} type="button" role="radio" aria-checked={textvalue === key} aria-label={key}
-                                className={`flexium-feature__swatch${textvalue === key ? ' is-active' : ''}`}
-                                style={{backgroundImage: `url("${url}")`}} onClick={() => onChange(key)}></button>
-                        ))}
-                    </div>
+                    <BackgroundPicker value={textvalue} onChange={onChange} palette={context.palette} label={field.label}
+                        strings={context.strings} colour={field.colour} upload={context.upload}
+                        onPaletteChange={context.onPaletteChange} />
+                </div>
+            );
+        case 'color':
+            return (
+                <div className="flexium-homeform__field" data-field={field.key}>
+                    {label}
+                    <ColourInput id={id} value={textvalue} onChange={onChange} strings={context.strings} />
                 </div>
             );
         case 'icon':
@@ -236,8 +244,9 @@ interface SchemaFormProps extends FormContext {
     onChange: (settings: Settings) => void;
 }
 
-export default function SchemaForm({fields, settings, onChange, strings, palette, icons, data}: SchemaFormProps) {
-    const context = {strings, palette, icons, data};
+export default function SchemaForm({fields, settings, onChange, strings, palette, icons, data, upload,
+        onPaletteChange}: SchemaFormProps) {
+    const context = {strings, palette, icons, data, upload, onPaletteChange};
     return (
         <div className="flexium-homeform">
             {fields.map(field => (

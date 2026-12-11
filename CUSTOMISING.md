@@ -61,7 +61,8 @@ Open *Courses* with *Edit mode* on. The wands are on the following parts.
 
 ### Catalogue header
 - Add a banner above the results, with your title and text.
-- Choose one of six colour styles for it.
+- Choose its background: one of six colour styles, your own picture, a colour or a gradient (see
+  [Backgrounds and colours](#backgrounds-and-colours)).
 
 ### Results toolbar
 - Choose the default order: name, start date, end date, latest courses or popularity.
@@ -124,6 +125,9 @@ Open the site home page with *Edit mode* on. The page is made of sections.
   - Space;
   - Moodle content: Moodle's own site home items and blocks.
 - **Arrange sections.** Move them up or down, duplicate them, or delete them.
+- **Backgrounds and icon colours.** The hero and call to action can use your own picture, a colour or a gradient.
+  On light backgrounds their texts and buttons turn dark so they stay readable. Feature boxes can have their own
+  icon colour, for all boxes or for each one.
 
 ## Site footer
 
@@ -159,6 +163,47 @@ pages.
 - Set both sides together, or each side separately.
 - Choose whether the footer and the top navigation bar follow the same margins.
 - Small screens always keep the normal margins.
+
+## Backgrounds and colours
+
+Wherever a background can be chosen (hero, call to action, catalogue header, page background and top bar), the
+panel shows:
+
+- the six default headers and the pictures you uploaded. Click *Upload a picture* to add one (JPG, PNG, GIF or WebP,
+  up to 30 pictures). The ✕ on a picture deletes it, and bands that used it show a plain colour;
+- a colour editor, always open:
+  - *Solid colour*: pick one of the suggested colours, or your own;
+  - *Gradient*: pick a suggested gradient, or choose its *From* and *To* colours and its direction;
+  - your own colour is chosen in the picker: the colour area, the hue bar, the eyedropper (in browsers that offer
+    it) and the value, as HEX or as RGB (the ↕ button switches).
+
+### Page background
+
+With *Edit mode* on, the *Background styles* button at the bottom left sets the background around the page content.
+
+- Choose where it applies: all pages, or only this page (home page or catalogue). The home page and the catalogue
+  can each have their own background; it is used instead of the one for all pages. *Remove this page's own
+  background* goes back to the one for all pages.
+- *Theme default* goes back to the theme's background (*Page background colour* and *Page background image* in the
+  theme settings).
+
+### Top bar
+
+With *Edit mode* on, the *Top bar* button in the navigation bar sets its background and text colour on every page.
+
+- For a picture, a wide and short strip works best: 1920 × 120 px (3840 × 240 px for sharp screens), JPG or WebP
+  under 500 KB, calm and without text or faces.
+- When the text is hard to read on the chosen colours (contrast under 4.5:1), a warning offers a readable colour.
+- A plain colour and the text colour are also the *Navigation bar background* and *Navigation bar text colour*
+  theme settings.
+- *Selected and hovered item*: background and text colour of the menu item of the current page and of the one
+  under the mouse. With the theme colour they follow the text colour, on a light tint of it.
+
+### Help button
+
+With *Edit mode* on, the wand on the left of Moodle's "?" button (bottom right) shows or hides that button and sets
+its background and icon colours. Showing or hiding it is the same switch as *Moodle's "?" help button* in the footer
+editor.
 
 ## Several languages
 

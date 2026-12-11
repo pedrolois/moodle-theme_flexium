@@ -25,19 +25,20 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import type {BandBackground} from '@moodle/lms/theme_flexium/home/Background';
 import type {Strings} from './types';
 import {str} from './utils';
 
 interface BannerProps {
     title: string;
     text: string;
-    image: string;
+    background: BandBackground;
     strings: Strings;
 }
 
-export default function Banner({title, text, image, strings}: BannerProps) {
+export default function Banner({title, text, background, strings}: BannerProps) {
     return (
-        <header className="flexium-banner" style={{backgroundImage: image ? `url("${image}")` : undefined}}>
+        <header className={`flexium-banner${background.light ? ' flexium-band--light' : ''}`} style={background.style}>
             <h2 className="flexium-banner__title">{title || str(strings, 'catalog_bannertitle')}</h2>
             {text && <p className="flexium-banner__text">{text}</p>}
         </header>

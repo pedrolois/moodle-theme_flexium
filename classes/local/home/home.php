@@ -16,6 +16,8 @@
 
 namespace theme_flexium\local\home;
 
+use theme_flexium\local\backgrounds;
+
 /**
  * The home page builder: the page is a list of sections (widgets), stored as JSON in the plugin config "homepage".
  *
@@ -40,6 +42,12 @@ class home {
 
     /** @var string[] Settings holding rich text (cleaned as HTML, not as plain text). */
     private const HTML_KEYS = ['html', 'answer'];
+
+    /** Setting keys holding a colour (#rrggbb) or nothing (the theme's colour). */
+    private const COLOUR_KEYS = ['iconcolor', 'color'];
+
+    /** Setting keys that may hold a background: a default header, an uploaded picture or a colour. */
+    private const BACKGROUND_KEYS = ['style', 'palette'];
 
     /**
      * Whether the home page builder replaces Moodle's site home.
@@ -140,6 +148,16 @@ class home {
             return $value;
         }
         $value = \core_text::substr((string) $value, 0, 5000);
+        if (in_array($key, self::COLOUR_KEYS, true)) {
+            return backgrounds::clean_colour($value);
+        }
+        if (in_array($key, self::BACKGROUND_KEYS, true)) {
+            // Backgrounds share their key ("style") with plain choices (e.g. "cards"): only colours and gradients are
+            // checked here, other values are cleaned as text below and fall back to the plain colour when unknown.
+            if (str_starts_with($value, '#') || str_starts_with($value, 'grad:')) {
+                return backgrounds::clean($value, '');
+            }
+        }
         if (in_array($key, self::HTML_KEYS, true)) {
             return clean_text($value, FORMAT_HTML);
         }

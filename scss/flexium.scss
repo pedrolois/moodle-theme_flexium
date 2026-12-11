@@ -1358,6 +1358,260 @@ h6,
     }
 }
 
+// Background picker (theme_flexium/home/Background): uploaded pictures can be deleted, plus a colour swatch.
+.flexium-background__item {
+    position: relative;
+    display: inline-flex;
+}
+
+.flexium-background__delete {
+    position: absolute;
+    top: -.4rem;
+    right: -.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bs-danger);
+    color: #fff;
+    font-size: .65rem;
+    opacity: 0;
+
+    .flexium-background__item:hover &,
+    &:focus-visible {
+        opacity: 1;
+    }
+}
+
+.flexium-colourinput {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+// Colour / gradient editor of the background picker.
+.flexium-colouredit {
+    margin-top: .5rem;
+    padding: .75rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+}
+
+.flexium-colouredit__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-bottom: .5rem;
+}
+
+.flexium-colouredit__title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+}
+
+.flexium-colouredit__grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1.6rem);
+    gap: .3rem;
+    margin-bottom: .5rem;
+}
+
+.flexium-colouredit__chip {
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 50%;
+
+    &.is-active {
+        outline: 2px solid var(--bs-body-color);
+        outline-offset: 2px;
+    }
+}
+
+.flexium-colouredit__gradient {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.flexium-colouredit__own {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: $font-size-sm;
+
+    .form-select {
+        width: auto;
+    }
+}
+
+// Colour picker shown in the panel: saturation and brightness area, hue bar, hexadecimal value.
+.flexium-colourpicker {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    width: 100%;
+    max-width: 16rem;
+}
+
+.flexium-colourpicker__area {
+    position: relative;
+    height: 8rem;
+    border-radius: var(--bs-border-radius);
+    background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+    cursor: crosshair;
+    touch-action: none;
+
+    &:focus-visible {
+        outline: 2px solid var(--bs-body-color);
+        outline-offset: 2px;
+    }
+}
+
+.flexium-colourpicker__handle {
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .4);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.flexium-colourpicker__row {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.flexium-colourpicker__preview {
+    flex: 0 0 auto;
+    width: 1.8rem;
+    height: 1.8rem;
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 50%;
+}
+
+.flexium-colourpicker__hue {
+    flex: 1 1 auto;
+    height: .75rem;
+    border-radius: .375rem;
+    background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+    appearance: none;
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+        width: 1rem;
+        height: 1rem;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        background: transparent;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, .4);
+        appearance: none;
+    }
+
+    &::-moz-range-thumb {
+        width: .8rem;
+        height: .8rem;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        background: transparent;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, .4);
+    }
+}
+
+.flexium-colourpicker__value {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+}
+
+.flexium-colourpicker__hex {
+    flex: 1 1 auto;
+    font-family: $font-family-monospace;
+    text-align: center;
+}
+
+.flexium-colourpicker__rgb {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .25rem;
+
+    .form-control {
+        padding-right: .25rem;
+        padding-left: .25rem;
+        text-align: center;
+        appearance: textfield;
+
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+            margin: 0;
+            appearance: none;
+        }
+    }
+}
+
+.flexium-colourpicker__format {
+    flex: 0 0 auto;
+    padding: .25rem;
+    color: var(--bs-secondary-color);
+}
+
+// Format names under the value, as in the browsers' developer tools.
+.flexium-colourpicker__labels {
+    display: flex;
+    gap: .25rem;
+    margin-top: -.35rem;
+    padding-right: 1.6rem;
+    color: var(--bs-secondary-color);
+    font-size: .7rem;
+
+    span {
+        flex: 1 1 0;
+        text-align: center;
+    }
+}
+
+.flexium-colourpicker__dot {
+    display: inline-block;
+    width: .9rem;
+    height: .9rem;
+    margin-right: .35rem;
+    border: 1px solid rgba(0, 0, 0, .2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .7);
+    vertical-align: -.12rem;
+}
+
+.flexium-colouredit__gradient {
+    margin-bottom: .5rem;
+}
+
+.flexium-colourinput__none {
+    color: var(--bs-secondary-color);
+    font-size: $font-size-sm;
+}
+
+// Coloured bands (hero, call to action, catalogue header) on a light colour: dark text.
+.flexium-band--light {
+    color: $gray-900;
+
+    .flexium-banner__title,
+    .flexium-hero__title {
+        text-shadow: none;
+    }
+}
+
 // Course information (enrolment page of users not enrolled, and the catalogue quick view), as on UN e-learning
 // portals: the course name as a label, the image full width, then the summary beside a column of facts.
 .flexium-courseinfo {
@@ -2505,6 +2759,12 @@ body.pagelayout-frontpage:has(.flexium-home) {
     font-weight: $font-weight-bold;
 }
 
+// Own icon colour of a feature box (section or entry setting).
+.flexium-home__featureicon[style*="--flexium-icon-colour"] {
+    background: color-mix(in srgb, var(--flexium-icon-colour) 12%, transparent);
+    color: var(--flexium-icon-colour);
+}
+
 .flexium-home__stepnumber {
     border-radius: 50%;
     background: var(--bs-primary);
@@ -3408,6 +3668,51 @@ body.pagelayout-frontpage:has(.flexium-home) {
     align-items: center;
     border-radius: var(--bs-border-radius-pill);
     box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .2);
+}
+
+// Background styles wand: just above the page margins wand.
+.flexium-marginswand--background {
+    bottom: 4rem;
+}
+
+.flexium-marginspanel.flexium-marginspanel--background {
+    bottom: 7rem;
+    max-height: calc(100vh - 9rem);
+    overflow-y: auto;
+}
+
+// Top bar wand: its panel opens under the bar, on the right.
+.flexium-marginspanel.flexium-marginspanel--navbar {
+    top: 4.5rem;
+    right: 1rem;
+    bottom: auto;
+    left: auto;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+}
+
+// Help button wand: on the left of Moodle's "?" footer button; its panel opens above them, on the right.
+.flexium-marginswand.flexium-marginswand--helpbutton {
+    right: 5rem;
+    bottom: 2rem;
+    left: auto;
+    width: 2.25rem;
+    height: 2.25rem;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.flexium-marginspanel.flexium-marginspanel--helpbutton {
+    right: 1rem;
+    bottom: 5rem;
+    left: auto;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+}
+
+.flexium-navbarwand__btn {
+    white-space: nowrap;
 }
 
 // While the panel is open the margins are tinted: padding only (content-box keeps the page background).

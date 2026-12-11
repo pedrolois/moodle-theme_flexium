@@ -35,6 +35,13 @@ use theme_flexium\local\home\templates;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class course_renderer extends \core_course_renderer {
+    /** Strings of the background picker (home page and catalogue editors). */
+    private const BACKGROUND_STRINGS = ['background_colour', 'background_delete', 'background_delete_confirm',
+        'background_help', 'background_themecolour', 'background_upload', 'background_uploaded',
+        'background_uploaderror', 'background_uploading', 'image_noupload', 'background_direction',
+        'background_eyedropper', 'background_format', 'background_from', 'background_gradient', 'background_hue',
+        'background_own', 'background_solid', 'background_to'];
+
     /**
      * Render the course catalogue instead of the category listing.
      *
@@ -129,6 +136,8 @@ class course_renderer extends \core_course_renderer {
                 'icons' => fields::ICONS,
                 'types' => home::TYPES,
                 'strings' => self::home_editor_strings(),
+                // Background pictures: Moodle's file picker upload, null when uploads are not available.
+                'upload' => \theme_flexium\local\backgrounds::upload_props(),
             ] : null,
             'canedit' => !$editing && has_capability('moodle/site:config', \core\context\system::instance()),
         ];
@@ -163,7 +172,7 @@ class course_renderer extends \core_course_renderer {
             'home_usetemplate_confirm', 'home_addsection', 'home_addsection_help', 'home_moveup', 'home_movedown',
             'home_duplicate', 'home_delete', 'home_delete_confirm', 'home_settings', 'home_additem', 'home_removeitem',
             'home_empty', 'editor_save', 'editor_saving', 'editor_saved', 'editor_error', 'editor_reset', 'editor_unsaved',
-            'editor_closepanel', 'editor_wand', 'home_current', 'editor_leaveunsaved'];
+            'editor_closepanel', 'editor_wand', 'home_current', 'editor_leaveunsaved', ...self::BACKGROUND_STRINGS];
         foreach (\theme_flexium\local\home\home::TYPES as $type) {
             $keys[] = 'home_type_' . $type;
             $keys[] = 'home_type_' . $type . '_desc';
@@ -190,31 +199,6 @@ class course_renderer extends \core_course_renderer {
         $info['hassummary'] = trim(strip_tags($info['summary'], '<img>')) !== '' || !empty($info['sections']);
         $info['hasfacts'] = !empty($info['facts']);
         return $this->render_from_template('theme_flexium/courseinfo', $info);
-    }
-
-    /**
-     * What the editor needs to upload an image to the user's draft area with Moodle's file picker upload
-     * (repository_ajax.php), null when the "Upload a file" repository is disabled.
-     *
-     * @return array|null
-     */
-    private static function image_upload_props(): ?array {
-        global $CFG;
-        require_once($CFG->dirroot . '/repository/lib.php');
-
-        $context = \core\context\system::instance();
-        $instances = \repository::get_instances(['type' => 'upload', 'currentcontext' => $context, 'onlyvisible' => true]);
-        $instance = reset($instances);
-        if (!$instance) {
-            return null;
-        }
-        return [
-            'url' => (new \core\url('/repository/repository_ajax.php', ['action' => 'upload']))->out(false),
-            'repoid' => (int) $instance->id,
-            'contextid' => $context->id,
-            'draftitemid' => file_get_unused_draft_itemid(),
-            'maxbytes' => (int) get_max_upload_file_size($CFG->maxbytes),
-        ];
     }
 
     /**
@@ -252,7 +236,7 @@ class course_renderer extends \core_course_renderer {
             'filtereditor_moveup', 'filtereditor_movedown', 'filtereditor_remove', 'filtereditor_drag',
             'filtereditor_moved', 'editor_unsaved', 'editor_perpage', 'editor_userperpage',
             'editor_filtersdraweropen', 'image_upload', 'image_uploading', 'image_uploaded', 'image_uploaderror',
-            'image_noupload',
+            'image_noupload', ...self::BACKGROUND_STRINGS,
             'editor_aftersave', 'editor_wand', 'editor_closepanel', 'editzone_image',
             'editzone_text', 'editzone_badges', 'editzone_footer', 'editzone_toolbar', 'editzone_filters',
             'editzone_quickfilters',
@@ -288,7 +272,7 @@ class course_renderer extends \core_course_renderer {
             ),
             'badgechoices' => $choices(card_config::get_badge_choices()),
             'badgecolours' => card_config::BADGE_COLOURS,
-            'imageupload' => self::image_upload_props(),
+            'imageupload' => \theme_flexium\local\backgrounds::upload_props(),
             'footerchoices' => $choices(card_config::get_footer_choices()),
             'strings' => $strings,
         ];

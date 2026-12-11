@@ -127,7 +127,8 @@ export type RawFeatures = Record<string, string>;
 export interface FeatureDefinition {
     key: string;
     group: string;
-    type: 'bool' | 'select' | 'list' | 'text';
+    /** 'background': a default header, an uploaded picture or a colour (theme_flexium/home/Background). */
+    type: 'bool' | 'select' | 'list' | 'text' | 'background';
     label: string;
     help: string;
     choices: EditorChoice[];

@@ -33,6 +33,7 @@
 import {useEffect, useId, useState, type ReactNode} from 'react';
 import {Spotlight} from '@moodle/lms/theme_flexium/catalog/EditZones';
 import {warnOnLeave} from '@moodle/lms/theme_flexium/catalog/useCatalogEditor';
+import {usePalette} from '@moodle/lms/theme_flexium/home/Background';
 import SchemaForm from '@moodle/lms/theme_flexium/home/SchemaForm';
 import SectionView, {str} from '@moodle/lms/theme_flexium/home/Sections';
 import {getHomeData, saveHomePage} from './repository';
@@ -244,6 +245,7 @@ interface SidePanelProps {
     page: Page;
     editor: HomeEditorProps;
     palette: Record<string, string>;
+    onPaletteChange: (palette: Record<string, string>) => void;
     data: HomeData | null;
     onClose: () => void;
     onSettings: (id: string, settings: Settings) => void;
@@ -254,7 +256,8 @@ interface SidePanelProps {
 /**
  * Side panel: settings of a section, sections to add, or templates.
  */
-function SidePanel({panel, page, editor, palette, data, onClose, onSettings, onAdd, onTemplate}: SidePanelProps) {
+function SidePanel({panel, page, editor, palette, onPaletteChange, data, onClose, onSettings, onAdd,
+        onTemplate}: SidePanelProps) {
     const id = useId();
     const strings = editor.strings;
 
@@ -289,8 +292,8 @@ function SidePanel({panel, page, editor, palette, data, onClose, onSettings, onA
                     <>
                         <p className="flexium-feature__help mb-3">{str(strings, `home_type_${section.type}_desc`)}</p>
                         <SchemaForm fields={editor.schema[section.type] ?? []} settings={section.settings} strings={strings}
-                            palette={palette} icons={editor.icons} data={data}
-                            onChange={settings => onSettings(section.id, settings)} />
+                            palette={palette} icons={editor.icons} data={data} upload={editor.upload}
+                            onPaletteChange={onPaletteChange} onChange={settings => onSettings(section.id, settings)} />
                     </>
                 )}
                 {panel.kind === 'add' && (
@@ -342,8 +345,10 @@ function SidePanel({panel, page, editor, palette, data, onClose, onSettings, onA
     );
 }
 
-export default function HomePage({page: savedpage, sitecontent, sitename, palette, catalogurl, loggedin, strings, editor,
-        canedit}: HomePageProps) {
+export default function HomePage({page: savedpage, sitecontent, sitename, palette: savedpalette, catalogurl, loggedin,
+        strings, editor, canedit}: HomePageProps) {
+    // Pictures uploaded or deleted in the editor change the palette at once.
+    const [palette, setPalette] = usePalette(savedpalette);
     const [saved, setSaved] = useState<Page>(savedpage);
     const [page, setPage] = useState<Page>(savedpage);
     const [data, setData] = useState<HomeData | null>(null);
@@ -440,7 +445,8 @@ export default function HomePage({page: savedpage, sitecontent, sitename, palett
             {editor && (
                 <>
                     {activeid && <Spotlight zone={activeid} />}
-                    <SidePanel panel={panel} page={page} editor={editor} palette={palette} data={data}
+                    <SidePanel panel={panel} page={page} editor={editor} palette={palette} onPaletteChange={setPalette}
+                        data={data}
                         onClose={() => setPanel(null)} onAdd={add} onTemplate={useTemplate}
                         onSettings={(id, settings) => setSections(page.sections.map(item =>
                             (item.id === id ? {...item, settings} : item)))} />

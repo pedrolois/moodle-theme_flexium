@@ -129,7 +129,8 @@ class features {
             'banner' => ['group' => 'banner', 'type' => 'bool', 'default' => '0'],
             'bannertitle' => ['group' => 'banner', 'type' => 'text', 'default' => ''],
             'bannertext' => ['group' => 'banner', 'type' => 'text', 'default' => ''],
-            'bannerstyle' => ['group' => 'banner', 'type' => 'select', 'default' => '1',
+            // A default header, an uploaded picture or a colour (\theme_flexium\local\backgrounds).
+            'bannerstyle' => ['group' => 'banner', 'type' => 'background', 'default' => '1',
                 'choices' => ['1', '2', '3', '4', '5', '6']],
             // Page heading of the catalogue.
             'pageheading' => ['group' => 'header', 'type' => 'bool', 'default' => '1'],
@@ -257,6 +258,8 @@ class features {
                 return empty($value) ? '0' : '1';
             case 'select':
                 return in_array($value, $definition['choices'], true) ? $value : $definition['default'];
+            case 'background':
+                return \theme_flexium\local\backgrounds::clean($value, $definition['default']);
             case 'list':
                 return implode(',', card_config::clean_list(
                     explode(',', $value),
@@ -337,6 +340,32 @@ class features {
     }
 
     /**
+     * Choices of a background setting besides the default headers, for the settings page: the uploaded pictures and
+     * the saved value, so saving the page keeps what the catalogue editor chose.
+     *
+     * @param string $current saved value
+     * @return array value => label
+     */
+    private static function background_choices(string $current): array {
+        $choices = [];
+        $number = 0;
+        foreach (array_keys(\theme_flexium\local\backgrounds::get_all()) as $picture) {
+            $choices[$picture] = get_string('background_picture', 'theme_flexium', ++$number);
+        }
+        // The saved value when it is not among them (a colour, gradient or the uploaded header image), so saving the
+        // page keeps it.
+        $gradient = \theme_flexium\local\backgrounds::parse_gradient($current);
+        if (\theme_flexium\local\backgrounds::is_colour($current)) {
+            $choices[$current] = get_string('background_colourvalue', 'theme_flexium', $current);
+        } else if ($gradient) {
+            $choices[$current] = get_string('background_gradientvalue', 'theme_flexium', "{$gradient[1]} → {$gradient[2]}");
+        } else if ($current === 'custom') {
+            $choices[$current] = get_string('defaultimage_custom', 'theme_flexium');
+        }
+        return $choices;
+    }
+
+    /**
      * Add the settings of every feature to an admin page (Catalogue features tab).
      *
      * @param \admin_settingpage $page
@@ -360,9 +389,13 @@ class features {
             foreach ($definition['choices'] ?? [] as $choice) {
                 $choices[$choice] = self::choice_label($key, (string) $choice);
             }
+            if ($definition['type'] === 'background') {
+                $choices += self::background_choices((string) get_config($component, self::PREFIX . $key));
+            }
             $page->add(match ($definition['type']) {
                 'bool' => new \admin_setting_configcheckbox($name, $label, $help, $definition['default']),
-                'select' => new \admin_setting_configselect($name, $label, $help, $definition['default'], $choices),
+                'select', 'background' => new \admin_setting_configselect($name, $label, $help, $definition['default'],
+                    $choices),
                 'list' => new \admin_setting_configmulticheckbox($name, $label, $help,
                     array_fill_keys(array_filter(explode(',', $definition['default'])), 1), $choices),
                 default => new \admin_setting_configtext($name, $label, $help, $definition['default'], PARAM_TEXT),
@@ -440,12 +473,21 @@ class features {
     }
 
     /**
-     * URLs of the six default headers (banner backgrounds and the editor's palette swatches), and of the uploaded
-     * header image ("custom") when there is one.
+     * URLs of the six default headers (banner backgrounds and the editor's palette swatches), of the uploaded
+     * header image ("custom") when there is one, and of the uploaded background pictures ("img<id>").
      *
      * @return string[] number or "custom" => URL
      */
     public static function palette_images(): array {
+        return self::default_images() + \theme_flexium\local\backgrounds::get_all();
+    }
+
+    /**
+     * URLs of the six default headers, and of the uploaded header image ("custom") when there is one.
+     *
+     * @return string[] number or "custom" => URL
+     */
+    public static function default_images(): array {
         global $OUTPUT;
 
         $images = [];

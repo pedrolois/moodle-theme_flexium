@@ -35,6 +35,7 @@ import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import ActiveFilters from '@moodle/lms/theme_flexium/catalog/ActiveFilters';
 import Banner from '@moodle/lms/theme_flexium/catalog/Banner';
+import {bandBackground, usePalette} from '@moodle/lms/theme_flexium/home/Background';
 import CatalogFooter from '@moodle/lms/theme_flexium/catalog/CatalogFooter';
 import CourseCard from '@moodle/lms/theme_flexium/catalog/CourseCard';
 import DateRange from '@moodle/lms/theme_flexium/catalog/DateRange';
@@ -438,11 +439,13 @@ const badgeStyleOf = (edit: ReturnType<typeof useCatalogEditor>, saved: BadgeSty
  * @param edit editor state (useCatalogEditor)
  * @param onFeatureChange
  * @param palette default header images
+ * @param onImageUploaded
+ * @param onPaletteChange
  * @param zones open zone and accordion section, with their setters
  */
 const editZonesValue = (editor: EditorProps | null, edit: ReturnType<typeof useCatalogEditor>,
         onFeatureChange: (key: string, value: string) => void, palette: Record<string, string>,
-        onImageUploaded: (url: string) => void,
+        onImageUploaded: (url: string) => void, onPaletteChange: (palette: Record<string, string>) => void,
         zones: Pick<EditZonesValue, 'active' | 'setActive' | 'focus' | 'setFocus'>): EditZonesValue | null =>
     (editor && edit.draft ? {
         editor,
@@ -454,6 +457,7 @@ const editZonesValue = (editor: EditorProps | null, edit: ReturnType<typeof useC
         onFeatureChange,
         palette,
         onImageUploaded,
+        onPaletteChange,
         ...zones,
     } : null);
 
@@ -549,8 +553,8 @@ function BannerZone({features, palette, strings, editing}: BannerZoneProps) {
     return (
         <EditZone zone="banner" className="flexium-editzone--padded">
             {features.banner ? (
-                <Banner title={features.bannertitle} text={features.bannertext} image={palette[features.bannerstyle] ?? ''}
-                    strings={strings} />
+                <Banner title={features.bannertitle} text={features.bannertext}
+                    background={bandBackground(features.bannerstyle, palette)} strings={strings} />
             ) : (
                 <div className="flexium-banner flexium-banner--off">{str(strings, 'catalog_bannertitle')}</div>
             )}
@@ -617,7 +621,7 @@ export default function Catalog({perpage: defaultperpage, userperpage, perpageop
     const [quickview, setQuickview] = useState<Course | null>(null);
     const [activezone, setActivezone] = useState('');
     // Default header images; the uploaded one ("custom") changes when an administrator uploads a new one.
-    const [palettestate, setPalettestate] = useState(palette);
+    const [palettestate, setPalettestate] = usePalette(palette);
     const [focuszone, setFocuszone] = useState('');
     // Left drawer slot rendered by the Flexium catalogue layout (absent with other layouts or themes).
     const [drawer] = useState(() => document.getElementById('flexium-catalog-filters'));
@@ -756,7 +760,7 @@ export default function Catalog({perpage: defaultperpage, userperpage, perpageop
         setFeature('defaultimage', 'custom');
         setReload(count => count + 1);
     };
-    const editzones = editZonesValue(editor, edit, setFeature, palettestate, imageUploaded,
+    const editzones = editZonesValue(editor, edit, setFeature, palettestate, imageUploaded, setPalettestate,
         {active: activezone, setActive: setActivezone, focus: focuszone, setFocus: setFocuszone});
 
     const page = (

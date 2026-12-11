@@ -159,9 +159,11 @@ const moveBlock = (layout: Layout, id: string, target: Target, index: number): L
  */
 const backgroundOf = (style: Settings, palette: Record<string, string>) => {
     const background = String(style.background || 'dark');
+    // A deleted uploaded picture leaves the plain background.
+    const image = background === 'palette' ? palette[String(style.palette || '1')] : undefined;
     return {
         className: `flexium-footer--${background === 'light' ? 'light' : 'dark'} flexium-footer--bg-${background}`,
-        style: background === 'palette' ? {backgroundImage: `url("${palette[String(style.palette || '1')]}")`} : undefined,
+        style: image ? {backgroundImage: `url("${image}")`} : undefined,
     };
 };
 
@@ -351,6 +353,17 @@ export default function SiteFooter({layout: savedlayout, data, networks, palette
         document.body.classList.toggle('flexium-nomoodlefooter', layout.style.moodlebutton === false);
     }, [layout.style.moodlebutton]);
 
+    // The help button wand saved "Moodle's footer button": take the new value, so saving the footer keeps it.
+    useEffect(() => {
+        const listener = (event: Event) => {
+            const moodlebutton = (event as CustomEvent<{show: boolean}>).detail.show;
+            setSaved(current => ({...current, style: {...current.style, moodlebutton}}));
+            setLayout(current => ({...current, style: {...current.style, moodlebutton}}));
+        };
+        document.addEventListener('flexium:moodlebutton', listener);
+        return () => document.removeEventListener('flexium:moodlebutton', listener);
+    }, []);
+
     const background = backgroundOf(layout.style, palette);
     const activeid = panel?.kind === 'block' ? panel.id : '';
 
@@ -395,6 +408,9 @@ export default function SiteFooter({layout: savedlayout, data, networks, palette
                 setSaved(next);
                 setLayout(next);
                 setStatus('saved');
+                // The help button wand shows the same switch.
+                document.dispatchEvent(new CustomEvent('flexium:moodlebutton',
+                    {detail: {show: next.style.moodlebutton !== false}}));
                 return next;
             })
             .catch(() => setStatus('error'));
