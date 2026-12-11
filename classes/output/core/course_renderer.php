@@ -76,6 +76,8 @@ class course_renderer extends \core_course_renderer {
             'strings' => self::catalog_strings(),
             'editor' => $editor,
             'features' => $editor ? features::get_all() : features::format(features::get_all()),
+            // Edit mode: the saved texts as visitors see them, for the preview (the editors keep the typed texts).
+            'previewfeatures' => $editor ? features::format(features::get_all()) : null,
             'loggedin' => isloggedin() && !isguestuser(),
             // Remembered by the catalogue (user preferences; visitors use the browser storage).
             'savedgroups' => (string) get_user_preferences('theme_flexium_catalog_groups', ''),
@@ -121,8 +123,11 @@ class course_renderer extends \core_course_renderer {
         global $SITE;
 
         $editing = $this->page->user_is_editing() && has_capability('moodle/site:config', \core\context\system::instance());
+        $page = home::get_page();
         $props = [
-            'page' => $editing ? home::get_page() : home::format(home::get_page()),
+            'page' => $editing ? $page : home::format($page),
+            // Edit mode: the saved texts as visitors see them, for the preview (the editors keep the typed texts).
+            'preview' => $editing ? home::format($page) : null,
             // Moodle's own site home content, for the "Moodle content" section.
             'sitecontent' => parent::frontpage(),
             'sitename' => format_string($SITE->fullname, true, ['escape' => false]),

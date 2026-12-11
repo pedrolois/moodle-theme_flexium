@@ -142,4 +142,11 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'moodle/site:config',
     ],
+    'theme_flexium_format_texts' => [
+        'classname' => \theme_flexium\external\format_texts::class,
+        'description' => 'Run the filters on texts typed in the builders, for the edit mode preview (site administrators).',
+        'type' => 'read',
+        'ajax' => true,
+        'capabilities' => 'moodle/site:config',
+    ],
 ];

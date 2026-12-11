@@ -17,8 +17,14 @@
 - A colour editor in every background panel: suggested colours and gradients, and a colour picker in the panel
   itself (colour area, hue, eyedropper, HEX or RGB value).
 - The top bar text colour now also applies to Moodle 5.3's primary navigation items and the *Edit mode* label.
+- Fixed: in edit mode, the home page, the footer and the catalogue header and quick filters showed multi-language
+  texts with their language tags (`<span lang="en" class="multilang">…`). The editors still show the texts as typed,
+  tags included, but the page shows them as visitors will see them, also while typing: like Moodle's in-place
+  editing, the server runs the filters on them (the saved texts come with the page, the new ones are sent shortly
+  after typing stops).
 - New web services (site administrators): theme_flexium_save_background, theme_flexium_delete_background,
-  theme_flexium_save_page_backgrounds, theme_flexium_save_navbar_style and theme_flexium_save_help_button.
+  theme_flexium_save_page_backgrounds, theme_flexium_save_navbar_style, theme_flexium_save_help_button and
+  theme_flexium_format_texts.
 
 ## 1.0.4 (2026-12-11)
 

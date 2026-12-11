@@ -93,6 +93,8 @@ export interface HomePageProps {
     strings: Strings;
     /** Present for site administrators while edit mode is on. */
     editor: HomeEditorProps | null;
+    /** Edit mode: the saved page with its texts as visitors see them, for the preview. */
+    preview?: Page | null;
     /** Site administrator outside edit mode (shown how to build the page). */
     canedit: boolean;
 }

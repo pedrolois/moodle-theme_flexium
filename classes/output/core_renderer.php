@@ -124,8 +124,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
         foreach (array_keys($footer::NETWORKS) as $network) {
             $strings['network_' . $network] = get_string('network_' . $network, 'theme_flexium');
         }
+        $layout = $footer::get_layout();
         $html = \core\output\html_writer::react_component('@moodle/lms/theme_flexium/footer/SiteFooter', [
-            'layout' => $editing ? $footer::get_layout() : $footer::format($footer::get_layout()),
+            'layout' => $editing ? $layout : $footer::format($layout),
+            // Edit mode: the saved texts as visitors see them, for the preview (the editors keep the typed texts).
+            'preview' => $editing ? $footer::format($layout) : null,
             'data' => $footer::get_data(),
             'networks' => $footer::NETWORKS,
             'palette' => \theme_flexium\local\catalog\features::palette_images(),

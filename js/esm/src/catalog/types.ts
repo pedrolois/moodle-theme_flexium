@@ -50,6 +50,8 @@ export interface CatalogProps {
     editor: EditorProps | null;
     /** Saved optional features (see \theme_flexium\local\catalog\features). */
     features: Features;
+    /** Edit mode: the same features with their texts as visitors see them, for the preview. */
+    previewfeatures?: Features | null;
     /** Logged in, not guest: favourites and preferences are available. */
     loggedin: boolean;
     /** Remembered open filter groups (JSON source => open), '' for none. */

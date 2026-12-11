@@ -220,7 +220,8 @@ content works there as in course names, e.g. with the *Multi-Language Content* f
    (*Site administration > Plugins > Filters > Common filter settings*). The HTML of the home page *Text* section is
    content: filtered whenever the filter is on.
 
-Visitors see their language; in edit mode the editors show the texts as saved, language tags included.
+Visitors see their language. In edit mode the editors show the texts as saved, language tags included, while the page
+shows them in your language, as visitors will see them, also while you type.
 
 Course cards (catalogue and home page) follow the same rules as the rest of Moodle: course full and short names and
 category names are short texts (both settings above), the course summary is content. Course contacts are people's

@@ -36,6 +36,7 @@ import {warnOnLeave} from '@moodle/lms/theme_flexium/catalog/useCatalogEditor';
 import {usePalette} from '@moodle/lms/theme_flexium/home/Background';
 import SchemaForm from '@moodle/lms/theme_flexium/home/SchemaForm';
 import SectionView, {str} from '@moodle/lms/theme_flexium/home/Sections';
+import {previewSettings, seedSettings, usePreviewTexts} from './preview';
 import {getHomeData, saveHomePage} from './repository';
 import type {HomeData, HomeEditorProps, HomePageProps, Page, Section, Settings, Strings} from './types';
 
@@ -346,7 +347,7 @@ function SidePanel({panel, page, editor, palette, onPaletteChange, data, onClose
 }
 
 export default function HomePage({page: savedpage, sitecontent, sitename, palette: savedpalette, catalogurl, loggedin,
-        strings, editor, canedit}: HomePageProps) {
+        strings, editor, canedit, preview}: HomePageProps) {
     // Pictures uploaded or deleted in the editor change the palette at once.
     const [palette, setPalette] = usePalette(savedpalette);
     const [saved, setSaved] = useState<Page>(savedpage);
@@ -356,6 +357,12 @@ export default function HomePage({page: savedpage, sitecontent, sitename, palett
     const [status, setStatus] = useState<Status>('idle');
     const dirty = JSON.stringify(page) !== JSON.stringify(saved);
     const allstrings = editor ? {...strings, ...editor.strings} : strings;
+    // Edit mode: the editors keep the typed texts, the sections show them as visitors will.
+    useState(() => savedpage.sections.forEach((section, index) => seedSettings(section.settings,
+        preview?.sections[index]?.settings, editor?.schema[section.type] ?? [])));
+    usePreviewTexts();
+    const shown = (section: Section): Section => (editor
+        ? {...section, settings: previewSettings(section.settings, editor.schema[section.type] ?? [])} : section);
 
     useEffect(() => warnOnLeave(dirty, editor?.strings.editor_leaveunsaved ?? ''), [dirty, editor]);
 
@@ -433,7 +440,7 @@ export default function HomePage({page: savedpage, sitecontent, sitename, palett
                             onSettings={() => setPanel(activeid === section.id ? null : {kind: 'section', id: section.id})}
                             onMove={direction => move(index, direction)} onDuplicate={() => duplicate(index)}
                             onDelete={() => remove(index)}>
-                            <SectionView section={section} context={context} />
+                            <SectionView section={shown(section)} context={context} />
                         </SectionFrame>
                     ) : <SectionView section={section} context={context} />}
                 </div>

@@ -37,6 +37,7 @@ import {Spotlight} from '@moodle/lms/theme_flexium/catalog/EditZones';
 import {warnOnLeave} from '@moodle/lms/theme_flexium/catalog/useCatalogEditor';
 import BlockView, {isEmptyBlock, str, type FooterData} from '@moodle/lms/theme_flexium/footer/Blocks';
 import SchemaForm from '@moodle/lms/theme_flexium/home/SchemaForm';
+import {previewSettings, seedSettings, usePreviewTexts} from '@moodle/lms/theme_flexium/home/preview';
 import type {Field, Section as Block, Settings, Strings} from '../home/types';
 
 interface Layout {
@@ -57,6 +58,8 @@ interface SiteFooterProps {
     palette: Record<string, string>;
     strings: Strings;
     editor: FooterEditorProps | null;
+    /** Edit mode: the saved footer with its texts as visitors see them, for the preview. */
+    preview?: Layout | null;
 }
 
 /** Container key: a column id, or 'bottom' for the bottom bar. */
@@ -334,7 +337,18 @@ function FooterPanel({panel, layout, editor, strings, palette, onClose, onChange
     );
 }
 
-export default function SiteFooter({layout: savedlayout, data, networks, palette, strings, editor}: SiteFooterProps) {
+export default function SiteFooter({layout: savedlayout, data, networks, palette, strings, editor,
+        preview}: SiteFooterProps) {
+    // Edit mode: the editors keep the typed texts, the blocks show them as visitors will.
+    useState(() => {
+        const seed = (blocks: Block[], shown: Block[] | undefined) => blocks.forEach((block, index) =>
+            seedSettings(block.settings, shown?.[index]?.settings, editor?.schema.blocks[block.type] ?? []));
+        savedlayout.columns.forEach((column, index) => seed(column.blocks, preview?.columns[index]?.blocks));
+        seed(savedlayout.bottom, preview?.bottom);
+    });
+    usePreviewTexts();
+    const shown = (block: Block): Block => (editor
+        ? {...block, settings: previewSettings(block.settings, editor.schema.blocks[block.type] ?? [])} : block);
     const id = useId();
     const [saved, setSaved] = useState<Layout>(savedlayout);
     const [layout, setLayout] = useState<Layout>(savedlayout);
@@ -460,7 +474,7 @@ export default function SiteFooter({layout: savedlayout, data, networks, palette
                 setDrop(null);
             }}
             onDragOver={event => overBlock(event, target, index)}>
-            <BlockView block={block} context={context} />
+            <BlockView block={shown(block)} context={context} />
         </BlockFrame>
     ) : !isEmptyBlock(block) && (
         <div key={block.id} className="flexium-footer__block"><BlockView block={block} context={context} /></div>
