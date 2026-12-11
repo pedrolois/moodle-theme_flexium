@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.4 (2026-12-11)
+
+- Fixed: course cards kept showing untranslated names after turning on the *Multi-Language Content* filter, *Filter
+  all strings* or *Content and headings*: the catalogue cached the course data per language only, and these settings
+  fire no event that purges it. The cache key now also carries the filter settings, so the next request formats the
+  names again (course full and short names, categories, summaries, tags and custom field values).
+- CUSTOMISING.md: what course cards translate, and with which settings.
+
 ## 1.0.3 (2026-12-03)
 
 - Multi-language content (and the other text filters) in every text typed in the theme's editors (#2):
