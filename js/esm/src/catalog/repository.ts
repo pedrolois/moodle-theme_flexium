@@ -62,16 +62,14 @@ export const saveCatalogLayout = async(layout: LayoutItem[], card: CardSettings,
 };
 
 /**
- * Upload an image as the default header of course cards (site administrators, edit mode).
+ * Upload a picture to the user's draft area with Moodle's own file picker upload (repository_ajax.php, as the
+ * file picker does). A web service then moves it where it belongs.
  *
- * The file goes to the user's draft area with Moodle's own file picker upload (repository_ajax.php, as the
- * file picker does), then theme_flexium_save_default_image moves it into the theme setting.
- *
- * @param file the chosen image
+ * @param file the chosen picture
  * @param upload upload target (course_renderer::image_upload_props())
- * @returns URL of the stored image
+ * @returns name of the file in the draft area
  */
-export const uploadDefaultImage = async(file: File, upload: ImageUpload): Promise<string> => {
+export const uploadToDraft = async(file: File, upload: ImageUpload): Promise<string> => {
     if (upload.maxbytes > 0 && file.size > upload.maxbytes) {
         throw new Error(`${file.name}: > ${Math.round(upload.maxbytes / 1048576)} MB`);
     }
@@ -84,23 +82,55 @@ export const uploadDefaultImage = async(file: File, upload: ImageUpload): Promis
     form.append('savepath', '/');
     form.append('title', file.name);
     form.append('overwrite', '1');
-    form.append('accepted_types[]', '.jpg');
-    form.append('accepted_types[]', '.jpeg');
-    form.append('accepted_types[]', '.png');
-    form.append('accepted_types[]', '.gif');
-    form.append('accepted_types[]', '.webp');
-    form.append('accepted_types[]', '.svg');
+    ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg'].forEach(type => form.append('accepted_types[]', type));
     const response = await fetch(upload.url, {method: 'POST', body: form, credentials: 'same-origin'});
     const result = await response.json() as {error?: string; file?: string; event?: string};
     if (result.error || !result.file) {
         throw new Error(result.error ?? response.statusText);
     }
+    return result.file;
+};
+
+/**
+ * Upload an image as the default header of course cards (site administrators, edit mode).
+ *
+ * The file goes to the user's draft area, then theme_flexium_save_default_image moves it into the theme setting.
+ *
+ * @param file the chosen image
+ * @param upload upload target (course_renderer::image_upload_props())
+ * @returns URL of the stored image
+ */
+export const uploadDefaultImage = async(file: File, upload: ImageUpload): Promise<string> => {
+    const filename = await uploadToDraft(file, upload);
     const saved = await fetchOne<{url: string}>({
         methodname: 'theme_flexium_save_default_image',
-        args: {draftitemid: upload.draftitemid, filename: result.file},
+        args: {draftitemid: upload.draftitemid, filename},
     });
     return saved.url;
 };
+
+/**
+ * Add a picture to the backgrounds of the coloured bands (site administrators, edit mode).
+ *
+ * @param file the chosen picture
+ * @param upload upload target (course_renderer::image_upload_props())
+ * @returns background value and URL of the stored picture
+ */
+export const uploadBackground = async(file: File, upload: ImageUpload): Promise<{key: string; url: string}> => {
+    const filename = await uploadToDraft(file, upload);
+    return fetchOne<{key: string; url: string}>({
+        methodname: 'theme_flexium_save_background',
+        args: {draftitemid: upload.draftitemid, filename},
+    });
+};
+
+/**
+ * Delete an uploaded background picture (site administrators, edit mode).
+ *
+ * @param key background value of the picture
+ */
+export const deleteBackground = (key: string): Promise<{deleted: boolean}> =>
+    fetchOne<{deleted: boolean}>({methodname: 'theme_flexium_delete_background', args: {key}});
 
 export const getCoursePreview = (courseid: number): Promise<CoursePreview> =>
     fetchOne<CoursePreview>({methodname: 'theme_flexium_get_course_preview', args: {courseid}}, {loginrequired: hasSession()});

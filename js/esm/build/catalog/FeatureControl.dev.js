@@ -29,6 +29,7 @@ import { jsxDEV } from "react/jsx-dev-runtime";
  */
 import { useId, useState } from "react";
 import WidgetList from "@moodle/lms/theme_flexium/catalog/WidgetList";
+import BackgroundPicker from "@moodle/lms/theme_flexium/home/Background";
 import { uploadDefaultImage } from "./repository";
 import { str } from "./utils";
 function ImageUploader({ upload, onUploaded, strings }) {
@@ -39,7 +40,7 @@ function ImageUploader({ upload, onUploaded, strings }) {
   if (!upload) {
     return /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__help", children: str(strings, "image_noupload") }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-      lineNumber: 62,
+      lineNumber: 65,
       columnNumber: 16
     }, this);
   }
@@ -58,13 +59,13 @@ function ImageUploader({ upload, onUploaded, strings }) {
     /* @__PURE__ */ jsxDEV("label", { htmlFor: id, className: `btn btn-sm btn-outline-primary${status.state === "uploading" ? " disabled" : ""}`, children: [
       /* @__PURE__ */ jsxDEV("i", { className: "fa fa-upload me-1", "aria-hidden": "true" }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-        lineNumber: 82,
+        lineNumber: 85,
         columnNumber: 17
       }, this),
       str(strings, status.state === "uploading" ? "image_uploading" : "image_upload")
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-      lineNumber: 81,
+      lineNumber: 84,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV(
@@ -84,7 +85,7 @@ function ImageUploader({ upload, onUploaded, strings }) {
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-        lineNumber: 85,
+        lineNumber: 88,
         columnNumber: 13
       },
       this
@@ -94,12 +95,12 @@ function ImageUploader({ upload, onUploaded, strings }) {
       status.state === "error" && str(strings, "image_uploaderror", status.message ?? "")
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-      lineNumber: 91,
+      lineNumber: 94,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-    lineNumber: 80,
+    lineNumber: 83,
     columnNumber: 9
   }, this);
 }
@@ -111,14 +112,50 @@ function FeatureControl({
   palette,
   strings,
   upload,
-  onUploaded
+  onUploaded,
+  onPaletteChange
 }) {
   const id = useId();
   const help = /* @__PURE__ */ jsxDEV("p", { id: `${id}-help`, className: "flexium-feature__help", children: definition.help }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-    lineNumber: 102,
+    lineNumber: 105,
     columnNumber: 18
   }, this);
+  if (definition.type === "background") {
+    return /* @__PURE__ */ jsxDEV("div", { className: "flexium-feature", "data-feature": definition.key, children: [
+      /* @__PURE__ */ jsxDEV("span", { className: "flexium-feature__label", children: definition.label }, void 0, false, {
+        fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
+        lineNumber: 110,
+        columnNumber: 17
+      }, this),
+      help,
+      /* @__PURE__ */ jsxDEV(
+        BackgroundPicker,
+        {
+          value,
+          onChange,
+          palette,
+          label: definition.label,
+          strings,
+          colour: true,
+          upload,
+          onPaletteChange
+        },
+        void 0,
+        false,
+        {
+          fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
+          lineNumber: 112,
+          columnNumber: 17
+        },
+        this
+      )
+    ] }, void 0, true, {
+      fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
+      lineNumber: 109,
+      columnNumber: 13
+    }, this);
+  }
   if (definition.type === "bool") {
     return /* @__PURE__ */ jsxDEV("div", { className: "flexium-feature", "data-feature": definition.key, children: [
       /* @__PURE__ */ jsxDEV("div", { className: "form-check form-switch", children: [
@@ -137,25 +174,25 @@ function FeatureControl({
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-            lineNumber: 108,
+            lineNumber: 122,
             columnNumber: 21
           },
           this
         ),
         /* @__PURE__ */ jsxDEV("label", { htmlFor: id, className: "form-check-label flexium-feature__label", children: definition.label }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-          lineNumber: 110,
+          lineNumber: 124,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-        lineNumber: 107,
+        lineNumber: 121,
         columnNumber: 17
       }, this),
       help
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-      lineNumber: 106,
+      lineNumber: 120,
       columnNumber: 13
     }, this);
   }
@@ -163,7 +200,7 @@ function FeatureControl({
     return /* @__PURE__ */ jsxDEV("div", { className: "flexium-feature flexium-feature--wide", "data-feature": definition.key, children: [
       /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__label mb-1", children: definition.label }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-        lineNumber: 120,
+        lineNumber: 134,
         columnNumber: 17
       }, this),
       help,
@@ -180,14 +217,14 @@ function FeatureControl({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-          lineNumber: 122,
+          lineNumber: 136,
           columnNumber: 17
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-      lineNumber: 119,
+      lineNumber: 133,
       columnNumber: 13
     }, this);
   }
@@ -196,7 +233,7 @@ function FeatureControl({
     return /* @__PURE__ */ jsxDEV("div", { className: "flexium-feature", "data-feature": definition.key, children: [
       /* @__PURE__ */ jsxDEV("label", { htmlFor: id, className: "flexium-feature__label", children: definition.label }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-        lineNumber: 133,
+        lineNumber: 147,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -209,7 +246,7 @@ function FeatureControl({
           onChange: (event) => onChange(event.target.value),
           children: definition.choices.map((choice) => /* @__PURE__ */ jsxDEV("option", { value: choice.key, children: choice.label }, choice.key, false, {
             fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-            lineNumber: 136,
+            lineNumber: 150,
             columnNumber: 55
           }, this))
         },
@@ -217,7 +254,7 @@ function FeatureControl({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-          lineNumber: 134,
+          lineNumber: 148,
           columnNumber: 17
         },
         this
@@ -237,31 +274,31 @@ function FeatureControl({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-          lineNumber: 142,
+          lineNumber: 156,
           columnNumber: 29
         },
         this
       )) }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-        lineNumber: 140,
+        lineNumber: 154,
         columnNumber: 21
       }, this),
       definition.key === "defaultimage" && onUploaded && /* @__PURE__ */ jsxDEV(ImageUploader, { upload: upload ?? null, onUploaded, strings }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-        lineNumber: 151,
+        lineNumber: 165,
         columnNumber: 21
       }, this),
       help
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-      lineNumber: 132,
+      lineNumber: 146,
       columnNumber: 13
     }, this);
   }
   return /* @__PURE__ */ jsxDEV("div", { className: "flexium-feature", "data-feature": definition.key, children: [
     /* @__PURE__ */ jsxDEV("label", { htmlFor: id, className: "flexium-feature__label", children: definition.label }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-      lineNumber: 160,
+      lineNumber: 174,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV(
@@ -279,7 +316,7 @@ function FeatureControl({
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-        lineNumber: 161,
+        lineNumber: 175,
         columnNumber: 13
       },
       this
@@ -287,7 +324,7 @@ function FeatureControl({
     help
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/FeatureControl.tsx",
-    lineNumber: 159,
+    lineNumber: 173,
     columnNumber: 9
   }, this);
 }

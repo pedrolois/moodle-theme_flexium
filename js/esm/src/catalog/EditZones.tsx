@@ -69,6 +69,8 @@ export interface EditZonesValue {
     palette: Record<string, string>;
     /** A new default header image was uploaded (URL): show it and select it. */
     onImageUploaded: (url: string) => void;
+    /** A background picture was uploaded or deleted: the new palette. */
+    onPaletteChange: (palette: Record<string, string>) => void;
     /** Zone whose options are open, '' for none, 'all' for every option. */
     active: string;
     setActive: (zone: string) => void;
@@ -302,7 +304,7 @@ function ZoneControls({zone, edit}: {zone: string; edit: EditZonesValue}) {
                     <FeatureControl key={key} definition={feature} value={edit.features[key] ?? ''}
                         onChange={value => edit.onFeatureChange(key, value)} palette={edit.palette}
                         strings={edit.editor.strings} upload={edit.editor.imageupload}
-                        onUploaded={edit.onImageUploaded} />
+                        onUploaded={edit.onImageUploaded} onPaletteChange={edit.onPaletteChange} />
                 );
             })}
         </div>

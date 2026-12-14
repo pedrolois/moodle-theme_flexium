@@ -37,6 +37,7 @@ import {Spotlight} from '@moodle/lms/theme_flexium/catalog/EditZones';
 import {warnOnLeave} from '@moodle/lms/theme_flexium/catalog/useCatalogEditor';
 import BlockView, {isEmptyBlock, str, type FooterData} from '@moodle/lms/theme_flexium/footer/Blocks';
 import SchemaForm from '@moodle/lms/theme_flexium/home/SchemaForm';
+import {previewSettings, seedSettings, usePreviewTexts} from '@moodle/lms/theme_flexium/home/preview';
 import type {Field, Section as Block, Settings, Strings} from '../home/types';
 
 interface Layout {
@@ -57,6 +58,8 @@ interface SiteFooterProps {
     palette: Record<string, string>;
     strings: Strings;
     editor: FooterEditorProps | null;
+    /** Edit mode: the saved footer with its texts as visitors see them, for the preview. */
+    preview?: Layout | null;
 }
 
 /** Container key: a column id, or 'bottom' for the bottom bar. */
@@ -159,9 +162,11 @@ const moveBlock = (layout: Layout, id: string, target: Target, index: number): L
  */
 const backgroundOf = (style: Settings, palette: Record<string, string>) => {
     const background = String(style.background || 'dark');
+    // A deleted uploaded picture leaves the plain background.
+    const image = background === 'palette' ? palette[String(style.palette || '1')] : undefined;
     return {
         className: `flexium-footer--${background === 'light' ? 'light' : 'dark'} flexium-footer--bg-${background}`,
-        style: background === 'palette' ? {backgroundImage: `url("${palette[String(style.palette || '1')]}")`} : undefined,
+        style: image ? {backgroundImage: `url("${image}")`} : undefined,
     };
 };
 
@@ -332,7 +337,18 @@ function FooterPanel({panel, layout, editor, strings, palette, onClose, onChange
     );
 }
 
-export default function SiteFooter({layout: savedlayout, data, networks, palette, strings, editor}: SiteFooterProps) {
+export default function SiteFooter({layout: savedlayout, data, networks, palette, strings, editor,
+        preview}: SiteFooterProps) {
+    // Edit mode: the editors keep the typed texts, the blocks show them as visitors will.
+    useState(() => {
+        const seed = (blocks: Block[], shown: Block[] | undefined) => blocks.forEach((block, index) =>
+            seedSettings(block.settings, shown?.[index]?.settings, editor?.schema.blocks[block.type] ?? []));
+        savedlayout.columns.forEach((column, index) => seed(column.blocks, preview?.columns[index]?.blocks));
+        seed(savedlayout.bottom, preview?.bottom);
+    });
+    usePreviewTexts();
+    const shown = (block: Block): Block => (editor
+        ? {...block, settings: previewSettings(block.settings, editor.schema.blocks[block.type] ?? [])} : block);
     const id = useId();
     const [saved, setSaved] = useState<Layout>(savedlayout);
     const [layout, setLayout] = useState<Layout>(savedlayout);
@@ -350,6 +366,17 @@ export default function SiteFooter({layout: savedlayout, data, networks, palette
     useEffect(() => {
         document.body.classList.toggle('flexium-nomoodlefooter', layout.style.moodlebutton === false);
     }, [layout.style.moodlebutton]);
+
+    // The help button wand saved "Moodle's footer button": take the new value, so saving the footer keeps it.
+    useEffect(() => {
+        const listener = (event: Event) => {
+            const moodlebutton = (event as CustomEvent<{show: boolean}>).detail.show;
+            setSaved(current => ({...current, style: {...current.style, moodlebutton}}));
+            setLayout(current => ({...current, style: {...current.style, moodlebutton}}));
+        };
+        document.addEventListener('flexium:moodlebutton', listener);
+        return () => document.removeEventListener('flexium:moodlebutton', listener);
+    }, []);
 
     const background = backgroundOf(layout.style, palette);
     const activeid = panel?.kind === 'block' ? panel.id : '';
@@ -395,6 +422,9 @@ export default function SiteFooter({layout: savedlayout, data, networks, palette
                 setSaved(next);
                 setLayout(next);
                 setStatus('saved');
+                // The help button wand shows the same switch.
+                document.dispatchEvent(new CustomEvent('flexium:moodlebutton',
+                    {detail: {show: next.style.moodlebutton !== false}}));
                 return next;
             })
             .catch(() => setStatus('error'));
@@ -444,7 +474,7 @@ export default function SiteFooter({layout: savedlayout, data, networks, palette
                 setDrop(null);
             }}
             onDragOver={event => overBlock(event, target, index)}>
-            <BlockView block={block} context={context} />
+            <BlockView block={shown(block)} context={context} />
         </BlockFrame>
     ) : !isEmptyBlock(block) && (
         <div key={block.id} className="flexium-footer__block"><BlockView block={block} context={context} /></div>

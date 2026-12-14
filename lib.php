@@ -24,7 +24,7 @@
  */
 
 /** File areas of the theme settings, served by theme_flexium_pluginfile(). */
-const THEME_FLEXIUM_FILEAREAS = ['loginbackgroundimage', 'backgroundimage', 'defaultcourseimage'];
+const THEME_FLEXIUM_FILEAREAS = ['loginbackgroundimage', 'backgroundimage', 'defaultcourseimage', 'backgrounds'];
 
 /**
  * Returns the main SCSS: the Boost default preset followed by the Flexium styles.
@@ -52,7 +52,8 @@ function theme_flexium_get_pre_scss($theme): string {
 }
 
 /**
- * Serve the files of the theme settings (login and site background images, default course header).
+ * Serve the files of the theme settings (login and site background images, default course header) and the uploaded
+ * background pictures.
  *
  * @param stdClass $course
  * @param stdClass $cm
@@ -64,6 +65,18 @@ function theme_flexium_get_pre_scss($theme): string {
  * @return bool
  */
 function theme_flexium_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+    if ($context->contextlevel == CONTEXT_SYSTEM && $filearea === \theme_flexium\local\backgrounds::FILEAREA) {
+        // Uploaded backgrounds: cached for a day, not the 60 days of the settings files, so deleted ones go away.
+        array_shift($args); // Revision (time the picture was added).
+        $file = get_file_storage()->get_file($context->id, 'theme_flexium', $filearea, 0, '/', clean_param(
+            (string) array_pop($args),
+            PARAM_FILE
+        ));
+        if (!$file || $args) {
+            send_file_not_found();
+        }
+        send_stored_file($file, DAYSECS, 0, $forcedownload, $options + ['cacheability' => 'public']);
+    }
     if ($context->contextlevel == CONTEXT_SYSTEM && in_array($filearea, THEME_FLEXIUM_FILEAREAS, true)) {
         $theme = theme_config::load('flexium');
         if (!array_key_exists('cacheability', $options)) {

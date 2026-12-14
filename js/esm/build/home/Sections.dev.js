@@ -27,6 +27,7 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useEffect, useRef, useState } from "react";
+import { bandBackground, isColour } from "./Background";
 import { getSectionCourses } from "./repository";
 const str = /* @__PURE__ */ __name((strings, key, a = "") => (strings[key] ?? key).replace("{$a}", String(a)), "str");
 const text = /* @__PURE__ */ __name((settings, key) => typeof settings[key] === "string" ? settings[key] : "", "text");
@@ -41,132 +42,122 @@ function Heading({ settings, centred = false }) {
   return /* @__PURE__ */ jsxDEV("div", { className: `flexium-home__heading${centred ? " text-center" : ""}`, children: [
     title && /* @__PURE__ */ jsxDEV("h2", { className: "flexium-home__title", children: title }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 71,
+      lineNumber: 72,
       columnNumber: 23
     }, this),
     subtitle && /* @__PURE__ */ jsxDEV("p", { className: "flexium-home__subtitle", children: subtitle }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 72,
+      lineNumber: 73,
       columnNumber: 26
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-    lineNumber: 70,
+    lineNumber: 71,
     columnNumber: 9
   }, this);
 }
 __name(Heading, "Heading");
 function Hero({ settings, context }) {
-  const image = context.palette[text(settings, "style")] ?? "";
+  const background = bandBackground(text(settings, "style"), context.palette);
   const align = text(settings, "align") || "left";
-  return /* @__PURE__ */ jsxDEV(
-    "div",
-    {
-      className: `flexium-hero flexium-hero--${text(settings, "height") || "lg"} flexium-hero--${align}`,
-      style: { backgroundImage: image ? `url("${image}")` : void 0 },
-      children: /* @__PURE__ */ jsxDEV("div", { className: "flexium-hero__content", children: [
-        /* @__PURE__ */ jsxDEV("h2", { className: "flexium-hero__title", children: text(settings, "title") || context.sitename }, void 0, false, {
-          fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-          lineNumber: 87,
-          columnNumber: 17
-        }, this),
-        text(settings, "text") && /* @__PURE__ */ jsxDEV("p", { className: "flexium-hero__text", children: text(settings, "text") }, void 0, false, {
-          fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-          lineNumber: 88,
-          columnNumber: 44
-        }, this),
-        settings.search === true && /* @__PURE__ */ jsxDEV("form", { className: "flexium-hero__search", action: context.catalogurl, method: "get", role: "search", children: [
-          /* @__PURE__ */ jsxDEV("i", { className: "fa fa-magnifying-glass", "aria-hidden": "true" }, void 0, false, {
-            fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 91,
-            columnNumber: 25
-          }, this),
-          /* @__PURE__ */ jsxDEV(
-            "input",
-            {
-              type: "search",
-              name: "q",
-              className: "form-control form-control-lg",
-              placeholder: str(context.strings, "home_searchplaceholder"),
-              "aria-label": str(context.strings, "home_search")
-            },
-            void 0,
-            false,
-            {
-              fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-              lineNumber: 92,
-              columnNumber: 25
-            },
-            this
-          ),
-          /* @__PURE__ */ jsxDEV("button", { type: "submit", className: "btn btn-primary btn-lg", children: str(context.strings, "home_search") }, void 0, false, {
-            fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 95,
-            columnNumber: 25
-          }, this)
-        ] }, void 0, true, {
-          fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-          lineNumber: 90,
-          columnNumber: 21
-        }, this),
-        (text(settings, "buttontext") || text(settings, "button2text")) && /* @__PURE__ */ jsxDEV("div", { className: "flexium-hero__buttons", children: [
-          text(settings, "buttontext") && /* @__PURE__ */ jsxDEV("a", { className: "btn btn-light btn-lg", href: text(settings, "buttonurl") || context.catalogurl, children: text(settings, "buttontext") }, void 0, false, {
-            fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 101,
-            columnNumber: 29
-          }, this),
-          text(settings, "button2text") && /* @__PURE__ */ jsxDEV("a", { className: "btn btn-outline-light btn-lg", href: text(settings, "button2url") || "#", children: text(settings, "button2text") }, void 0, false, {
-            fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 106,
-            columnNumber: 29
-          }, this)
-        ] }, void 0, true, {
-          fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-          lineNumber: 99,
-          columnNumber: 21
-        }, this)
-      ] }, void 0, true, {
-        fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 86,
-        columnNumber: 13
-      }, this)
-    },
-    void 0,
-    false,
-    {
+  const tone = background.light ? "dark" : "light";
+  return /* @__PURE__ */ jsxDEV("div", { className: `flexium-hero flexium-hero--${text(settings, "height") || "lg"} flexium-hero--${align}` + (background.light ? " flexium-band--light" : ""), style: background.style, children: /* @__PURE__ */ jsxDEV("div", { className: "flexium-hero__content", children: [
+    /* @__PURE__ */ jsxDEV("h2", { className: "flexium-hero__title", children: text(settings, "title") || context.sitename }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 84,
-      columnNumber: 9
-    },
-    this
-  );
+      lineNumber: 89,
+      columnNumber: 17
+    }, this),
+    text(settings, "text") && /* @__PURE__ */ jsxDEV("p", { className: "flexium-hero__text", children: text(settings, "text") }, void 0, false, {
+      fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
+      lineNumber: 90,
+      columnNumber: 44
+    }, this),
+    settings.search === true && /* @__PURE__ */ jsxDEV("form", { className: "flexium-hero__search", action: context.catalogurl, method: "get", role: "search", children: [
+      /* @__PURE__ */ jsxDEV("i", { className: "fa fa-magnifying-glass", "aria-hidden": "true" }, void 0, false, {
+        fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
+        lineNumber: 93,
+        columnNumber: 25
+      }, this),
+      /* @__PURE__ */ jsxDEV(
+        "input",
+        {
+          type: "search",
+          name: "q",
+          className: "form-control form-control-lg",
+          placeholder: str(context.strings, "home_searchplaceholder"),
+          "aria-label": str(context.strings, "home_search")
+        },
+        void 0,
+        false,
+        {
+          fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
+          lineNumber: 94,
+          columnNumber: 25
+        },
+        this
+      ),
+      /* @__PURE__ */ jsxDEV("button", { type: "submit", className: "btn btn-primary btn-lg", children: str(context.strings, "home_search") }, void 0, false, {
+        fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
+        lineNumber: 97,
+        columnNumber: 25
+      }, this)
+    ] }, void 0, true, {
+      fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
+      lineNumber: 92,
+      columnNumber: 21
+    }, this),
+    (text(settings, "buttontext") || text(settings, "button2text")) && /* @__PURE__ */ jsxDEV("div", { className: "flexium-hero__buttons", children: [
+      text(settings, "buttontext") && /* @__PURE__ */ jsxDEV("a", { className: `btn btn-${tone} btn-lg`, href: text(settings, "buttonurl") || context.catalogurl, children: text(settings, "buttontext") }, void 0, false, {
+        fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
+        lineNumber: 103,
+        columnNumber: 29
+      }, this),
+      text(settings, "button2text") && /* @__PURE__ */ jsxDEV("a", { className: `btn btn-outline-${tone} btn-lg`, href: text(settings, "button2url") || "#", children: text(settings, "button2text") }, void 0, false, {
+        fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
+        lineNumber: 108,
+        columnNumber: 29
+      }, this)
+    ] }, void 0, true, {
+      fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
+      lineNumber: 101,
+      columnNumber: 21
+    }, this)
+  ] }, void 0, true, {
+    fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
+    lineNumber: 88,
+    columnNumber: 13
+  }, this) }, void 0, false, {
+    fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
+    lineNumber: 86,
+    columnNumber: 9
+  }, this);
 }
 __name(Hero, "Hero");
 function CourseTile({ course }) {
   return /* @__PURE__ */ jsxDEV("article", { className: "flexium-hometile", children: [
     /* @__PURE__ */ jsxDEV("div", { className: "flexium-hometile__image", style: { backgroundImage: `url("${course.image}")` } }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 123,
+      lineNumber: 125,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "flexium-hometile__body", children: [
       course.categoryname && /* @__PURE__ */ jsxDEV("p", { className: "flexium-hometile__category", children: course.categoryname }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 125,
+        lineNumber: 127,
         columnNumber: 41
       }, this),
       /* @__PURE__ */ jsxDEV("h3", { className: "flexium-hometile__title", children: /* @__PURE__ */ jsxDEV("a", { href: course.url, className: "flexium-hometile__link", children: course.fullname }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 127,
+        lineNumber: 129,
         columnNumber: 21
       }, this) }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 126,
+        lineNumber: 128,
         columnNumber: 17
       }, this),
       course.summary && /* @__PURE__ */ jsxDEV("p", { className: "flexium-hometile__summary", children: course.summary }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 129,
+        lineNumber: 131,
         columnNumber: 36
       }, this),
       course.progress >= 0 && /* @__PURE__ */ jsxDEV(
@@ -179,7 +170,7 @@ function CourseTile({ course }) {
           "aria-valuemax": 100,
           children: /* @__PURE__ */ jsxDEV("div", { className: "progress-bar", style: { width: `${course.progress}%` } }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 133,
+            lineNumber: 135,
             columnNumber: 25
           }, this)
         },
@@ -187,19 +178,19 @@ function CourseTile({ course }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-          lineNumber: 131,
+          lineNumber: 133,
           columnNumber: 21
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 124,
+      lineNumber: 126,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-    lineNumber: 122,
+    lineNumber: 124,
     columnNumber: 9
   }, this);
 }
@@ -255,7 +246,7 @@ function Courses({ settings, context }) {
         /* @__PURE__ */ jsxDEV("div", { className: "flexium-home__row", children: [
           /* @__PURE__ */ jsxDEV(Heading, { settings }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 197,
+            lineNumber: 199,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "flexium-home__rowtools", children: [
@@ -269,7 +260,7 @@ function Courses({ settings, context }) {
                   "aria-label": str(context.strings, "home_previous"),
                   children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-chevron-left", "aria-hidden": "true" }, void 0, false, {
                     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-                    lineNumber: 203,
+                    lineNumber: 205,
                     columnNumber: 33
                   }, this)
                 },
@@ -277,7 +268,7 @@ function Courses({ settings, context }) {
                 false,
                 {
                   fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-                  lineNumber: 201,
+                  lineNumber: 203,
                   columnNumber: 29
                 },
                 this
@@ -291,7 +282,7 @@ function Courses({ settings, context }) {
                   "aria-label": str(context.strings, "home_next"),
                   children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-chevron-right", "aria-hidden": "true" }, void 0, false, {
                     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-                    lineNumber: 207,
+                    lineNumber: 209,
                     columnNumber: 33
                   }, this)
                 },
@@ -299,39 +290,39 @@ function Courses({ settings, context }) {
                 false,
                 {
                   fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-                  lineNumber: 205,
+                  lineNumber: 207,
                   columnNumber: 29
                 },
                 this
               )
             ] }, void 0, true, {
               fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-              lineNumber: 200,
+              lineNumber: 202,
               columnNumber: 25
             }, this),
             /* @__PURE__ */ jsxDEV("a", { className: "flexium-home__viewall", href: context.catalogurl, children: str(context.strings, "home_viewall") }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-              lineNumber: 211,
+              lineNumber: 213,
               columnNumber: 21
             }, this)
           ] }, void 0, true, {
             fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 198,
+            lineNumber: 200,
             columnNumber: 17
           }, this)
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-          lineNumber: 196,
+          lineNumber: 198,
           columnNumber: 13
         }, this),
         !courses && /* @__PURE__ */ jsxDEV("p", { className: "flexium-home__muted", children: str(context.strings, "catalog_loading") }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-          lineNumber: 214,
+          lineNumber: 216,
           columnNumber: 26
         }, this),
         courses && courses.length === 0 && /* @__PURE__ */ jsxDEV("p", { className: "flexium-home__muted", children: str(context.strings, "home_nocourses") }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-          lineNumber: 215,
+          lineNumber: 217,
           columnNumber: 49
         }, this),
         courses && courses.length > 0 && /* @__PURE__ */ jsxDEV(
@@ -342,11 +333,11 @@ function Courses({ settings, context }) {
             style: { "--flexium-columns": columns },
             children: courses.map((course) => /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV(CourseTile, { course }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-              lineNumber: 219,
+              lineNumber: 221,
               columnNumber: 64
             }, this) }, course.id, false, {
               fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-              lineNumber: 219,
+              lineNumber: 221,
               columnNumber: 44
             }, this))
           },
@@ -354,7 +345,7 @@ function Courses({ settings, context }) {
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 217,
+            lineNumber: 219,
             columnNumber: 17
           },
           this
@@ -365,7 +356,7 @@ function Courses({ settings, context }) {
     true,
     {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 194,
+      lineNumber: 196,
       columnNumber: 9
     },
     this
@@ -378,7 +369,7 @@ function Categories({ settings, context }) {
   return /* @__PURE__ */ jsxDEV("div", { children: [
     /* @__PURE__ */ jsxDEV(Heading, { settings }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 234,
+      lineNumber: 236,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("ul", { className: chips ? "flexium-home__chips" : "flexium-home__categories", children: categories.map((category, index) => /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV(
@@ -390,12 +381,12 @@ function Categories({ settings, context }) {
         children: [
           /* @__PURE__ */ jsxDEV("span", { className: "flexium-home__categoryname", children: category.name }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 240,
+            lineNumber: 242,
             columnNumber: 29
           }, this),
           /* @__PURE__ */ jsxDEV("span", { className: "flexium-home__categorycount", children: str(context.strings, "home_coursecount", category.coursecount) }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 241,
+            lineNumber: 243,
             columnNumber: 29
           }, this)
         ]
@@ -404,22 +395,22 @@ function Categories({ settings, context }) {
       true,
       {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 238,
+        lineNumber: 240,
         columnNumber: 25
       },
       this
     ) }, category.id, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 237,
+      lineNumber: 239,
       columnNumber: 21
     }, this)) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 235,
+      lineNumber: 237,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-    lineNumber: 233,
+    lineNumber: 235,
     columnNumber: 9
   }, this);
 }
@@ -436,46 +427,50 @@ function Stats({ settings, context }) {
   return /* @__PURE__ */ jsxDEV("div", { children: [
     /* @__PURE__ */ jsxDEV(Heading, { settings, centred: true }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 266,
+      lineNumber: 268,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("ul", { className: `flexium-home__stats flexium-home__stats--${text(settings, "style") || "cards"}`, children: keys.map((key) => /* @__PURE__ */ jsxDEV("li", { className: "flexium-home__stat", children: [
       /* @__PURE__ */ jsxDEV("i", { className: `${STAT_ICONS[key] ?? "fa fa-circle"} flexium-home__staticon`, "aria-hidden": "true" }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 270,
+        lineNumber: 272,
         columnNumber: 25
       }, this),
       /* @__PURE__ */ jsxDEV("span", { className: "flexium-home__statvalue", children: format.format(context.data?.stats[key] ?? 0) }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 271,
+        lineNumber: 273,
         columnNumber: 25
       }, this),
       /* @__PURE__ */ jsxDEV("span", { className: "flexium-home__statlabel", children: str(context.strings, `home_stat_${key}`) }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 272,
+        lineNumber: 274,
         columnNumber: 25
       }, this)
     ] }, key, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 269,
+      lineNumber: 271,
       columnNumber: 21
     }, this)) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 267,
+      lineNumber: 269,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-    lineNumber: 265,
+    lineNumber: 267,
     columnNumber: 9
   }, this);
 }
 __name(Stats, "Stats");
+const iconColour = /* @__PURE__ */ __name((item, settings) => {
+  const colour = [item.color, settings.iconcolor].find((value) => typeof value === "string" && isColour(value));
+  return colour ? { "--flexium-icon-colour": colour } : void 0;
+}, "iconColour");
 function Features({ settings }) {
   return /* @__PURE__ */ jsxDEV("div", { children: [
     /* @__PURE__ */ jsxDEV(Heading, { settings, centred: true }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 286,
+      lineNumber: 299,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV(
@@ -484,28 +479,28 @@ function Features({ settings }) {
         className: "flexium-home__features",
         style: { "--flexium-columns": num(settings, "columns", 3) },
         children: items(settings).map((item, index) => /* @__PURE__ */ jsxDEV("li", { className: "flexium-home__feature", children: [
-          /* @__PURE__ */ jsxDEV("span", { className: "flexium-home__featureicon", children: /* @__PURE__ */ jsxDEV("i", { className: item.icon || "fa fa-star", "aria-hidden": "true" }, void 0, false, {
+          /* @__PURE__ */ jsxDEV("span", { className: "flexium-home__featureicon", style: iconColour(item, settings), children: /* @__PURE__ */ jsxDEV("i", { className: item.icon || "fa fa-star", "aria-hidden": "true" }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 292,
+            lineNumber: 305,
             columnNumber: 29
           }, this) }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 291,
+            lineNumber: 304,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV("h3", { className: "flexium-home__featuretitle", children: item.title }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 294,
+            lineNumber: 307,
             columnNumber: 25
           }, this),
           /* @__PURE__ */ jsxDEV("p", { className: "flexium-home__featuretext", children: item.text }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 295,
+            lineNumber: 308,
             columnNumber: 25
           }, this)
         ] }, index, true, {
           fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-          lineNumber: 290,
+          lineNumber: 303,
           columnNumber: 21
         }, this))
       },
@@ -513,14 +508,14 @@ function Features({ settings }) {
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 287,
+        lineNumber: 300,
         columnNumber: 13
       },
       this
     )
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-    lineNumber: 285,
+    lineNumber: 298,
     columnNumber: 9
   }, this);
 }
@@ -529,68 +524,79 @@ function Steps({ settings }) {
   return /* @__PURE__ */ jsxDEV("div", { children: [
     /* @__PURE__ */ jsxDEV(Heading, { settings, centred: true }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 309,
+      lineNumber: 322,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("ol", { className: "flexium-home__steps", children: items(settings).map((item, index) => /* @__PURE__ */ jsxDEV("li", { className: "flexium-home__step", children: [
       /* @__PURE__ */ jsxDEV("span", { className: "flexium-home__stepnumber", "aria-hidden": "true", children: index + 1 }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 313,
+        lineNumber: 326,
         columnNumber: 25
       }, this),
       /* @__PURE__ */ jsxDEV("h3", { className: "flexium-home__featuretitle", children: item.title }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 314,
+        lineNumber: 327,
         columnNumber: 25
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "flexium-home__featuretext", children: item.text }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 315,
+        lineNumber: 328,
         columnNumber: 25
       }, this)
     ] }, index, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 312,
+      lineNumber: 325,
       columnNumber: 21
     }, this)) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 310,
+      lineNumber: 323,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-    lineNumber: 308,
+    lineNumber: 321,
     columnNumber: 9
   }, this);
 }
 __name(Steps, "Steps");
 function Cta({ settings, context }) {
-  const image = context.palette[text(settings, "style")] ?? "";
-  return /* @__PURE__ */ jsxDEV("div", { className: "flexium-home__cta", style: { backgroundImage: image ? `url("${image}")` : void 0 }, children: [
+  const background = bandBackground(text(settings, "style"), context.palette);
+  return /* @__PURE__ */ jsxDEV("div", { className: `flexium-home__cta${background.light ? " flexium-band--light" : ""}`, style: background.style, children: [
     /* @__PURE__ */ jsxDEV("div", { children: [
       /* @__PURE__ */ jsxDEV("h2", { className: "flexium-home__ctatitle", children: text(settings, "title") }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 331,
+        lineNumber: 344,
         columnNumber: 17
       }, this),
       text(settings, "text") && /* @__PURE__ */ jsxDEV("p", { className: "flexium-home__ctatext", children: text(settings, "text") }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 332,
+        lineNumber: 345,
         columnNumber: 44
       }, this)
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 330,
+      lineNumber: 343,
       columnNumber: 13
     }, this),
-    text(settings, "buttontext") && /* @__PURE__ */ jsxDEV("a", { className: "btn btn-light btn-lg", href: text(settings, "buttonurl") || context.catalogurl, children: text(settings, "buttontext") }, void 0, false, {
-      fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 335,
-      columnNumber: 17
-    }, this)
+    text(settings, "buttontext") && /* @__PURE__ */ jsxDEV(
+      "a",
+      {
+        className: `btn btn-${background.light ? "dark" : "light"} btn-lg`,
+        href: text(settings, "buttonurl") || context.catalogurl,
+        children: text(settings, "buttontext")
+      },
+      void 0,
+      false,
+      {
+        fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
+        lineNumber: 348,
+        columnNumber: 17
+      },
+      this
+    )
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-    lineNumber: 329,
+    lineNumber: 342,
     columnNumber: 9
   }, this);
 }
@@ -599,59 +605,59 @@ function Testimonials({ settings }) {
   return /* @__PURE__ */ jsxDEV("div", { children: [
     /* @__PURE__ */ jsxDEV(Heading, { settings, centred: true }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 349,
+      lineNumber: 363,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("ul", { className: "flexium-home__quotes", children: items(settings).map((item, index) => /* @__PURE__ */ jsxDEV("li", { className: "flexium-home__quote", children: [
       /* @__PURE__ */ jsxDEV("i", { className: "fa fa-quote-left flexium-home__quoteicon", "aria-hidden": "true" }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 353,
+        lineNumber: 367,
         columnNumber: 25
       }, this),
       /* @__PURE__ */ jsxDEV("blockquote", { className: "flexium-home__quotetext", children: item.quote }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 354,
+        lineNumber: 368,
         columnNumber: 25
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "flexium-home__quotename", children: [
         /* @__PURE__ */ jsxDEV("span", { className: "flexium-home__avatar", "aria-hidden": "true", children: (item.name || "?").charAt(0) }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-          lineNumber: 356,
+          lineNumber: 370,
           columnNumber: 29
         }, this),
         /* @__PURE__ */ jsxDEV("span", { children: [
           /* @__PURE__ */ jsxDEV("strong", { children: item.name }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 358,
+            lineNumber: 372,
             columnNumber: 33
           }, this),
           item.role && /* @__PURE__ */ jsxDEV("span", { className: "d-block flexium-home__muted", children: item.role }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-            lineNumber: 359,
+            lineNumber: 373,
             columnNumber: 47
           }, this)
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-          lineNumber: 357,
+          lineNumber: 371,
           columnNumber: 29
         }, this)
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 355,
+        lineNumber: 369,
         columnNumber: 25
       }, this)
     ] }, index, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 352,
+      lineNumber: 366,
       columnNumber: 21
     }, this)) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 350,
+      lineNumber: 364,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-    lineNumber: 348,
+    lineNumber: 362,
     columnNumber: 9
   }, this);
 }
@@ -660,32 +666,32 @@ function Faq({ settings }) {
   return /* @__PURE__ */ jsxDEV("div", { className: "flexium-home__narrow", children: [
     /* @__PURE__ */ jsxDEV(Heading, { settings, centred: true }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 375,
+      lineNumber: 389,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "flexium-home__faq", children: items(settings).map((item, index) => /* @__PURE__ */ jsxDEV("details", { className: "flexium-home__faqitem", children: [
       /* @__PURE__ */ jsxDEV("summary", { children: item.question }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 379,
+        lineNumber: 393,
         columnNumber: 25
       }, this),
       /* @__PURE__ */ jsxDEV("p", { children: item.answer }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 380,
+        lineNumber: 394,
         columnNumber: 25
       }, this)
     ] }, index, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 378,
+      lineNumber: 392,
       columnNumber: 21
     }, this)) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 376,
+      lineNumber: 390,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-    lineNumber: 374,
+    lineNumber: 388,
     columnNumber: 9
   }, this);
 }
@@ -694,29 +700,29 @@ function Logos({ settings }) {
   return /* @__PURE__ */ jsxDEV("div", { children: [
     /* @__PURE__ */ jsxDEV(Heading, { settings, centred: true }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 394,
+      lineNumber: 408,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("ul", { className: "flexium-home__logos", children: items(settings).map((item, index) => /* @__PURE__ */ jsxDEV("li", { children: item.url ? /* @__PURE__ */ jsxDEV("a", { href: item.url, className: "flexium-home__logo", children: item.name }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 398,
+      lineNumber: 412,
       columnNumber: 37
     }, this) : /* @__PURE__ */ jsxDEV("span", { className: "flexium-home__logo", children: item.name }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 399,
+      lineNumber: 413,
       columnNumber: 31
     }, this) }, index, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 397,
+      lineNumber: 411,
       columnNumber: 21
     }, this)) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 395,
+      lineNumber: 409,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-    lineNumber: 393,
+    lineNumber: 407,
     columnNumber: 9
   }, this);
 }
@@ -726,37 +732,37 @@ function News({ settings, context }) {
   return /* @__PURE__ */ jsxDEV("div", { children: [
     /* @__PURE__ */ jsxDEV(Heading, { settings }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 414,
+      lineNumber: 428,
       columnNumber: 13
     }, this),
     news.length === 0 && /* @__PURE__ */ jsxDEV("p", { className: "flexium-home__muted", children: str(context.strings, "home_nonews") }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 415,
+      lineNumber: 429,
       columnNumber: 35
     }, this),
     /* @__PURE__ */ jsxDEV("ul", { className: "flexium-home__news", children: news.map((item) => /* @__PURE__ */ jsxDEV("li", { className: "flexium-home__newsitem", children: [
       /* @__PURE__ */ jsxDEV("span", { className: "flexium-home__muted", children: item.date }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 419,
+        lineNumber: 433,
         columnNumber: 25
       }, this),
       /* @__PURE__ */ jsxDEV("a", { href: item.url, children: item.title }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 420,
+        lineNumber: 434,
         columnNumber: 25
       }, this)
     ] }, item.url, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 418,
+      lineNumber: 432,
       columnNumber: 21
     }, this)) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 416,
+      lineNumber: 430,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-    lineNumber: 413,
+    lineNumber: 427,
     columnNumber: 9
   }, this);
 }
@@ -765,17 +771,17 @@ function Text({ settings }) {
   return /* @__PURE__ */ jsxDEV("div", { className: "flexium-home__narrow", children: [
     /* @__PURE__ */ jsxDEV(Heading, { settings }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 434,
+      lineNumber: 448,
       columnNumber: 13
     }, this),
     text(settings, "html").split(/\n{2,}/).map((paragraph, index) => /* @__PURE__ */ jsxDEV("p", { children: paragraph }, index, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 435,
+      lineNumber: 449,
       columnNumber: 79
     }, this))
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-    lineNumber: 433,
+    lineNumber: 447,
     columnNumber: 9
   }, this);
 }
@@ -798,17 +804,17 @@ function SiteContent({ html }) {
   return /* @__PURE__ */ jsxDEV("div", { className: "flexium-home__sitecontent", children: [
     /* @__PURE__ */ jsxDEV("div", { ref: holder }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 462,
+      lineNumber: 476,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { dangerouslySetInnerHTML: { __html: html } }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-      lineNumber: 463,
+      lineNumber: 477,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-    lineNumber: 461,
+    lineNumber: 475,
     columnNumber: 9
   }, this);
 }
@@ -819,86 +825,86 @@ function SectionView({ section, context }) {
     case "hero":
       return /* @__PURE__ */ jsxDEV(Hero, { settings, context }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 474,
+        lineNumber: 488,
         columnNumber: 29
       }, this);
     case "courses":
       return /* @__PURE__ */ jsxDEV(Courses, { settings, context }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 475,
+        lineNumber: 489,
         columnNumber: 32
       }, this);
     case "categories":
       return /* @__PURE__ */ jsxDEV(Categories, { settings, context }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 476,
+        lineNumber: 490,
         columnNumber: 35
       }, this);
     case "stats":
       return /* @__PURE__ */ jsxDEV(Stats, { settings, context }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 477,
+        lineNumber: 491,
         columnNumber: 30
       }, this);
     case "features":
       return /* @__PURE__ */ jsxDEV(Features, { settings }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 478,
+        lineNumber: 492,
         columnNumber: 33
       }, this);
     case "steps":
       return /* @__PURE__ */ jsxDEV(Steps, { settings }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 479,
+        lineNumber: 493,
         columnNumber: 30
       }, this);
     case "cta":
       return /* @__PURE__ */ jsxDEV(Cta, { settings, context }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 480,
+        lineNumber: 494,
         columnNumber: 28
       }, this);
     case "testimonials":
       return /* @__PURE__ */ jsxDEV(Testimonials, { settings }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 481,
+        lineNumber: 495,
         columnNumber: 37
       }, this);
     case "faq":
       return /* @__PURE__ */ jsxDEV(Faq, { settings }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 482,
+        lineNumber: 496,
         columnNumber: 28
       }, this);
     case "logos":
       return /* @__PURE__ */ jsxDEV(Logos, { settings }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 483,
+        lineNumber: 497,
         columnNumber: 30
       }, this);
     case "news":
       return /* @__PURE__ */ jsxDEV(News, { settings, context }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 484,
+        lineNumber: 498,
         columnNumber: 29
       }, this);
     case "text":
       return /* @__PURE__ */ jsxDEV(Text, { settings }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 485,
+        lineNumber: 499,
         columnNumber: 29
       }, this);
     // Moodle's own site home content, rendered by Moodle.
     case "sitecontent":
       return /* @__PURE__ */ jsxDEV(SiteContent, { html: context.sitecontent }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 488,
+        lineNumber: 502,
         columnNumber: 20
       }, this);
     case "spacer":
       return /* @__PURE__ */ jsxDEV("div", { className: `flexium-home__spacer flexium-home__spacer--${text(settings, "size") || "md"}` }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Sections.tsx",
-        lineNumber: 490,
+        lineNumber: 504,
         columnNumber: 20
       }, this);
     default:

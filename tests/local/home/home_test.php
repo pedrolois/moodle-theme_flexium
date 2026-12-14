@@ -110,6 +110,23 @@ final class home_test extends \advanced_testcase {
         $this->assertStringNotContainsString('<script>', $faq['items'][0]['answer']);
         $this->assertSame('https://example.com/a?b=c', $page['sections'][1]['settings']['buttonurl']);
 
+        // Colours and backgrounds: valid ones kept (lower case), others dropped; plain style choices untouched.
+        $styled = home::clean(['sections' => [
+            ['id' => 'h', 'type' => 'hero', 'settings' => ['style' => 'grad:45:#AABBCC:#000000']],
+            ['id' => 'c', 'type' => 'cta', 'settings' => ['style' => '#zzzzzz']],
+            ['id' => 'f', 'type' => 'features', 'settings' => [
+                'style' => 'cards',
+                'iconcolor' => '#FF0000',
+                'items' => [['color' => 'red'], ['color' => '#00ff00']],
+            ]],
+        ]]);
+        $this->assertSame('grad:45:#aabbcc:#000000', $styled['sections'][0]['settings']['style']);
+        $this->assertSame('', $styled['sections'][1]['settings']['style']);
+        $features = $styled['sections'][2]['settings'];
+        $this->assertSame('cards', $features['style']);
+        $this->assertSame('#ff0000', $features['iconcolor']);
+        $this->assertSame(['', '#00ff00'], array_column($features['items'], 'color'));
+
         // At most MAX_SECTIONS sections.
         $many = home::clean(['sections' => array_fill(0, home::MAX_SECTIONS + 5, ['type' => 'spacer'])]);
         $this->assertCount(home::MAX_SECTIONS, $many['sections']);

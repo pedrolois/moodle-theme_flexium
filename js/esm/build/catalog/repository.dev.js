@@ -44,7 +44,7 @@ const saveCatalogLayout = /* @__PURE__ */ __name(async (layout, card, options, f
   });
   return [savedlayout, savedcard, savedoptions, raw];
 }, "saveCatalogLayout");
-const uploadDefaultImage = /* @__PURE__ */ __name(async (file, upload) => {
+const uploadToDraft = /* @__PURE__ */ __name(async (file, upload) => {
   if (upload.maxbytes > 0 && file.size > upload.maxbytes) {
     throw new Error(`${file.name}: > ${Math.round(upload.maxbytes / 1048576)} MB`);
   }
@@ -57,23 +57,30 @@ const uploadDefaultImage = /* @__PURE__ */ __name(async (file, upload) => {
   form.append("savepath", "/");
   form.append("title", file.name);
   form.append("overwrite", "1");
-  form.append("accepted_types[]", ".jpg");
-  form.append("accepted_types[]", ".jpeg");
-  form.append("accepted_types[]", ".png");
-  form.append("accepted_types[]", ".gif");
-  form.append("accepted_types[]", ".webp");
-  form.append("accepted_types[]", ".svg");
+  [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"].forEach((type) => form.append("accepted_types[]", type));
   const response = await fetch(upload.url, { method: "POST", body: form, credentials: "same-origin" });
   const result = await response.json();
   if (result.error || !result.file) {
     throw new Error(result.error ?? response.statusText);
   }
+  return result.file;
+}, "uploadToDraft");
+const uploadDefaultImage = /* @__PURE__ */ __name(async (file, upload) => {
+  const filename = await uploadToDraft(file, upload);
   const saved = await fetchOne({
     methodname: "theme_flexium_save_default_image",
-    args: { draftitemid: upload.draftitemid, filename: result.file }
+    args: { draftitemid: upload.draftitemid, filename }
   });
   return saved.url;
 }, "uploadDefaultImage");
+const uploadBackground = /* @__PURE__ */ __name(async (file, upload) => {
+  const filename = await uploadToDraft(file, upload);
+  return fetchOne({
+    methodname: "theme_flexium_save_background",
+    args: { draftitemid: upload.draftitemid, filename }
+  });
+}, "uploadBackground");
+const deleteBackground = /* @__PURE__ */ __name((key) => fetchOne({ methodname: "theme_flexium_delete_background", args: { key } }), "deleteBackground");
 const getCoursePreview = /* @__PURE__ */ __name((courseid) => fetchOne({ methodname: "theme_flexium_get_course_preview", args: { courseid } }, { loginrequired: hasSession() }), "getCoursePreview");
 const setFavourite = /* @__PURE__ */ __name((courseid, favourite) => fetchOne({ methodname: "core_course_set_favourite_courses", args: { courses: [{ id: courseid, favourite }] } }), "setFavourite");
 const setPreference = /* @__PURE__ */ __name((name, value) => fetchOne({ methodname: "core_user_set_user_preferences", args: { preferences: [{ name, value, userid: 0 }] } }), "setPreference");
@@ -99,11 +106,14 @@ const getCatalog = /* @__PURE__ */ __name((query, perpage, preview = "") => {
   });
 }, "getCatalog");
 export {
+  deleteBackground,
   getCatalog,
   getCoursePreview,
   saveCatalogLayout,
   setFavourite,
   setPreference,
-  uploadDefaultImage
+  uploadBackground,
+  uploadDefaultImage,
+  uploadToDraft
 };
 //# sourceMappingURL=repository.dev.js.map

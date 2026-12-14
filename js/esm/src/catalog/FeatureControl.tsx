@@ -28,6 +28,7 @@
 
 import {useId, useState} from 'react';
 import WidgetList from '@moodle/lms/theme_flexium/catalog/WidgetList';
+import BackgroundPicker from '@moodle/lms/theme_flexium/home/Background';
 import {uploadDefaultImage} from './repository';
 import type {FeatureDefinition, ImageUpload, Strings} from './types';
 import {str} from './utils';
@@ -42,6 +43,8 @@ interface FeatureControlProps {
     upload?: ImageUpload | null;
     /** Called with the URL of a newly uploaded default header image. */
     onUploaded?: (url: string) => void;
+    /** Called with the new palette after a background picture is uploaded or deleted. */
+    onPaletteChange?: (palette: Record<string, string>) => void;
 }
 
 interface ImageUploaderProps {
@@ -97,9 +100,20 @@ function ImageUploader({upload, onUploaded, strings}: ImageUploaderProps) {
 }
 
 export default function FeatureControl({definition, value, onChange, palette, strings, upload,
-        onUploaded}: FeatureControlProps) {
+        onUploaded, onPaletteChange}: FeatureControlProps) {
     const id = useId();
     const help = <p id={`${id}-help`} className="flexium-feature__help">{definition.help}</p>;
+
+    if (definition.type === 'background') {
+        return (
+            <div className="flexium-feature" data-feature={definition.key}>
+                <span className="flexium-feature__label">{definition.label}</span>
+                {help}
+                <BackgroundPicker value={value} onChange={onChange} palette={palette} label={definition.label}
+                    strings={strings} colour upload={upload} onPaletteChange={onPaletteChange} />
+            </div>
+        );
+    }
 
     if (definition.type === 'bool') {
         return (

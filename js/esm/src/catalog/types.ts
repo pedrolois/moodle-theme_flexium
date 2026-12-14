@@ -50,6 +50,8 @@ export interface CatalogProps {
     editor: EditorProps | null;
     /** Saved optional features (see \theme_flexium\local\catalog\features). */
     features: Features;
+    /** Edit mode: the same features with their texts as visitors see them, for the preview. */
+    previewfeatures?: Features | null;
     /** Logged in, not guest: favourites and preferences are available. */
     loggedin: boolean;
     /** Remembered open filter groups (JSON source => open), '' for none. */
@@ -127,7 +129,8 @@ export type RawFeatures = Record<string, string>;
 export interface FeatureDefinition {
     key: string;
     group: string;
-    type: 'bool' | 'select' | 'list' | 'text';
+    /** 'background': a default header, an uploaded picture or a colour (theme_flexium/home/Background). */
+    type: 'bool' | 'select' | 'list' | 'text' | 'background';
     label: string;
     help: string;
     choices: EditorChoice[];

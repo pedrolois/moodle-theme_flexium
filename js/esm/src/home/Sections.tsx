@@ -27,6 +27,7 @@
 
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import type {Course} from '@moodle/lms/theme_flexium/catalog/types';
+import {bandBackground, isColour} from './Background';
 import {getSectionCourses} from './repository';
 import type {HomeData, Section, Settings, Strings} from './types';
 
@@ -78,11 +79,12 @@ function Heading({settings, centred = false}: {settings: Settings; centred?: boo
  * Hero: big header with title, text, buttons and an optional search box.
  */
 function Hero({settings, context}: {settings: Settings; context: SectionContext}) {
-    const image = context.palette[text(settings, 'style')] ?? '';
+    const background = bandBackground(text(settings, 'style'), context.palette);
     const align = text(settings, 'align') || 'left';
+    const tone = background.light ? 'dark' : 'light';
     return (
-        <div className={`flexium-hero flexium-hero--${text(settings, 'height') || 'lg'} flexium-hero--${align}`}
-            style={{backgroundImage: image ? `url("${image}")` : undefined}}>
+        <div className={`flexium-hero flexium-hero--${text(settings, 'height') || 'lg'} flexium-hero--${align}`
+            + (background.light ? ' flexium-band--light' : '')} style={background.style}>
             <div className="flexium-hero__content">
                 <h2 className="flexium-hero__title">{text(settings, 'title') || context.sitename}</h2>
                 {text(settings, 'text') && <p className="flexium-hero__text">{text(settings, 'text')}</p>}
@@ -98,12 +100,12 @@ function Hero({settings, context}: {settings: Settings; context: SectionContext}
                 {(text(settings, 'buttontext') || text(settings, 'button2text')) && (
                     <div className="flexium-hero__buttons">
                         {text(settings, 'buttontext') && (
-                            <a className="btn btn-light btn-lg" href={text(settings, 'buttonurl') || context.catalogurl}>
+                            <a className={`btn btn-${tone} btn-lg`} href={text(settings, 'buttonurl') || context.catalogurl}>
                                 {text(settings, 'buttontext')}
                             </a>
                         )}
                         {text(settings, 'button2text') && (
-                            <a className="btn btn-outline-light btn-lg" href={text(settings, 'button2url') || '#'}>
+                            <a className={`btn btn-outline-${tone} btn-lg`} href={text(settings, 'button2url') || '#'}>
                                 {text(settings, 'button2text')}
                             </a>
                         )}
@@ -278,6 +280,17 @@ function Stats({settings, context}: {settings: Settings; context: SectionContext
 }
 
 /**
+ * Colour of a feature icon: the entry's, else the section's, else the theme's (no style).
+ *
+ * @param item feature entry
+ * @param settings section settings
+ */
+const iconColour = (item: Settings, settings: Settings): CSSProperties | undefined => {
+    const colour = [item.color, settings.iconcolor].find(value => typeof value === 'string' && isColour(value));
+    return colour ? {'--flexium-icon-colour': colour} as CSSProperties : undefined;
+};
+
+/**
  * Feature boxes: icon, title and text.
  */
 function Features({settings}: {settings: Settings}) {
@@ -288,7 +301,7 @@ function Features({settings}: {settings: Settings}) {
                 style={{'--flexium-columns': num(settings, 'columns', 3)} as CSSProperties}>
                 {items(settings).map((item, index) => (
                     <li key={index} className="flexium-home__feature">
-                        <span className="flexium-home__featureicon">
+                        <span className="flexium-home__featureicon" style={iconColour(item, settings)}>
                             <i className={item.icon || 'fa fa-star'} aria-hidden="true"></i>
                         </span>
                         <h3 className="flexium-home__featuretitle">{item.title}</h3>
@@ -324,15 +337,16 @@ function Steps({settings}: {settings: Settings}) {
  * Call to action: coloured band with a message and a button.
  */
 function Cta({settings, context}: {settings: Settings; context: SectionContext}) {
-    const image = context.palette[text(settings, 'style')] ?? '';
+    const background = bandBackground(text(settings, 'style'), context.palette);
     return (
-        <div className="flexium-home__cta" style={{backgroundImage: image ? `url("${image}")` : undefined}}>
+        <div className={`flexium-home__cta${background.light ? ' flexium-band--light' : ''}`} style={background.style}>
             <div>
                 <h2 className="flexium-home__ctatitle">{text(settings, 'title')}</h2>
                 {text(settings, 'text') && <p className="flexium-home__ctatext">{text(settings, 'text')}</p>}
             </div>
             {text(settings, 'buttontext') && (
-                <a className="btn btn-light btn-lg" href={text(settings, 'buttonurl') || context.catalogurl}>
+                <a className={`btn btn-${background.light ? 'dark' : 'light'} btn-lg`}
+                    href={text(settings, 'buttonurl') || context.catalogurl}>
                     {text(settings, 'buttontext')}
                 </a>
             )}

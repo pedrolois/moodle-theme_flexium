@@ -27,6 +27,7 @@ import { jsxDEV } from "react/jsx-dev-runtime";
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useId, useState } from "react";
+import BackgroundPicker, { ColourInput } from "./Background";
 const str = /* @__PURE__ */ __name((strings, key, a = "") => (strings[key] ?? key).replace("{$a}", String(a)), "str");
 const swap = /* @__PURE__ */ __name((list, a, b) => {
   const copy = [...list];
@@ -54,7 +55,7 @@ function ItemsControl({ field, value, onChange, context }) {
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-            lineNumber: 76,
+            lineNumber: 81,
             columnNumber: 25
           },
           this
@@ -68,29 +69,6 @@ function ItemsControl({ field, value, onChange, context }) {
             "aria-label": str(context.strings, "home_moveup"),
             onClick: () => set(swap(list, index, index - 1)),
             children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-arrow-up", "aria-hidden": "true" }, void 0, false, {
-              fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-              lineNumber: 83,
-              columnNumber: 29
-            }, this)
-          },
-          void 0,
-          false,
-          {
-            fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-            lineNumber: 80,
-            columnNumber: 25
-          },
-          this
-        ),
-        /* @__PURE__ */ jsxDEV(
-          "button",
-          {
-            type: "button",
-            className: "flexium-widget__btn",
-            disabled: index === list.length - 1,
-            "aria-label": str(context.strings, "home_movedown"),
-            onClick: () => set(swap(list, index, index + 1)),
-            children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-arrow-down", "aria-hidden": "true" }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
               lineNumber: 88,
               columnNumber: 29
@@ -109,10 +87,11 @@ function ItemsControl({ field, value, onChange, context }) {
           "button",
           {
             type: "button",
-            className: "flexium-widget__btn flexium-widget__btn--remove",
-            "aria-label": str(context.strings, "home_removeitem"),
-            onClick: () => set(list.filter((_, position) => position !== index)),
-            children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-xmark", "aria-hidden": "true" }, void 0, false, {
+            className: "flexium-widget__btn",
+            disabled: index === list.length - 1,
+            "aria-label": str(context.strings, "home_movedown"),
+            onClick: () => set(swap(list, index, index + 1)),
+            children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-arrow-down", "aria-hidden": "true" }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
               lineNumber: 93,
               columnNumber: 29
@@ -126,10 +105,32 @@ function ItemsControl({ field, value, onChange, context }) {
             columnNumber: 25
           },
           this
+        ),
+        /* @__PURE__ */ jsxDEV(
+          "button",
+          {
+            type: "button",
+            className: "flexium-widget__btn flexium-widget__btn--remove",
+            "aria-label": str(context.strings, "home_removeitem"),
+            onClick: () => set(list.filter((_, position) => position !== index)),
+            children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-xmark", "aria-hidden": "true" }, void 0, false, {
+              fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
+              lineNumber: 98,
+              columnNumber: 29
+            }, this)
+          },
+          void 0,
+          false,
+          {
+            fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
+            lineNumber: 95,
+            columnNumber: 25
+          },
+          this
         )
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-        lineNumber: 75,
+        lineNumber: 80,
         columnNumber: 21
       }, this),
       open === index && /* @__PURE__ */ jsxDEV("div", { className: "flexium-homeform__itembody", children: field.fields.map((subfield) => /* @__PURE__ */ jsxDEV(
@@ -144,18 +145,18 @@ function ItemsControl({ field, value, onChange, context }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-          lineNumber: 99,
+          lineNumber: 104,
           columnNumber: 33
         },
         this
       )) }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-        lineNumber: 97,
+        lineNumber: 102,
         columnNumber: 25
       }, this)
     ] }, index, true, {
       fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-      lineNumber: 74,
+      lineNumber: 79,
       columnNumber: 17
     }, this)),
     /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-sm btn-outline-primary", onClick: () => {
@@ -168,18 +169,18 @@ function ItemsControl({ field, value, onChange, context }) {
     }, children: [
       /* @__PURE__ */ jsxDEV("i", { className: "fa fa-plus me-1", "aria-hidden": "true" }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-        lineNumber: 115,
+        lineNumber: 120,
         columnNumber: 17
       }, this),
       str(context.strings, "home_additem")
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-      lineNumber: 107,
+      lineNumber: 112,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-    lineNumber: 72,
+    lineNumber: 77,
     columnNumber: 9
   }, this);
 }
@@ -188,7 +189,7 @@ function FieldControl({ field, value, onChange, context }) {
   const id = useId();
   const label = /* @__PURE__ */ jsxDEV("label", { htmlFor: id, className: "flexium-feature__label", children: field.label }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-    lineNumber: 126,
+    lineNumber: 131,
     columnNumber: 19
   }, this);
   const textvalue = typeof value === "string" || typeof value === "number" ? String(value) : "";
@@ -209,19 +210,19 @@ function FieldControl({ field, value, onChange, context }) {
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-            lineNumber: 133,
+            lineNumber: 138,
             columnNumber: 21
           },
           this
         ),
         /* @__PURE__ */ jsxDEV("label", { htmlFor: id, className: "form-check-label flexium-feature__label", children: field.label }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-          lineNumber: 135,
+          lineNumber: 140,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-        lineNumber: 132,
+        lineNumber: 137,
         columnNumber: 17
       }, this);
     case "textarea":
@@ -240,14 +241,14 @@ function FieldControl({ field, value, onChange, context }) {
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-            lineNumber: 142,
+            lineNumber: 147,
             columnNumber: 21
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-        lineNumber: 140,
+        lineNumber: 145,
         columnNumber: 17
       }, this);
     case "select":
@@ -262,7 +263,7 @@ function FieldControl({ field, value, onChange, context }) {
             onChange: (event) => onChange(event.target.value),
             children: field.choices.map((choice) => /* @__PURE__ */ jsxDEV("option", { value: choice.key, children: choice.label }, choice.key, false, {
               fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-              lineNumber: 152,
+              lineNumber: 157,
               columnNumber: 54
             }, this))
           },
@@ -270,14 +271,14 @@ function FieldControl({ field, value, onChange, context }) {
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-            lineNumber: 150,
+            lineNumber: 155,
             columnNumber: 21
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-        lineNumber: 148,
+        lineNumber: 153,
         columnNumber: 17
       }, this);
     case "category":
@@ -293,12 +294,12 @@ function FieldControl({ field, value, onChange, context }) {
             children: [
               /* @__PURE__ */ jsxDEV("option", { value: "0", children: "-" }, void 0, false, {
                 fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-                lineNumber: 162,
+                lineNumber: 167,
                 columnNumber: 25
               }, this),
               (context.data?.categories ?? []).map((category) => /* @__PURE__ */ jsxDEV("option", { value: category.id, children: category.name }, category.id, false, {
                 fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-                lineNumber: 164,
+                lineNumber: 169,
                 columnNumber: 29
               }, this))
             ]
@@ -307,57 +308,67 @@ function FieldControl({ field, value, onChange, context }) {
           true,
           {
             fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-            lineNumber: 160,
+            lineNumber: 165,
             columnNumber: 21
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-        lineNumber: 158,
+        lineNumber: 163,
         columnNumber: 17
       }, this);
     case "palette":
       return /* @__PURE__ */ jsxDEV("div", { className: "flexium-homeform__field", "data-field": field.key, children: [
         /* @__PURE__ */ jsxDEV("span", { className: "flexium-feature__label", children: field.label }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-          lineNumber: 172,
+          lineNumber: 177,
           columnNumber: 21
         }, this),
-        /* @__PURE__ */ jsxDEV("div", { className: "flexium-feature__swatches", role: "radiogroup", "aria-label": field.label, children: Object.entries(context.palette).map(([key, url]) => /* @__PURE__ */ jsxDEV(
-          "button",
+        /* @__PURE__ */ jsxDEV(
+          BackgroundPicker,
           {
-            type: "button",
-            role: "radio",
-            "aria-checked": textvalue === key,
-            "aria-label": key,
-            className: `flexium-feature__swatch${textvalue === key ? " is-active" : ""}`,
-            style: { backgroundImage: `url("${url}")` },
-            onClick: () => onChange(key)
+            value: textvalue,
+            onChange,
+            palette: context.palette,
+            label: field.label,
+            strings: context.strings,
+            colour: field.colour,
+            upload: context.upload,
+            onPaletteChange: context.onPaletteChange
           },
-          key,
+          void 0,
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-            lineNumber: 175,
-            columnNumber: 29
+            lineNumber: 178,
+            columnNumber: 21
           },
           this
-        )) }, void 0, false, {
+        )
+      ] }, void 0, true, {
+        fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
+        lineNumber: 176,
+        columnNumber: 17
+      }, this);
+    case "color":
+      return /* @__PURE__ */ jsxDEV("div", { className: "flexium-homeform__field", "data-field": field.key, children: [
+        label,
+        /* @__PURE__ */ jsxDEV(ColourInput, { id, value: textvalue, onChange, strings: context.strings }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-          lineNumber: 173,
+          lineNumber: 187,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-        lineNumber: 171,
+        lineNumber: 185,
         columnNumber: 17
       }, this);
     case "icon":
       return /* @__PURE__ */ jsxDEV("div", { className: "flexium-homeform__field", "data-field": field.key, children: [
         /* @__PURE__ */ jsxDEV("span", { className: "flexium-feature__label", children: field.label }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-          lineNumber: 185,
+          lineNumber: 193,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("div", { className: "flexium-homeform__icons", role: "radiogroup", "aria-label": field.label, children: Object.entries(context.icons).map(([key, classes]) => /* @__PURE__ */ jsxDEV(
@@ -371,7 +382,7 @@ function FieldControl({ field, value, onChange, context }) {
             onClick: () => onChange(classes),
             children: /* @__PURE__ */ jsxDEV("i", { className: classes, "aria-hidden": "true" }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-              lineNumber: 191,
+              lineNumber: 199,
               columnNumber: 33
             }, this)
           },
@@ -379,18 +390,18 @@ function FieldControl({ field, value, onChange, context }) {
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-            lineNumber: 188,
+            lineNumber: 196,
             columnNumber: 29
           },
           this
         )) }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-          lineNumber: 186,
+          lineNumber: 194,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-        lineNumber: 184,
+        lineNumber: 192,
         columnNumber: 17
       }, this);
     case "checklist": {
@@ -398,7 +409,7 @@ function FieldControl({ field, value, onChange, context }) {
       return /* @__PURE__ */ jsxDEV("fieldset", { className: "flexium-homeform__field", "data-field": field.key, children: [
         /* @__PURE__ */ jsxDEV("legend", { className: "flexium-feature__label", children: field.label }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-          lineNumber: 201,
+          lineNumber: 209,
           columnNumber: 21
         }, this),
         field.choices.map((choice) => /* @__PURE__ */ jsxDEV("div", { className: "form-check", children: [
@@ -415,24 +426,24 @@ function FieldControl({ field, value, onChange, context }) {
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-              lineNumber: 204,
+              lineNumber: 212,
               columnNumber: 29
             },
             this
           ),
           /* @__PURE__ */ jsxDEV("label", { htmlFor: `${id}-${choice.key}`, className: "form-check-label", children: choice.label }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-            lineNumber: 209,
+            lineNumber: 217,
             columnNumber: 29
           }, this)
         ] }, choice.key, true, {
           fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-          lineNumber: 203,
+          lineNumber: 211,
           columnNumber: 25
         }, this))
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-        lineNumber: 200,
+        lineNumber: 208,
         columnNumber: 17
       }, this);
     }
@@ -440,17 +451,17 @@ function FieldControl({ field, value, onChange, context }) {
       return /* @__PURE__ */ jsxDEV("div", { className: "flexium-homeform__field", "data-field": field.key, children: [
         /* @__PURE__ */ jsxDEV("span", { className: "flexium-feature__label", children: field.label }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-          lineNumber: 218,
+          lineNumber: 226,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV(ItemsControl, { field, value, onChange, context }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-          lineNumber: 219,
+          lineNumber: 227,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-        lineNumber: 217,
+        lineNumber: 225,
         columnNumber: 17
       }, this);
     default:
@@ -469,21 +480,31 @@ function FieldControl({ field, value, onChange, context }) {
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-            lineNumber: 226,
+            lineNumber: 234,
             columnNumber: 21
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-        lineNumber: 224,
+        lineNumber: 232,
         columnNumber: 17
       }, this);
   }
 }
 __name(FieldControl, "FieldControl");
-function SchemaForm({ fields, settings, onChange, strings, palette, icons, data }) {
-  const context = { strings, palette, icons, data };
+function SchemaForm({
+  fields,
+  settings,
+  onChange,
+  strings,
+  palette,
+  icons,
+  data,
+  upload,
+  onPaletteChange
+}) {
+  const context = { strings, palette, icons, data, upload, onPaletteChange };
   return /* @__PURE__ */ jsxDEV("div", { className: "flexium-homeform", children: fields.map((field) => /* @__PURE__ */ jsxDEV(
     FieldControl,
     {
@@ -496,13 +517,13 @@ function SchemaForm({ fields, settings, onChange, strings, palette, icons, data 
     false,
     {
       fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-      lineNumber: 244,
+      lineNumber: 253,
       columnNumber: 17
     },
     this
   )) }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/home/SchemaForm.tsx",
-    lineNumber: 242,
+    lineNumber: 251,
     columnNumber: 9
   }, this);
 }

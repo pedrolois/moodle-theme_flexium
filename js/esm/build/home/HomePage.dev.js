@@ -34,8 +34,10 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
 import { useEffect, useId, useState } from "react";
 import { Spotlight } from "@moodle/lms/theme_flexium/catalog/EditZones";
 import { warnOnLeave } from "@moodle/lms/theme_flexium/catalog/useCatalogEditor";
+import { usePalette } from "@moodle/lms/theme_flexium/home/Background";
 import SchemaForm from "@moodle/lms/theme_flexium/home/SchemaForm";
 import SectionView, { str } from "@moodle/lms/theme_flexium/home/Sections";
+import { previewSettings, seedSettings, usePreviewTexts } from "./preview";
 import { getHomeData, saveHomePage } from "./repository";
 const blockClass = /* @__PURE__ */ __name((type) => `flexium-hometemplate__block flexium-hometemplate__block--${type}`, "blockClass");
 const blockStyle = /* @__PURE__ */ __name((type, image) => type === "hero" || type === "cta" ? { backgroundImage: `url("${image}")` } : void 0, "blockStyle");
@@ -79,36 +81,36 @@ function EditHint({ strings }) {
     return /* @__PURE__ */ jsxDEV("button", { type: "button", className: "flexium-edithint__pill", onClick: () => toggle(false), children: [
       /* @__PURE__ */ jsxDEV("i", { className: "fa fa-wand-magic-sparkles me-2", "aria-hidden": "true" }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 116,
+        lineNumber: 118,
         columnNumber: 17
       }, this),
       str(strings, "home_edithint_title")
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-      lineNumber: 115,
+      lineNumber: 117,
       columnNumber: 13
     }, this);
   }
   return /* @__PURE__ */ jsxDEV("div", { className: "alert alert-info flexium-edithint", role: "note", children: [
     /* @__PURE__ */ jsxDEV("i", { className: "fa fa-wand-magic-sparkles flexium-edithint__icon", "aria-hidden": "true" }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-      lineNumber: 122,
+      lineNumber: 124,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { children: [
       /* @__PURE__ */ jsxDEV("strong", { children: str(strings, "home_edithint_title") }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 124,
+        lineNumber: 126,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "mb-0", children: str(strings, "home_edithint") }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 125,
+        lineNumber: 127,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-      lineNumber: 123,
+      lineNumber: 125,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV(
@@ -123,14 +125,14 @@ function EditHint({ strings }) {
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 127,
+        lineNumber: 129,
         columnNumber: 13
       },
       this
     )
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-    lineNumber: 121,
+    lineNumber: 123,
     columnNumber: 9
   }, this);
 }
@@ -157,7 +159,7 @@ function SectionFrame({
         /* @__PURE__ */ jsxDEV("div", { className: "flexium-homeframe__bar", children: [
           /* @__PURE__ */ jsxDEV("span", { className: "flexium-homeframe__name", children: name }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-            lineNumber: 156,
+            lineNumber: 158,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -172,7 +174,7 @@ function SectionFrame({
               onClick: onSettings,
               children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-wand-magic-sparkles", "aria-hidden": "true" }, void 0, false, {
                 fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-                lineNumber: 160,
+                lineNumber: 162,
                 columnNumber: 21
               }, this)
             },
@@ -180,7 +182,7 @@ function SectionFrame({
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-              lineNumber: 157,
+              lineNumber: 159,
               columnNumber: 17
             },
             this
@@ -197,7 +199,7 @@ function SectionFrame({
               "aria-label": str(strings, "home_moveup"),
               children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-arrow-up", "aria-hidden": "true" }, void 0, false, {
                 fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-                lineNumber: 165,
+                lineNumber: 167,
                 columnNumber: 21
               }, this)
             },
@@ -205,7 +207,7 @@ function SectionFrame({
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-              lineNumber: 162,
+              lineNumber: 164,
               columnNumber: 17
             },
             this
@@ -222,7 +224,7 @@ function SectionFrame({
               "aria-label": str(strings, "home_movedown"),
               children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-arrow-down", "aria-hidden": "true" }, void 0, false, {
                 fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-                lineNumber: 169,
+                lineNumber: 171,
                 columnNumber: 21
               }, this)
             },
@@ -230,7 +232,7 @@ function SectionFrame({
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-              lineNumber: 167,
+              lineNumber: 169,
               columnNumber: 17
             },
             this
@@ -246,7 +248,7 @@ function SectionFrame({
               "aria-label": str(strings, "home_duplicate"),
               children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-clone", "aria-hidden": "true" }, void 0, false, {
                 fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-                lineNumber: 173,
+                lineNumber: 175,
                 columnNumber: 21
               }, this)
             },
@@ -254,7 +256,7 @@ function SectionFrame({
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-              lineNumber: 171,
+              lineNumber: 173,
               columnNumber: 17
             },
             this
@@ -270,7 +272,7 @@ function SectionFrame({
               "aria-label": str(strings, "home_delete"),
               children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-trash-can", "aria-hidden": "true" }, void 0, false, {
                 fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-                lineNumber: 178,
+                lineNumber: 180,
                 columnNumber: 21
               }, this)
             },
@@ -278,14 +280,14 @@ function SectionFrame({
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-              lineNumber: 175,
+              lineNumber: 177,
               columnNumber: 17
             },
             this
           )
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 155,
+          lineNumber: 157,
           columnNumber: 13
         }, this),
         children
@@ -295,7 +297,7 @@ function SectionFrame({
     true,
     {
       fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-      lineNumber: 153,
+      lineNumber: 155,
       columnNumber: 9
     },
     this
@@ -314,7 +316,7 @@ function Inserter({ strings, onClick, active }) {
       "aria-label": str(strings, "home_addsection"),
       children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-plus", "aria-hidden": "true" }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 194,
+        lineNumber: 196,
         columnNumber: 17
       }, this)
     },
@@ -322,13 +324,13 @@ function Inserter({ strings, onClick, active }) {
     false,
     {
       fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-      lineNumber: 192,
+      lineNumber: 194,
       columnNumber: 13
     },
     this
   ) }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-    lineNumber: 191,
+    lineNumber: 193,
     columnNumber: 9
   }, this);
 }
@@ -339,23 +341,23 @@ function EditBar({ strings, dirty, status, onTemplates, onSave, onReset }) {
       /* @__PURE__ */ jsxDEV("h2", { className: "flexium-editor__title", children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fa fa-pen-to-square me-2", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 218,
+          lineNumber: 220,
           columnNumber: 25
         }, this),
         str(strings, "home_editor_title")
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 217,
+        lineNumber: 219,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "flexium-editor__help", children: str(strings, "home_editor_help") }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 220,
+        lineNumber: 222,
         columnNumber: 21
       }, this)
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-      lineNumber: 216,
+      lineNumber: 218,
       columnNumber: 17
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "flexium-editor__actions", children: [
@@ -366,19 +368,19 @@ function EditBar({ strings, dirty, status, onTemplates, onSave, onReset }) {
         status !== "saving" && dirty && str(strings, "editor_unsaved")
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 223,
+        lineNumber: 225,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-outline-primary", "data-action": "templates", onClick: onTemplates, children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fa fa-swatchbook me-2", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 230,
+          lineNumber: 232,
           columnNumber: 25
         }, this),
         str(strings, "home_templates")
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 229,
+        lineNumber: 231,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -395,7 +397,7 @@ function EditBar({ strings, dirty, status, onTemplates, onSave, onReset }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 232,
+          lineNumber: 234,
           columnNumber: 21
         },
         this
@@ -414,28 +416,39 @@ function EditBar({ strings, dirty, status, onTemplates, onSave, onReset }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 234,
+          lineNumber: 236,
           columnNumber: 21
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-      lineNumber: 222,
+      lineNumber: 224,
       columnNumber: 17
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-    lineNumber: 215,
+    lineNumber: 217,
     columnNumber: 13
   }, this) }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-    lineNumber: 214,
+    lineNumber: 216,
     columnNumber: 9
   }, this);
 }
 __name(EditBar, "EditBar");
-function SidePanel({ panel, page, editor, palette, data, onClose, onSettings, onAdd, onTemplate }) {
+function SidePanel({
+  panel,
+  page,
+  editor,
+  palette,
+  onPaletteChange,
+  data,
+  onClose,
+  onSettings,
+  onAdd,
+  onTemplate
+}) {
   const id = useId();
   const strings = editor.strings;
   useEffect(() => {
@@ -458,13 +471,13 @@ function SidePanel({ panel, page, editor, palette, data, onClose, onSettings, on
       /* @__PURE__ */ jsxDEV("h2", { id: `${id}-title`, className: "flexium-editpanel__title", children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fa fa-wand-magic-sparkles me-2", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 282,
+          lineNumber: 286,
           columnNumber: 21
         }, this),
         title
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 281,
+        lineNumber: 285,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -479,21 +492,21 @@ function SidePanel({ panel, page, editor, palette, data, onClose, onSettings, on
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 284,
+          lineNumber: 288,
           columnNumber: 17
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-      lineNumber: 280,
+      lineNumber: 284,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "flexium-editpanel__body", children: [
       section && /* @__PURE__ */ jsxDEV(Fragment, { children: [
         /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__help mb-3", children: str(strings, `home_type_${section.type}_desc`) }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 290,
+          lineNumber: 294,
           columnNumber: 25
         }, this),
         /* @__PURE__ */ jsxDEV(
@@ -505,26 +518,28 @@ function SidePanel({ panel, page, editor, palette, data, onClose, onSettings, on
             palette,
             icons: editor.icons,
             data,
+            upload: editor.upload,
+            onPaletteChange,
             onChange: (settings) => onSettings(section.id, settings)
           },
           void 0,
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-            lineNumber: 291,
+            lineNumber: 295,
             columnNumber: 25
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 289,
+        lineNumber: 293,
         columnNumber: 21
       }, this),
       panel.kind === "add" && /* @__PURE__ */ jsxDEV(Fragment, { children: [
         /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__help mb-3", children: str(strings, "home_addsection_help") }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 298,
+          lineNumber: 302,
           columnNumber: 25
         }, this),
         /* @__PURE__ */ jsxDEV("ul", { className: "flexium-homepicker", children: editor.types.map((type) => /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV(
@@ -537,12 +552,12 @@ function SidePanel({ panel, page, editor, palette, data, onClose, onSettings, on
             children: [
               /* @__PURE__ */ jsxDEV("strong", { children: str(strings, `home_type_${type}`) }, void 0, false, {
                 fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-                lineNumber: 304,
+                lineNumber: 308,
                 columnNumber: 41
               }, this),
               /* @__PURE__ */ jsxDEV("span", { children: str(strings, `home_type_${type}_desc`) }, void 0, false, {
                 fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-                lineNumber: 305,
+                lineNumber: 309,
                 columnNumber: 41
               }, this)
             ]
@@ -551,28 +566,28 @@ function SidePanel({ panel, page, editor, palette, data, onClose, onSettings, on
           true,
           {
             fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-            lineNumber: 302,
+            lineNumber: 306,
             columnNumber: 37
           },
           this
         ) }, type, false, {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 301,
+          lineNumber: 305,
           columnNumber: 33
         }, this)) }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 299,
+          lineNumber: 303,
           columnNumber: 25
         }, this)
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 297,
+        lineNumber: 301,
         columnNumber: 21
       }, this),
       panel.kind === "templates" && /* @__PURE__ */ jsxDEV(Fragment, { children: [
         /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__help mb-3", children: str(strings, "home_templates_help") }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 314,
+          lineNumber: 318,
           columnNumber: 25
         }, this),
         /* @__PURE__ */ jsxDEV("ul", { className: "flexium-hometemplates", children: editor.templates.map((template) => /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("button", { type: "button", className: `flexium-hometemplate${page.template === template.key ? " is-current" : ""}`, onClick: () => onTemplate(template.key), children: [
@@ -586,58 +601,58 @@ function SidePanel({ panel, page, editor, palette, data, onClose, onSettings, on
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-              lineNumber: 323,
+              lineNumber: 327,
               columnNumber: 49
             },
             this
           )) }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-            lineNumber: 321,
+            lineNumber: 325,
             columnNumber: 41
           }, this),
           /* @__PURE__ */ jsxDEV("strong", { children: [
             template.name,
             page.template === template.key && /* @__PURE__ */ jsxDEV("span", { className: "badge text-bg-primary ms-2", children: str(strings, "home_current") }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-              lineNumber: 330,
+              lineNumber: 334,
               columnNumber: 49
             }, this)
           ] }, void 0, true, {
             fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-            lineNumber: 327,
+            lineNumber: 331,
             columnNumber: 41
           }, this),
           /* @__PURE__ */ jsxDEV("span", { children: template.description }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-            lineNumber: 333,
+            lineNumber: 337,
             columnNumber: 41
           }, this)
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 318,
+          lineNumber: 322,
           columnNumber: 37
         }, this) }, template.key, false, {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 317,
+          lineNumber: 321,
           columnNumber: 33
         }, this)) }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 315,
+          lineNumber: 319,
           columnNumber: 25
         }, this)
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 313,
+        lineNumber: 317,
         columnNumber: 21
       }, this)
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-      lineNumber: 287,
+      lineNumber: 291,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-    lineNumber: 279,
+    lineNumber: 283,
     columnNumber: 9
   }, this);
 }
@@ -646,13 +661,15 @@ function HomePage({
   page: savedpage,
   sitecontent,
   sitename,
-  palette,
+  palette: savedpalette,
   catalogurl,
   loggedin,
   strings,
   editor,
-  canedit
+  canedit,
+  preview
 }) {
+  const [palette, setPalette] = usePalette(savedpalette);
   const [saved, setSaved] = useState(savedpage);
   const [page, setPage] = useState(savedpage);
   const [data, setData] = useState(null);
@@ -660,6 +677,13 @@ function HomePage({
   const [status, setStatus] = useState("idle");
   const dirty = JSON.stringify(page) !== JSON.stringify(saved);
   const allstrings = editor ? { ...strings, ...editor.strings } : strings;
+  useState(() => savedpage.sections.forEach((section, index) => seedSettings(
+    section.settings,
+    preview?.sections[index]?.settings,
+    editor?.schema[section.type] ?? []
+  )));
+  usePreviewTexts();
+  const shown = /* @__PURE__ */ __name((section) => editor ? { ...section, settings: previewSettings(section.settings, editor.schema[section.type] ?? []) } : section, "shown");
   useEffect(() => warnOnLeave(dirty, editor?.strings.editor_leaveunsaved ?? ""), [dirty, editor]);
   useEffect(() => {
     getHomeData().then(setData).catch(() => setData({ categories: [], stats: {}, news: [] }));
@@ -708,7 +732,7 @@ function HomePage({
   return /* @__PURE__ */ jsxDEV("div", { className: `flexium-home${panel ? " flexium-catalog--editing" : ""}`, children: [
     canedit && /* @__PURE__ */ jsxDEV(EditHint, { strings }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-      lineNumber: 410,
+      lineNumber: 422,
       columnNumber: 25
     }, this),
     editor && /* @__PURE__ */ jsxDEV(
@@ -728,14 +752,14 @@ function HomePage({
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 412,
+        lineNumber: 424,
         columnNumber: 17
       },
       this
     ),
     editor && page.sections.length === 0 && /* @__PURE__ */ jsxDEV("p", { className: "flexium-home__muted", children: str(allstrings, "home_empty") }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-      lineNumber: 418,
+      lineNumber: 430,
       columnNumber: 54
     }, this),
     page.sections.map((section, index) => /* @__PURE__ */ jsxDEV("div", { className: "flexium-home__section", children: [
@@ -750,7 +774,7 @@ function HomePage({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 422,
+          lineNumber: 434,
           columnNumber: 25
         },
         this
@@ -767,9 +791,9 @@ function HomePage({
           onMove: (direction) => move(index, direction),
           onDuplicate: () => duplicate(index),
           onDelete: () => remove(index),
-          children: /* @__PURE__ */ jsxDEV(SectionView, { section, context }, void 0, false, {
+          children: /* @__PURE__ */ jsxDEV(SectionView, { section: shown(section), context }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-            lineNumber: 431,
+            lineNumber: 443,
             columnNumber: 29
           }, this)
         },
@@ -777,18 +801,18 @@ function HomePage({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 426,
+          lineNumber: 438,
           columnNumber: 25
         },
         this
       ) : /* @__PURE__ */ jsxDEV(SectionView, { section, context }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 433,
+        lineNumber: 445,
         columnNumber: 25
       }, this)
     ] }, section.id, true, {
       fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-      lineNumber: 420,
+      lineNumber: 432,
       columnNumber: 17
     }, this)),
     editor && /* @__PURE__ */ jsxDEV(
@@ -802,7 +826,7 @@ function HomePage({
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 437,
+        lineNumber: 449,
         columnNumber: 17
       },
       this
@@ -810,7 +834,7 @@ function HomePage({
     editor && /* @__PURE__ */ jsxDEV(Fragment, { children: [
       activeid && /* @__PURE__ */ jsxDEV(Spotlight, { zone: activeid }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-        lineNumber: 442,
+        lineNumber: 454,
         columnNumber: 34
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -820,6 +844,7 @@ function HomePage({
           page,
           editor,
           palette,
+          onPaletteChange: setPalette,
           data,
           onClose: () => setPanel(null),
           onAdd: add,
@@ -830,19 +855,19 @@ function HomePage({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-          lineNumber: 443,
+          lineNumber: 455,
           columnNumber: 21
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-      lineNumber: 441,
+      lineNumber: 453,
       columnNumber: 17
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/HomePage.tsx",
-    lineNumber: 409,
+    lineNumber: 421,
     columnNumber: 9
   }, this);
 }

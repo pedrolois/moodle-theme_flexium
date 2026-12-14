@@ -36,18 +36,20 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import ActiveFilters from "@moodle/lms/theme_flexium/catalog/ActiveFilters";
 import Banner from "@moodle/lms/theme_flexium/catalog/Banner";
+import { bandBackground, usePalette } from "@moodle/lms/theme_flexium/home/Background";
 import CatalogFooter from "@moodle/lms/theme_flexium/catalog/CatalogFooter";
 import CourseCard from "@moodle/lms/theme_flexium/catalog/CourseCard";
 import DateRange from "@moodle/lms/theme_flexium/catalog/DateRange";
 import EditorPanel from "@moodle/lms/theme_flexium/catalog/EditorPanel";
 import { EditSidePanel, EditZone, EditZonesProvider, ExternalZone, useEditZones } from "@moodle/lms/theme_flexium/catalog/EditZones";
 import FilterGroupPanel from "@moodle/lms/theme_flexium/catalog/FilterGroupPanel";
-import QuickFilters from "@moodle/lms/theme_flexium/catalog/QuickFilters";
+import QuickFilters, { parseLabels } from "@moodle/lms/theme_flexium/catalog/QuickFilters";
 import QuickView from "@moodle/lms/theme_flexium/catalog/QuickView";
 import ResultsToolbar from "@moodle/lms/theme_flexium/catalog/ResultsToolbar";
 import SearchBox from "@moodle/lms/theme_flexium/catalog/SearchBox";
 import WidgetList from "@moodle/lms/theme_flexium/catalog/WidgetList";
 import useCatalogEditor from "@moodle/lms/theme_flexium/catalog/useCatalogEditor";
+import { formatted, seedText, usePreviewTexts } from "@moodle/lms/theme_flexium/home/preview";
 import { getCatalog, setFavourite, setPreference } from "./repository";
 import {
   decodeFeatures,
@@ -68,11 +70,11 @@ function FilterWidgets({ editor, layout, onChange }) {
   return /* @__PURE__ */ jsxDEV("div", { className: "flexium-filterwidgets", children: [
     /* @__PURE__ */ jsxDEV(EditZone, { zone: "filters", children: /* @__PURE__ */ jsxDEV("h3", { className: "flexium-filterwidgets__title", children: str(editor.strings, "editor_filterstitle") }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 81,
+      lineNumber: 83,
       columnNumber: 17
     }, this) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 80,
+      lineNumber: 82,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV(
@@ -102,7 +104,7 @@ function FilterWidgets({ editor, layout, onChange }) {
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-              lineNumber: 92,
+              lineNumber: 94,
               columnNumber: 25
             },
             this
@@ -120,7 +122,7 @@ function FilterWidgets({ editor, layout, onChange }) {
               false,
               {
                 fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-                lineNumber: 97,
+                lineNumber: 99,
                 columnNumber: 29
               },
               this
@@ -128,12 +130,12 @@ function FilterWidgets({ editor, layout, onChange }) {
             str(editor.strings, "filtereditor_expanded")
           ] }, void 0, true, {
             fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-            lineNumber: 96,
+            lineNumber: 98,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-          lineNumber: 90,
+          lineNumber: 92,
           columnNumber: 21
         }, this),
         strings: editor.strings
@@ -142,14 +144,14 @@ function FilterWidgets({ editor, layout, onChange }) {
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 83,
+        lineNumber: 85,
         columnNumber: 13
       },
       this
     )
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-    lineNumber: 79,
+    lineNumber: 81,
     columnNumber: 9
   }, this);
 }
@@ -188,78 +190,78 @@ function Results({
         !data && loading && (features.skeletons ? /* @__PURE__ */ jsxDEV("ul", { className: gridclass, "aria-hidden": "true", children: Array.from({ length: SKELETON_CARDS }, (_, index) => /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV("div", { className: "flexium-card flexium-card--skeleton", children: [
           /* @__PURE__ */ jsxDEV("div", { className: "flexium-card__image" }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-            lineNumber: 157,
+            lineNumber: 159,
             columnNumber: 33
           }, this),
           /* @__PURE__ */ jsxDEV("div", { className: "flexium-card__body", children: [
             /* @__PURE__ */ jsxDEV("span", { className: "flexium-skeleton flexium-skeleton--short" }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-              lineNumber: 159,
+              lineNumber: 161,
               columnNumber: 37
             }, this),
             /* @__PURE__ */ jsxDEV("span", { className: "flexium-skeleton flexium-skeleton--title" }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-              lineNumber: 160,
-              columnNumber: 37
-            }, this),
-            /* @__PURE__ */ jsxDEV("span", { className: "flexium-skeleton" }, void 0, false, {
-              fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-              lineNumber: 161,
-              columnNumber: 37
-            }, this),
-            /* @__PURE__ */ jsxDEV("span", { className: "flexium-skeleton" }, void 0, false, {
-              fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
               lineNumber: 162,
+              columnNumber: 37
+            }, this),
+            /* @__PURE__ */ jsxDEV("span", { className: "flexium-skeleton" }, void 0, false, {
+              fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
+              lineNumber: 163,
+              columnNumber: 37
+            }, this),
+            /* @__PURE__ */ jsxDEV("span", { className: "flexium-skeleton" }, void 0, false, {
+              fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
+              lineNumber: 164,
               columnNumber: 37
             }, this)
           ] }, void 0, true, {
             fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-            lineNumber: 158,
+            lineNumber: 160,
             columnNumber: 33
           }, this)
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-          lineNumber: 156,
+          lineNumber: 158,
           columnNumber: 29
         }, this) }, index, false, {
           fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-          lineNumber: 155,
+          lineNumber: 157,
           columnNumber: 25
         }, this)) }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-          lineNumber: 153,
+          lineNumber: 155,
           columnNumber: 17
         }, this) : /* @__PURE__ */ jsxDEV("div", { className: "flexium-catalog__loading", children: [
           /* @__PURE__ */ jsxDEV("span", { className: "spinner-border spinner-border-sm me-2", "aria-hidden": "true" }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-            lineNumber: 170,
+            lineNumber: 172,
             columnNumber: 21
           }, this),
           str(strings, "catalog_loading")
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-          lineNumber: 169,
+          lineNumber: 171,
           columnNumber: 17
         }, this)),
         data && data.courses.length === 0 && !error && /* @__PURE__ */ jsxDEV("div", { className: "flexium-catalog__empty", children: [
           /* @__PURE__ */ jsxDEV("i", { className: "fa fa-magnifying-glass flexium-catalog__emptyicon", "aria-hidden": "true" }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-            lineNumber: 176,
+            lineNumber: 178,
             columnNumber: 21
           }, this),
           /* @__PURE__ */ jsxDEV("h2", { className: "h4", children: str(strings, "catalog_noresults") }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-            lineNumber: 177,
+            lineNumber: 179,
             columnNumber: 21
           }, this),
           /* @__PURE__ */ jsxDEV("p", { children: str(strings, "catalog_noresults_help") }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-            lineNumber: 178,
+            lineNumber: 180,
             columnNumber: 21
           }, this)
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-          lineNumber: 175,
+          lineNumber: 177,
           columnNumber: 17
         }, this),
         data && data.courses.length > 0 && /* @__PURE__ */ jsxDEV("ul", { className: gridclass, children: data.courses.map((course, index) => /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV(
@@ -278,17 +280,17 @@ function Results({
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-            lineNumber: 185,
+            lineNumber: 187,
             columnNumber: 29
           },
           this
         ) }, course.id, false, {
           fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-          lineNumber: 184,
+          lineNumber: 186,
           columnNumber: 25
         }, this)) }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-          lineNumber: 182,
+          lineNumber: 184,
           columnNumber: 17
         }, this)
       ]
@@ -297,7 +299,7 @@ function Results({
     true,
     {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 150,
+      lineNumber: 152,
       columnNumber: 9
     },
     this
@@ -334,6 +336,9 @@ const effectiveQuery = /* @__PURE__ */ __name((query, quickfilters, daterange) =
   startto: daterange ? query.startto : ""
 }), "effectiveQuery");
 const countActive = /* @__PURE__ */ __name((query) => Object.values(query.selected).reduce((sum, values) => sum + values.length, 0) + query.quick.length + [query.search, query.startfrom, query.startto].filter(Boolean).length, "countActive");
+const shownLabels = /* @__PURE__ */ __name((labels) => labels ? JSON.stringify(Object.fromEntries(
+  Object.entries(parseLabels(labels)).map(([key, label]) => [key, formatted("label", String(label))])
+)) : labels, "shownLabels");
 function QuickFiltersZone({ features, data, selected, loggedin, quickicons, strings, onToggle }) {
   const editing = !!useEditZones();
   if (!features.quickfilters.length && !editing) {
@@ -350,23 +355,23 @@ function QuickFiltersZone({ features, data, selected, loggedin, quickicons, stri
       onToggle,
       showcount: features.optioncounts,
       strings,
-      labels: features.quicklabels
+      labels: editing ? shownLabels(features.quicklabels) : features.quicklabels
     },
     void 0,
     false,
     {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 321,
+      lineNumber: 331,
       columnNumber: 17
     },
     this
   ) : /* @__PURE__ */ jsxDEV("p", { className: "flexium-filtergroup__empty", children: str(strings, "catalog_noquickfilters") }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-    lineNumber: 324,
+    lineNumber: 334,
     columnNumber: 17
   }, this) }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-    lineNumber: 319,
+    lineNumber: 329,
     columnNumber: 9
   }, this);
 }
@@ -400,7 +405,7 @@ function CatalogFilters({
   return /* @__PURE__ */ jsxDEV(Fragment, { children: [
     /* @__PURE__ */ jsxDEV(SearchBox, { value: query.search, onSearch: (search) => onUpdate({ search }), strings }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 350,
+      lineNumber: 360,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV(
@@ -418,7 +423,7 @@ function CatalogFilters({
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 351,
+        lineNumber: 361,
         columnNumber: 13
       },
       this
@@ -435,7 +440,7 @@ function CatalogFilters({
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 354,
+        lineNumber: 364,
         columnNumber: 17
       },
       this
@@ -443,17 +448,17 @@ function CatalogFilters({
     features.expandall && !!data?.groups.length && /* @__PURE__ */ jsxDEV("div", { className: "flexium-catalog__expandall", children: /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-link btn-sm", onClick: () => onBulk({ open: !allopen }), children: [
       /* @__PURE__ */ jsxDEV("i", { className: `fa fa-angles-${allopen ? "up" : "down"} me-1`, "aria-hidden": "true" }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 360,
+        lineNumber: 370,
         columnNumber: 25
       }, this),
       str(strings, allopen ? "catalog_collapseall" : "catalog_expandall")
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 359,
+      lineNumber: 369,
       columnNumber: 21
     }, this) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 358,
+      lineNumber: 368,
       columnNumber: 17
     }, this),
     data?.groups.map((group) => /* @__PURE__ */ jsxDEV(
@@ -473,14 +478,14 @@ function CatalogFilters({
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 366,
+        lineNumber: 376,
         columnNumber: 17
       },
       this
     ))
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-    lineNumber: 349,
+    lineNumber: 359,
     columnNumber: 9
   }, this);
 }
@@ -495,36 +500,36 @@ function EditHint({ strings }) {
     return /* @__PURE__ */ jsxDEV("button", { type: "button", className: "flexium-edithint__pill", onClick: () => toggle(false), children: [
       /* @__PURE__ */ jsxDEV("i", { className: "fa fa-wand-magic-sparkles me-2", "aria-hidden": "true" }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 387,
+        lineNumber: 397,
         columnNumber: 17
       }, this),
       str(strings, "catalog_edithint_title")
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 386,
+      lineNumber: 396,
       columnNumber: 13
     }, this);
   }
   return /* @__PURE__ */ jsxDEV("div", { className: "alert alert-info flexium-edithint", role: "note", children: [
     /* @__PURE__ */ jsxDEV("i", { className: "fa fa-wand-magic-sparkles flexium-edithint__icon", "aria-hidden": "true" }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 394,
+      lineNumber: 404,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { children: [
       /* @__PURE__ */ jsxDEV("strong", { children: str(strings, "catalog_edithint_title") }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 396,
+        lineNumber: 406,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "mb-0", children: str(strings, "catalog_edithint") }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 397,
+        lineNumber: 407,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 395,
+      lineNumber: 405,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV(
@@ -539,14 +544,14 @@ function EditHint({ strings }) {
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 399,
+        lineNumber: 409,
         columnNumber: 13
       },
       this
     )
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-    lineNumber: 393,
+    lineNumber: 403,
     columnNumber: 9
   }, this);
 }
@@ -565,7 +570,7 @@ const badgeStyleOf = /* @__PURE__ */ __name((edit, saved) => edit.draft ? {
   colours: Object.fromEntries(edit.draft.card.badgecolours.map((item) => [item.source, item.colour])),
   rows: edit.draft.card.badgerows
 } : saved, "badgeStyleOf");
-const editZonesValue = /* @__PURE__ */ __name((editor, edit, onFeatureChange, palette, onImageUploaded, zones) => editor && edit.draft ? {
+const editZonesValue = /* @__PURE__ */ __name((editor, edit, onFeatureChange, palette, onImageUploaded, onPaletteChange, zones) => editor && edit.draft ? {
   editor,
   card: edit.draft.card,
   onCardChange: edit.setCard,
@@ -575,6 +580,7 @@ const editZonesValue = /* @__PURE__ */ __name((editor, edit, onFeatureChange, pa
   onFeatureChange,
   palette,
   onImageUploaded,
+  onPaletteChange,
   ...zones
 } : null, "editZonesValue");
 const POSITIONS = ["top", "upper", "middle", "lower", "bottom"];
@@ -620,27 +626,27 @@ function HeaderZones({ features, toggleicons, blockicons }) {
   return /* @__PURE__ */ jsxDEV(Fragment, { children: [
     /* @__PURE__ */ jsxDEV(ExternalZone, { zone: "heading", selector: "#page-header .page-context-header" }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 527,
+      lineNumber: 540,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV(ExternalZone, { zone: "filtertoggle", selector: ".drawer-left-toggle" }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 528,
+      lineNumber: 541,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV(ExternalZone, { zone: "blocktoggle", selector: ".drawer-right-toggle" }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 529,
+      lineNumber: 542,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV(ExternalZone, { zone: "breadcrumbs", selector: "#page-navbar .flexium-breadcrumbs" }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 530,
+      lineNumber: 543,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-    lineNumber: 526,
+    lineNumber: 539,
     columnNumber: 9
   }, this);
 }
@@ -652,26 +658,26 @@ function BannerZone({ features, palette, strings, editing }) {
   return /* @__PURE__ */ jsxDEV(EditZone, { zone: "banner", className: "flexium-editzone--padded", children: features.banner ? /* @__PURE__ */ jsxDEV(
     Banner,
     {
-      title: features.bannertitle,
-      text: features.bannertext,
-      image: palette[features.bannerstyle] ?? "",
+      title: editing ? formatted("bannertitle", features.bannertitle) : features.bannertitle,
+      text: editing ? formatted("bannertext", features.bannertext) : features.bannertext,
+      background: bandBackground(features.bannerstyle, palette),
       strings
     },
     void 0,
     false,
     {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 552,
+      lineNumber: 565,
       columnNumber: 17
     },
     this
   ) : /* @__PURE__ */ jsxDEV("div", { className: "flexium-banner flexium-banner--off", children: str(strings, "catalog_bannertitle") }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-    lineNumber: 555,
+    lineNumber: 569,
     columnNumber: 17
   }, this) }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-    lineNumber: 550,
+    lineNumber: 563,
     columnNumber: 9
   }, this);
 }
@@ -682,7 +688,7 @@ function FiltersContainer({ drawer, activecount, strings, children }) {
     return createPortal(
       /* @__PURE__ */ jsxDEV("div", { className: "flexium-catalog__drawerfilters", role: "region", "aria-label": str(strings, "catalog_filters"), children }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 576,
+        lineNumber: 590,
         columnNumber: 13
       }, this),
       drawer
@@ -699,13 +705,13 @@ function FiltersContainer({ drawer, activecount, strings, children }) {
         children: [
           /* @__PURE__ */ jsxDEV("i", { className: "fa fa-sliders me-2", "aria-hidden": "true" }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-            lineNumber: 586,
+            lineNumber: 600,
             columnNumber: 17
           }, this),
           str(strings, "catalog_togglefilters"),
           activecount > 0 && /* @__PURE__ */ jsxDEV("span", { className: "badge rounded-pill text-bg-primary ms-2", children: activecount }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-            lineNumber: 588,
+            lineNumber: 602,
             columnNumber: 37
           }, this)
         ]
@@ -714,7 +720,7 @@ function FiltersContainer({ drawer, activecount, strings, children }) {
       true,
       {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 584,
+        lineNumber: 598,
         columnNumber: 13
       },
       this
@@ -728,7 +734,7 @@ function FiltersContainer({ drawer, activecount, strings, children }) {
           /* @__PURE__ */ jsxDEV("div", { className: "flexium-catalog__sidebarheader", children: [
             /* @__PURE__ */ jsxDEV("h2", { className: "flexium-catalog__sidebartitle", children: str(strings, "catalog_filters") }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-              lineNumber: 594,
+              lineNumber: 608,
               columnNumber: 21
             }, this),
             /* @__PURE__ */ jsxDEV(
@@ -743,14 +749,14 @@ function FiltersContainer({ drawer, activecount, strings, children }) {
               false,
               {
                 fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-                lineNumber: 595,
+                lineNumber: 609,
                 columnNumber: 21
               },
               this
             )
           ] }, void 0, true, {
             fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-            lineNumber: 593,
+            lineNumber: 607,
             columnNumber: 17
           }, this),
           children
@@ -760,14 +766,14 @@ function FiltersContainer({ drawer, activecount, strings, children }) {
       true,
       {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 591,
+        lineNumber: 605,
         columnNumber: 13
       },
       this
     )
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-    lineNumber: 583,
+    lineNumber: 597,
     columnNumber: 9
   }, this);
 }
@@ -789,8 +795,19 @@ function Catalog({
   canedit,
   badgestyle,
   toggleicons,
-  blockicons
+  blockicons,
+  previewfeatures
 }) {
+  useState(() => {
+    if (!previewfeatures) {
+      return;
+    }
+    seedText("bannertitle", savedfeatures.bannertitle, previewfeatures.bannertitle);
+    seedText("bannertext", savedfeatures.bannertext, previewfeatures.bannertext);
+    const shown = parseLabels(previewfeatures.quicklabels);
+    Object.entries(parseLabels(savedfeatures.quicklabels)).forEach(([key, label]) => seedText("label", label, shown[key]));
+  });
+  usePreviewTexts();
   const [query, setQuery] = useState(() => readQueryFromUrl(initialcategory, savedfeatures.defaultsort));
   const [reload, setReload] = useState(0);
   const edit = useCatalogEditor(editor, () => setReload((count) => count + 1));
@@ -801,7 +818,7 @@ function Catalog({
   const [bulk, setBulk] = useState(null);
   const [quickview, setQuickview] = useState(null);
   const [activezone, setActivezone] = useState("");
-  const [palettestate, setPalettestate] = useState(palette);
+  const [palettestate, setPalettestate] = usePalette(palette);
   const [focuszone, setFocuszone] = useState("");
   const [drawer] = useState(() => document.getElementById("flexium-catalog-filters"));
   const requestid = useRef(0);
@@ -919,19 +936,19 @@ function Catalog({
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 740,
+        lineNumber: 766,
         columnNumber: 13
       },
       this
     ),
     /* @__PURE__ */ jsxDEV(FilterWidgets, { editor, layout: draftlayout, onChange: edit.setLayout }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 744,
+      lineNumber: 770,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-    lineNumber: 739,
+    lineNumber: 765,
     columnNumber: 9
   }, this) : /* @__PURE__ */ jsxDEV(
     CatalogFilters,
@@ -954,7 +971,7 @@ function Catalog({
     false,
     {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 747,
+      lineNumber: 773,
       columnNumber: 9
     },
     this
@@ -970,12 +987,13 @@ function Catalog({
     setFeature,
     palettestate,
     imageUploaded,
+    setPalettestate,
     { active: activezone, setActive: setActivezone, focus: focuszone, setFocus: setFocuszone }
   );
   const page = /* @__PURE__ */ jsxDEV("div", { className: `flexium-catalog${drawer ? " flexium-catalog--indrawer" : ""}` + (activezone ? " flexium-catalog--editing" : ""), children: [
     /* @__PURE__ */ jsxDEV(FiltersContainer, { drawer, activecount, strings, children: filters }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 765,
+      lineNumber: 791,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "flexium-catalog__main", ref: resultsref, children: [
@@ -993,23 +1011,23 @@ function Catalog({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-          lineNumber: 769,
+          lineNumber: 795,
           columnNumber: 21
         },
         this
       ) : canedit && /* @__PURE__ */ jsxDEV(EditHint, { strings }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 771,
+        lineNumber: 797,
         columnNumber: 32
       }, this),
       editzones && /* @__PURE__ */ jsxDEV(HeaderZones, { features, toggleicons, blockicons }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 773,
+        lineNumber: 799,
         columnNumber: 31
       }, this),
       /* @__PURE__ */ jsxDEV(BannerZone, { features, palette: palettestate, strings, editing: !!editzones }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 774,
+        lineNumber: 800,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -1027,14 +1045,14 @@ function Catalog({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-          lineNumber: 776,
+          lineNumber: 802,
           columnNumber: 17
         },
         this
       ),
       notice && /* @__PURE__ */ jsxDEV("div", { className: "alert alert-info flexium-catalog__notice", role: "status", children: notice }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 787,
+        lineNumber: 813,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV(EditZone, { zone: "toolbar", className: "flexium-editzone--padded", children: /* @__PURE__ */ jsxDEV(
@@ -1053,18 +1071,18 @@ function Catalog({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-          lineNumber: 791,
+          lineNumber: 817,
           columnNumber: 21
         },
         this
       ) }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 790,
+        lineNumber: 816,
         columnNumber: 17
       }, this),
       error && /* @__PURE__ */ jsxDEV("div", { className: "alert alert-danger", role: "alert", children: str(strings, "catalog_error") }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 795,
+        lineNumber: 821,
         columnNumber: 27
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -1086,7 +1104,7 @@ function Catalog({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-          lineNumber: 797,
+          lineNumber: 823,
           columnNumber: 17
         },
         this
@@ -1110,14 +1128,14 @@ function Catalog({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-          lineNumber: 802,
+          lineNumber: 828,
           columnNumber: 21
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 767,
+      lineNumber: 793,
       columnNumber: 13
     }, this),
     features.quickview && /* @__PURE__ */ jsxDEV(
@@ -1132,24 +1150,24 @@ function Catalog({
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-        lineNumber: 818,
+        lineNumber: 844,
         columnNumber: 36
       },
       this
     ),
     /* @__PURE__ */ jsxDEV(EditSidePanel, {}, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-      lineNumber: 820,
+      lineNumber: 846,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-    lineNumber: 763,
+    lineNumber: 789,
     columnNumber: 9
   }, this);
   return editzones ? /* @__PURE__ */ jsxDEV(EditZonesProvider, { value: editzones, children: page }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/catalog/Catalog.tsx",
-    lineNumber: 823,
+    lineNumber: 849,
     columnNumber: 24
   }, this) : page;
 }

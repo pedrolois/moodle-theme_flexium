@@ -1,0 +1,27 @@
+import{useEffect as T,useId as U,useState as f}from"react";import{fetchOne as z}from"@moodle/lms/core/ajax";import D,{cssImage as F,isColour as q,showPreview as A,usePalette as G}from"@moodle/lms/theme_flexium/home/Background";import{Fragment as Q,jsx as s,jsxs as i}from"react/jsx-runtime";/*
+ * This file is part of Moodle - http://moodle.org/
+ *
+ * Moodle is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Moodle is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ *//**
+ * Background styles wand (edit mode, site administrators): colour or picture around the page content, for the whole
+ * site or only the home page / catalogue, with a live preview. Mounted on every page by
+ * core_renderer::background_wand(), above the page margins wand.
+ *
+ * @module     theme_flexium/margins/BackgroundWand
+ * @copyright  2026 Pedro Lois {@link https://github.com/pedrolois}
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */const H={site:"",home:"#page-site-index",catalog:".flexium-catalogpage"},w=(n,t)=>Object.entries(H).map(([l,d])=>{const m=n[l]??"";if(q(m))return`html body${d} { background-color: ${m}; background-image: none; }`;const o=F(m,t);return o?`html body${d} { background-image: ${o}; background-size: cover; background-position: center; background-attachment: fixed; }`:""}).join(`
+`),K=(n,t)=>t&&n[t]?t:"site",L=(n,t,l,d)=>d==="site"?{...n,site:n[l],[l]:""}:{...n,[d]:n[l],site:t.site};function M({backgrounds:n,pagescope:t,palette:l,upload:d,strings:m}){const o=U(),a=(e,c="")=>(m[e]??e).replace("{$a}",c),[h,S]=f(n),[r,p]=f(n),[N,O]=G(l),[_,x]=f(!1),[b,I]=f(()=>K(n,t)),[g,u]=f("idle"),v=JSON.stringify(h)!==JSON.stringify(r),B=r[b]??"",$=b==="site"&&t!==""&&!!r[t],E=_&&$?{...r,[t]:r.site}:r,k=w(E,N);T(()=>{if(k!==w(n,l))return A("flexium-background-preview","theme-flexium-pagebackgrounds",k)},[k]);const R=e=>{p(L(r,h,b,e)),I(e),u("idle")},y=e=>{p({...r,[b]:e}),u("idle")},W=()=>{u("saving"),z({methodname:"theme_flexium_save_page_backgrounds",args:{backgrounds:Object.entries(r).map(([e,c])=>({scope:e,value:c}))}}).then(e=>{const c={};return e.forEach(P=>{c[P.scope]=P.value}),S(c),p(c),u("saved"),c}).catch(()=>u("error"))},C=["site",...t?[t]:[]],j=i("button",{type:"button",className:"btn btn-primary flexium-marginswand flexium-marginswand--background","aria-expanded":_,"aria-controls":`${o}-panel`,onClick:()=>x(!_),children:[s("i",{className:"fa fa-wand-magic-sparkles me-2","aria-hidden":"true"}),s("i",{className:"fa fa-fill-drip me-2","aria-hidden":"true"}),a("pagebg_title")]}),J=_&&i("section",{id:`${o}-panel`,className:"flexium-marginspanel flexium-marginspanel--background","aria-labelledby":`${o}-title`,children:[i("div",{className:"flexium-marginspanel__header",children:[i("h2",{id:`${o}-title`,className:"h6 m-0",children:[s("i",{className:"fa fa-fill-drip me-2","aria-hidden":"true"}),a("pagebg_title")]}),s("button",{type:"button",className:"btn-close","aria-label":a("editor_closepanel"),onClick:()=>x(!1)})]}),s("p",{className:"flexium-marginspanel__help",children:a("pagebg_help")}),C.length>1&&i("fieldset",{className:"flexium-marginspanel__scopes",children:[s("legend",{className:"flexium-marginspanel__label",children:a("pagebg_scope")}),C.map(e=>i("div",{className:"form-check form-check-inline",children:[s("input",{id:`${o}-scope-${e}`,type:"radio",className:"form-check-input",name:`${o}-scope`,checked:b===e,onChange:()=>R(e)}),s("label",{htmlFor:`${o}-scope-${e}`,className:"form-check-label",children:a(`pagebg_scope_${e}`)})]},e))]}),s(D,{value:B,onChange:y,palette:N,label:a("pagebg_title"),strings:m,colour:!0,upload:d,onPaletteChange:O,help:!1}),B===""?s("p",{className:"flexium-feature__help mt-2",children:a("pagebg_isdefault")}):i("button",{type:"button",className:"btn btn-link btn-sm p-0 mt-2",onClick:()=>y(""),children:[s("i",{className:"fa fa-rotate-left me-1","aria-hidden":"true"}),a("pagebg_default")]}),$&&i("div",{className:"flexium-marginspanel__note",children:[s("p",{className:"mb-1",children:a("pagebg_override")}),i("button",{type:"button",className:"btn btn-link btn-sm p-0",onClick:()=>{p({...r,[t]:""}),u("idle")},children:[s("i",{className:"fa fa-eraser me-1","aria-hidden":"true"}),a("pagebg_useall")]})]}),i("div",{className:"flexium-marginspanel__actions",children:[i("span",{role:"status",className:"flexium-marginspanel__status",children:[g==="saving"&&a("editor_saving"),g==="saved"&&!v&&a("editor_saved"),g==="error"&&a("editor_error"),g!=="saving"&&v&&a("editor_unsaved")]}),s("button",{type:"button",className:"btn btn-sm btn-outline-secondary",disabled:!v||g==="saving",onClick:()=>{p(h),u("idle")},children:a("editor_reset")}),s("button",{type:"button",className:"btn btn-sm btn-primary",disabled:!v||g==="saving",onClick:W,children:a("editor_save")})]})]});return i(Q,{children:[j,J]})}export{M as default};
