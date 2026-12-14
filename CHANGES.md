@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0 (2026-12-14)
 
 - Your own backgrounds for the coloured bands (#6): the hero and call to action of the home page and the catalogue
   header can use an uploaded picture, any colour or a two-colour gradient, besides the six default headers. Pictures
