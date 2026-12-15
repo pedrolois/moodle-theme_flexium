@@ -17,6 +17,8 @@
 - A colour editor in every background panel: suggested colours and gradients, and a colour picker in the panel
   itself (colour area, hue, eyedropper, HEX or RGB value).
 - The top bar text colour now also applies to Moodle 5.3's primary navigation items and the *Edit mode* label.
+- Catalogue edit mode: the magic wands no longer cover the open filters drawer, and the filter editor has room
+  below it.
 - Fixed: in edit mode, the home page, the footer and the catalogue header and quick filters showed multi-language
   texts with their language tags (`<span lang="en" class="multilang">…`). The editors still show the texts as typed,
   tags included, but the page shows them as visitors will see them, also while typing: like Moodle's in-place
