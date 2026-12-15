@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.1 (unreleased)
+## 1.1.1 (2026-12-15)
 
 - Fixed: the hero of the home page did not adapt to small screens (#6). Its title now grows with the window, from
   phones to large screens, the text is smaller on phones, the side margins are narrower and, on wide screens, the
