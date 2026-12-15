@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.1 (unreleased)
+
+- Fixed: the hero of the home page did not adapt to small screens (#6). Its title now grows with the window, from
+  phones to large screens, the text is smaller on phones, the side margins are narrower and, on wide screens, the
+  title uses more of the band. On phones the search button goes under the search box, whose text was cut. The call to
+  action and the catalogue header also have narrower margins on phones.
+- Uploaded pictures in the hero, the call to action and the catalogue header get a dark layer, so the white text
+  stays readable on any picture. The six default headers, colours and gradients look the same.
+- 16 more icons for the feature boxes of the home page.
+- Catalogue edit mode, *All settings*: the options are grouped by where they are on the page. *Filters panel* and
+  *Quick filters* open the filters drawer while they are edited, so the part is highlighted, and a note tells when a
+  part is not on this page (*Course page*, for example).
+- Edit mode: *Unsaved changes* and the *Save* button turn red when there is something to save, and stay lit while the
+  rest of the page is shaded (catalogue, home page, footer and the other editors).
+- Edit mode on phones: the *Background styles* and *Page margins* buttons show only their icons, so they cover less.
+- Fixed: in the side panels of the home page and the footer, entries with long titles (feature boxes, questions...)
+  made the panel scroll sideways. Multi-language titles now show in your language there, without their tags.
+
 ## 1.1.0 (2026-12-14)
 
 - Your own backgrounds for the coloured bands (#6): the hero and call to action of the home page and the catalogue

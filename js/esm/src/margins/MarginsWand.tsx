@@ -155,7 +155,7 @@ export default function MarginsWand({margins, pagescope, max, strings}: MarginsW
             aria-controls={`${id}-panel`} onClick={() => setOpen(!open)}>
             <i className="fa fa-wand-magic-sparkles me-2" aria-hidden="true"></i>
             <i className="fa fa-left-right me-2" aria-hidden="true"></i>
-            {str('margins_title')}
+            <span className="flexium-marginswand__label">{str('margins_title')}</span>
         </button>
     );
 
@@ -222,7 +222,7 @@ export default function MarginsWand({margins, pagescope, max, strings}: MarginsW
 
             {overridden && <p className="flexium-marginspanel__note">{str('margins_override')}</p>}
 
-            <div className="flexium-marginspanel__actions">
+            <div className={`flexium-marginspanel__actions${dirty ? ' is-dirty' : ''}`}>
                 <span role="status" className="flexium-marginspanel__status">
                     {status === 'saving' && str('editor_saving')}
                     {status === 'saved' && !dirty && str('editor_saved')}
@@ -234,7 +234,8 @@ export default function MarginsWand({margins, pagescope, max, strings}: MarginsW
                         setDraft(saved);
                         setStatus('idle');
                     }}>{str('editor_reset')}</button>
-                <button type="button" className="btn btn-sm btn-primary" disabled={!dirty || status === 'saving'}
+                <button type="button" className={`btn btn-sm ${dirty ? 'btn-danger' : 'btn-primary'}`}
+                    disabled={!dirty || status === 'saving'}
                     onClick={save}>{str('editor_save')}</button>
             </div>
         </section>

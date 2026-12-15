@@ -28,6 +28,7 @@
 import {useId, useState} from 'react';
 import type {ImageUpload} from '@moodle/lms/theme_flexium/catalog/types';
 import BackgroundPicker, {ColourInput, type Palette} from './Background';
+import {formatted} from './preview';
 import type {Field, HomeData, Settings, Strings} from './types';
 
 interface FormContext {
@@ -70,8 +71,11 @@ function ItemsControl({field, value, onChange, context}: FieldControlProps) {
     const list = Array.isArray(value) ? value as Settings[] : [];
     const [open, setOpen] = useState<number | null>(null);
     const set = (next: Settings[]) => onChange(next);
-    const titleof = (item: Settings, index: number) =>
-        String(item.title ?? item.question ?? item.name ?? item.quote ?? '').slice(0, 60) || `#${index + 1}`;
+    // Multi-language titles as visitors see them: their tags say nothing here and leave no room for the text.
+    const titleof = (item: Settings, index: number) => {
+        const key = ['title', 'question', 'name', 'quote'].find(name => item[name] !== undefined) ?? 'title';
+        return formatted(key, String(item[key] ?? '')).slice(0, 60) || `#${index + 1}`;
+    };
 
     return (
         <div className="flexium-homeform__items">

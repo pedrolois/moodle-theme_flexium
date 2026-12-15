@@ -103,6 +103,8 @@ export default function BackgroundWand({backgrounds, pagescope, palette: savedpa
     const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
 
     const dirty = JSON.stringify(saved) !== JSON.stringify(draft);
+    // Unsaved changes stand out in red.
+    const classes = dirty ? {actions: ' is-dirty', save: 'btn-danger'} : {actions: '', save: 'btn-primary'};
     const value = draft[scope] ?? '';
     // On the home page or catalogue, their own background (when set) overrides the whole site one.
     const overridden = scope === 'site' && pagescope !== '' && Boolean(draft[pagescope]);
@@ -154,7 +156,7 @@ export default function BackgroundWand({backgrounds, pagescope, palette: savedpa
             aria-expanded={open} aria-controls={`${id}-panel`} onClick={() => setOpen(!open)}>
             <i className="fa fa-wand-magic-sparkles me-2" aria-hidden="true"></i>
             <i className="fa fa-fill-drip me-2" aria-hidden="true"></i>
-            {str('pagebg_title')}
+            <span className="flexium-marginswand__label">{str('pagebg_title')}</span>
         </button>
     );
 
@@ -209,7 +211,7 @@ export default function BackgroundWand({backgrounds, pagescope, palette: savedpa
                 </div>
             )}
 
-            <div className="flexium-marginspanel__actions">
+            <div className={`flexium-marginspanel__actions${classes.actions}`}>
                 <span role="status" className="flexium-marginspanel__status">
                     {status === 'saving' && str('editor_saving')}
                     {status === 'saved' && !dirty && str('editor_saved')}
@@ -221,7 +223,8 @@ export default function BackgroundWand({backgrounds, pagescope, palette: savedpa
                         setDraft(saved);
                         setStatus('idle');
                     }}>{str('editor_reset')}</button>
-                <button type="button" className="btn btn-sm btn-primary" disabled={!dirty || status === 'saving'}
+                <button type="button" className={`btn btn-sm ${classes.save}`}
+                    disabled={!dirty || status === 'saving'}
                     onClick={save}>{str('editor_save')}</button>
             </div>
         </section>

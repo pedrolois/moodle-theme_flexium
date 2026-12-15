@@ -20,7 +20,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 const { test, expect } = require('@playwright/test');
-const { KEYWORD, openCatalogue, search, cardTitles, catalogueError, menuLink, activeMenuLinks } = require('./helpers');
+const { KEYWORD, openCatalogue, search, cardTitles, catalogueError, menuLink, activeMenuLinks, hasHome } = require('./helpers');
 
 test.describe('Visitor', () => {
     test('the catalogue lists the published test courses, never the hidden one', async ({ page }) => {
@@ -53,7 +53,7 @@ test.describe('Visitor', () => {
 
     test('the site home built with the home page builder is not narrowed by Moodle', async ({ page }) => {
         await page.goto('?redirect=0', { timeout: 120000 });
-        test.skip(await page.locator('.flexium-home').count() === 0, 'Home page builder switched off');
+        test.skip(!await hasHome(page), 'Home page builder switched off');
         await expect(page.locator('body')).not.toHaveClass(/\blimitedwidth\b/);
         await expect(activeMenuLinks(page)).toHaveCount(1);
         await expect(menuLink(page, '/course/index.php')).not.toHaveAttribute('aria-current');

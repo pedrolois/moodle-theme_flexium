@@ -23,7 +23,7 @@
 const { test, expect } = require('@playwright/test');
 const {
     KEYWORD, VIEWPORTS, openCatalogue, search, waitForResults, setEditMode, openWand, closePanel, closeDrawers,
-    expectNoHorizontalScroll, expectInsideWindow,
+    expectNoHorizontalScroll, expectInsideWindow, marginsWand,
 } = require('./helpers');
 
 for (const device of ['phone', 'tablet portrait', 'tablet landscape']) {
@@ -68,7 +68,7 @@ for (const device of ['phone', 'tablet portrait', 'tablet landscape']) {
         test('page margins panel fits', async ({ page }) => {
             await setEditMode(page, true, 'course/index.php');
             await waitForResults(page);
-            const button = page.locator('.flexium-marginswand');
+            const button = marginsWand(page);
             test.skip(!await button.isVisible(), 'The margins button is not offered on this screen size');
             await button.click();
             const panel = page.locator('.flexium-marginspanel');

@@ -25,6 +25,7 @@ const { test, expect } = require('@playwright/test');
 const {
     KEYWORD, VIEWPORTS, openCatalogue, search, cardTitles, waitForResults, expectNoHorizontalScroll,
     expectInsideWindow, columnCount,
+    hasHome,
 } = require('./helpers');
 
 for (const [device, options] of Object.entries(VIEWPORTS)) {
@@ -84,7 +85,7 @@ for (const [device, options] of Object.entries(VIEWPORTS)) {
 
         test('site home: no sideways scroll, the hero fits', async ({ page }) => {
             await page.goto('?redirect=0', { timeout: 120000 });
-            test.skip(await page.locator('.flexium-home').count() === 0, 'Home page builder switched off');
+            test.skip(!await hasHome(page), 'Home page builder switched off');
             await expect(page.locator('.flexium-home').first()).toBeVisible();
             await expectNoHorizontalScroll(page);
             const hero = page.locator('.flexium-hero').first();

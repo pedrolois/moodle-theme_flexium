@@ -222,19 +222,21 @@ function EditBar({strings, dirty, status, onTemplates, onSave, onReset}: EditBar
                     <p className="flexium-editor__help">{str(strings, 'home_editor_help')}</p>
                 </div>
                 <div className="flexium-editor__actions">
-                    <span className="flexium-editor__status" role="status">
-                        {status === 'saving' && str(strings, 'editor_saving')}
-                        {status === 'saved' && !dirty && str(strings, 'editor_saved')}
-                        {status === 'error' && str(strings, 'editor_error')}
-                        {status !== 'saving' && dirty && str(strings, 'editor_unsaved')}
-                    </span>
                     <button type="button" className="btn btn-outline-primary" data-action="templates" onClick={onTemplates}>
                         <i className="fa fa-swatchbook me-2" aria-hidden="true"></i>{str(strings, 'home_templates')}
                     </button>
-                    <button type="button" className="btn btn-outline-secondary" data-action="discard"
-                        disabled={!dirty || status === 'saving'} onClick={onReset}>{str(strings, 'editor_reset')}</button>
-                    <button type="button" className="btn btn-primary" data-action="save"
-                        disabled={!dirty || status === 'saving'} onClick={onSave}>{str(strings, 'editor_save')}</button>
+                    <div className={`flexium-savebar${dirty ? ' is-dirty' : ''}`}>
+                        <span className="flexium-editor__status" role="status">
+                            {status === 'saving' && str(strings, 'editor_saving')}
+                            {status === 'saved' && !dirty && str(strings, 'editor_saved')}
+                            {status === 'error' && str(strings, 'editor_error')}
+                            {status !== 'saving' && dirty && str(strings, 'editor_unsaved')}
+                        </span>
+                        <button type="button" className="btn btn-outline-secondary" data-action="discard"
+                            disabled={!dirty || status === 'saving'} onClick={onReset}>{str(strings, 'editor_reset')}</button>
+                        <button type="button" className={`btn ${dirty ? 'btn-danger' : 'btn-primary'}`} data-action="save"
+                            disabled={!dirty || status === 'saving'} onClick={onSave}>{str(strings, 'editor_save')}</button>
+                    </div>
                 </div>
             </div>
         </section>

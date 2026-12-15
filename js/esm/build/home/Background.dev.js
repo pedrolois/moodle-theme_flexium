@@ -139,6 +139,7 @@ const isLightColour = /* @__PURE__ */ __name((hex) => {
   const light = luminance(hex);
   return (light + 0.05) / 0.05 > 1.05 / (light + 0.05);
 }, "isLightColour");
+const PICTURE_SHADE = "linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55))";
 const bandBackground = /* @__PURE__ */ __name((value, palette) => {
   if (isColour(value)) {
     return { style: { backgroundColor: value }, light: isLightColour(value) };
@@ -149,7 +150,11 @@ const bandBackground = /* @__PURE__ */ __name((value, palette) => {
     return { style: { backgroundImage: gradientCss(gradient) }, light: (average + 0.05) / 0.05 > 1.05 / (average + 0.05) };
   }
   const image = palette[value];
-  return { style: image ? { backgroundImage: `url("${image}")` } : {}, light: false };
+  if (!image) {
+    return { style: {}, light: false };
+  }
+  const shade = /^[1-6]$/.test(value) ? "" : `${PICTURE_SHADE}, `;
+  return { style: { backgroundImage: `${shade}url("${image}")` }, light: false };
 }, "bandBackground");
 function BackgroundPicker({
   value,
@@ -207,7 +212,7 @@ function BackgroundPicker({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 293,
+          lineNumber: 301,
           columnNumber: 25
         },
         this
@@ -222,7 +227,7 @@ function BackgroundPicker({
           onClick: () => remove(key),
           children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-xmark", "aria-hidden": "true" }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-            lineNumber: 300,
+            lineNumber: 308,
             columnNumber: 33
           }, this)
         },
@@ -230,36 +235,36 @@ function BackgroundPicker({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 297,
+          lineNumber: 305,
           columnNumber: 29
         },
         this
       )
     ] }, key, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 292,
+      lineNumber: 300,
       columnNumber: 21
     }, this)) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 290,
+      lineNumber: 298,
       columnNumber: 13
     }, this),
     colour && /* @__PURE__ */ jsxDEV(ColourEditor, { id: `${id}-colour`, value, onChange, strings }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 306,
+      lineNumber: 314,
       columnNumber: 24
     }, this),
     manage && /* @__PURE__ */ jsxDEV("div", { className: "flexium-feature__upload", children: [
       /* @__PURE__ */ jsxDEV("label", { htmlFor: id, className: `btn btn-sm btn-outline-primary${status.state === "busy" ? " disabled" : ""}`, children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fa fa-upload me-1", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 310,
+          lineNumber: 318,
           columnNumber: 25
         }, this),
         str(strings, status.state === "busy" ? "background_uploading" : "background_upload")
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-        lineNumber: 309,
+        lineNumber: 317,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -279,7 +284,7 @@ function BackgroundPicker({
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 313,
+          lineNumber: 321,
           columnNumber: 21
         },
         this
@@ -289,27 +294,27 @@ function BackgroundPicker({
         status.state === "error" && str(strings, "background_uploaderror", status.message ?? "")
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-        lineNumber: 319,
+        lineNumber: 327,
         columnNumber: 21
       }, this)
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 308,
+      lineNumber: 316,
       columnNumber: 17
     }, this),
     onPaletteChange && !upload && /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__help", children: str(strings, "image_noupload") }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 325,
+      lineNumber: 333,
       columnNumber: 44
     }, this),
     help && /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__help", children: str(strings, "background_help") }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 326,
+      lineNumber: 334,
       columnNumber: 22
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-    lineNumber: 289,
+    lineNumber: 297,
     columnNumber: 9
   }, this);
 }
@@ -399,7 +404,7 @@ function ColourPicker({ value, onChange, label, strings }) {
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-            lineNumber: 428,
+            lineNumber: 436,
             columnNumber: 17
           },
           this
@@ -409,7 +414,7 @@ function ColourPicker({ value, onChange, label, strings }) {
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-        lineNumber: 413,
+        lineNumber: 421,
         columnNumber: 13
       },
       this
@@ -427,7 +432,7 @@ function ColourPicker({ value, onChange, label, strings }) {
           },
           children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-eye-dropper", "aria-hidden": "true" }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-            lineNumber: 438,
+            lineNumber: 446,
             columnNumber: 25
           }, this)
         },
@@ -435,14 +440,14 @@ function ColourPicker({ value, onChange, label, strings }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 433,
+          lineNumber: 441,
           columnNumber: 21
         },
         this
       ),
       /* @__PURE__ */ jsxDEV("span", { className: "flexium-colourpicker__preview", style: { backgroundColor: colour } }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-        lineNumber: 441,
+        lineNumber: 449,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -460,14 +465,14 @@ function ColourPicker({ value, onChange, label, strings }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 442,
+          lineNumber: 450,
           columnNumber: 17
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 431,
+      lineNumber: 439,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "flexium-colourpicker__value", children: [
@@ -494,7 +499,7 @@ function ColourPicker({ value, onChange, label, strings }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 448,
+          lineNumber: 456,
           columnNumber: 21
         },
         this
@@ -523,13 +528,13 @@ function ColourPicker({ value, onChange, label, strings }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 462,
+          lineNumber: 470,
           columnNumber: 29
         },
         this
       )) }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-        lineNumber: 460,
+        lineNumber: 468,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -542,7 +547,7 @@ function ColourPicker({ value, onChange, label, strings }) {
           onClick: () => setFormat(format === "hex" ? "rgb" : "hex"),
           children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-arrows-up-down", "aria-hidden": "true" }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-            lineNumber: 482,
+            lineNumber: 490,
             columnNumber: 21
           }, this)
         },
@@ -550,32 +555,32 @@ function ColourPicker({ value, onChange, label, strings }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 479,
+          lineNumber: 487,
           columnNumber: 17
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 446,
+      lineNumber: 454,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "flexium-colourpicker__labels", "aria-hidden": "true", children: format === "hex" ? /* @__PURE__ */ jsxDEV("span", { children: "HEX" }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 486,
+      lineNumber: 494,
       columnNumber: 37
     }, this) : ["R", "G", "B"].map((letter) => /* @__PURE__ */ jsxDEV("span", { children: letter }, letter, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 486,
+      lineNumber: 494,
       columnNumber: 86
     }, this)) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 485,
+      lineNumber: 493,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-    lineNumber: 412,
+    lineNumber: 420,
     columnNumber: 9
   }, this);
 }
@@ -599,13 +604,13 @@ function ColourEditor({ id, value, onChange, strings }) {
       /* @__PURE__ */ jsxDEV("span", { className: "flexium-colouredit__title", children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fa fa-palette me-1", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 523,
+          lineNumber: 531,
           columnNumber: 21
         }, this),
         str(strings, "background_colour")
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-        lineNumber: 522,
+        lineNumber: 530,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "btn-group btn-group-sm", role: "group", children: ["solid", "gradient"].map((key) => /* @__PURE__ */ jsxDEV(
@@ -621,7 +626,7 @@ function ColourEditor({ id, value, onChange, strings }) {
           children: [
             /* @__PURE__ */ jsxDEV("span", { className: "flexium-colourpicker__dot", "aria-hidden": "true", style: key === "solid" ? { backgroundColor: solid } : { backgroundImage: cssImage(gradientValue(current), {}) ?? void 0 } }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-              lineNumber: 533,
+              lineNumber: 541,
               columnNumber: 29
             }, this),
             str(strings, `background_${key}`)
@@ -631,18 +636,18 @@ function ColourEditor({ id, value, onChange, strings }) {
         true,
         {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 527,
+          lineNumber: 535,
           columnNumber: 25
         },
         this
       )) }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-        lineNumber: 525,
+        lineNumber: 533,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 521,
+      lineNumber: 529,
       columnNumber: 13
     }, this),
     mode === "solid" ? /* @__PURE__ */ jsxDEV(Fragment, { children: [
@@ -662,23 +667,23 @@ function ColourEditor({ id, value, onChange, strings }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 545,
+          lineNumber: 553,
           columnNumber: 29
         },
         this
       )) }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-        lineNumber: 543,
+        lineNumber: 551,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV(ColourPicker, { value: solid, onChange, label: str(strings, "background_own"), strings }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-        lineNumber: 551,
+        lineNumber: 559,
         columnNumber: 21
       }, this)
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 542,
+      lineNumber: 550,
       columnNumber: 17
     }, this) : /* @__PURE__ */ jsxDEV(Fragment, { children: [
       /* @__PURE__ */ jsxDEV(
@@ -702,7 +707,7 @@ function ColourEditor({ id, value, onChange, strings }) {
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-              lineNumber: 558,
+              lineNumber: 566,
               columnNumber: 29
             },
             this
@@ -712,7 +717,7 @@ function ColourEditor({ id, value, onChange, strings }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 555,
+          lineNumber: 563,
           columnNumber: 21
         },
         this
@@ -728,7 +733,7 @@ function ColourEditor({ id, value, onChange, strings }) {
             children: [
               /* @__PURE__ */ jsxDEV("span", { className: "flexium-colourpicker__dot", style: { backgroundColor: current[key] } }, void 0, false, {
                 fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-                lineNumber: 570,
+                lineNumber: 578,
                 columnNumber: 37
               }, this),
               str(strings, `background_${key}`)
@@ -738,13 +743,13 @@ function ColourEditor({ id, value, onChange, strings }) {
           true,
           {
             fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-            lineNumber: 567,
+            lineNumber: 575,
             columnNumber: 33
           },
           this
         )) }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 565,
+          lineNumber: 573,
           columnNumber: 25
         }, this),
         /* @__PURE__ */ jsxDEV(
@@ -759,7 +764,7 @@ function ColourEditor({ id, value, onChange, strings }) {
               // U+FE0E: the arrow as text, not as an emoji.
               /* @__PURE__ */ jsxDEV("option", { value: angle, children: `${arrow}\uFE0E ${angle}\xB0` }, angle, false, {
                 fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-                lineNumber: 580,
+                lineNumber: 588,
                 columnNumber: 33
               }, this)
             ))
@@ -768,14 +773,14 @@ function ColourEditor({ id, value, onChange, strings }) {
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-            lineNumber: 575,
+            lineNumber: 583,
             columnNumber: 25
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-        lineNumber: 564,
+        lineNumber: 572,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -790,19 +795,19 @@ function ColourEditor({ id, value, onChange, strings }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-          lineNumber: 584,
+          lineNumber: 592,
           columnNumber: 21
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 554,
+      lineNumber: 562,
       columnNumber: 17
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-    lineNumber: 520,
+    lineNumber: 528,
     columnNumber: 9
   }, this);
 }
@@ -826,13 +831,13 @@ function ColourInput({ id, value, onChange, strings }) {
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-        lineNumber: 608,
+        lineNumber: 616,
         columnNumber: 21
       },
       this
     )) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 606,
+      lineNumber: 614,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("div", { id, className: "w-100", children: /* @__PURE__ */ jsxDEV(
@@ -847,27 +852,27 @@ function ColourInput({ id, value, onChange, strings }) {
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-        lineNumber: 615,
+        lineNumber: 623,
         columnNumber: 17
       },
       this
     ) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 614,
+      lineNumber: 622,
       columnNumber: 13
     }, this),
     chosen ? /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-sm btn-link", onClick: () => onChange(""), children: str(strings, "background_themecolour") }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 620,
+      lineNumber: 628,
       columnNumber: 21
     }, this) : /* @__PURE__ */ jsxDEV("span", { className: "flexium-colourinput__none", children: str(strings, "background_themecolour") }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-      lineNumber: 624,
+      lineNumber: 632,
       columnNumber: 19
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/home/Background.tsx",
-    lineNumber: 605,
+    lineNumber: 613,
     columnNumber: 9
   }, this);
 }

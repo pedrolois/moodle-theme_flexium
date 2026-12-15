@@ -244,12 +244,6 @@ function FooterEditBar({strings, status, dirty, canaddcolumn, onStyle, onAddColu
                 <i className="fa fa-pen-to-square me-2" aria-hidden="true"></i>{str(strings, 'footer_editor_title')}
             </span>
             <span className="flexium-footer__edithelp">{str(strings, 'footer_editor_help')}</span>
-            <span className="flexium-editor__status" role="status">
-                {status === 'saving' && str(strings, 'editor_saving')}
-                {status === 'saved' && !dirty && str(strings, 'editor_saved')}
-                {status === 'error' && str(strings, 'editor_error')}
-                {status !== 'saving' && dirty && str(strings, 'editor_unsaved')}
-            </span>
             <button type="button" className="flexium-homeframe__btn flexium-homeframe__btn--wand" data-action="style"
                 onClick={onStyle} aria-label={str(strings, 'editor_wand', style)} title={str(strings, 'editor_wand', style)}>
                 <i className="fa fa-wand-magic-sparkles" aria-hidden="true"></i>
@@ -258,10 +252,19 @@ function FooterEditBar({strings, status, dirty, canaddcolumn, onStyle, onAddColu
                 disabled={!canaddcolumn}>
                 <i className="fa fa-table-columns me-1" aria-hidden="true"></i>{str(strings, 'footer_addcolumn')}
             </button>
-            <button type="button" className="btn btn-sm btn-outline-light" data-action="discard"
-                disabled={!dirty || status === 'saving'} onClick={onReset}>{str(strings, 'editor_reset')}</button>
-            <button type="button" className="btn btn-sm btn-light" data-action="save"
-                disabled={!dirty || status === 'saving'} onClick={onSave}>{str(strings, 'editor_save')}</button>
+            <div className={`flexium-savebar${dirty ? ' is-dirty' : ''}`}>
+                <span className="flexium-editor__status" role="status">
+                    {status === 'saving' && str(strings, 'editor_saving')}
+                    {status === 'saved' && !dirty && str(strings, 'editor_saved')}
+                    {status === 'error' && str(strings, 'editor_error')}
+                    {status !== 'saving' && dirty && str(strings, 'editor_unsaved')}
+                </span>
+                <button type="button" data-action="discard"
+                    className={`btn btn-sm ${dirty ? 'btn-outline-secondary' : 'btn-outline-light'}`}
+                    disabled={!dirty || status === 'saving'} onClick={onReset}>{str(strings, 'editor_reset')}</button>
+                <button type="button" className={`btn btn-sm ${dirty ? 'btn-danger' : 'btn-light'}`} data-action="save"
+                    disabled={!dirty || status === 'saving'} onClick={onSave}>{str(strings, 'editor_save')}</button>
+            </div>
         </div>
     );
 }

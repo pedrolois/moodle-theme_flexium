@@ -229,7 +229,7 @@ export default function NavbarWand({background, text, activebg, activetext, pale
                     onChange={value => change({activetext: value})} strings={strings} />
             </fieldset>
 
-            <div className="flexium-marginspanel__actions">
+            <div className={`flexium-marginspanel__actions${dirty ? ' is-dirty' : ''}`}>
                 <span role="status" className="flexium-marginspanel__status">
                     {status === 'saving' && str('editor_saving')}
                     {status === 'saved' && !dirty && str('editor_saved')}
@@ -241,7 +241,8 @@ export default function NavbarWand({background, text, activebg, activetext, pale
                         setDraft(saved);
                         setStatus('idle');
                     }}>{str('editor_reset')}</button>
-                <button type="button" className="btn btn-sm btn-primary" disabled={!dirty || status === 'saving'}
+                <button type="button" className={`btn btn-sm ${dirty ? 'btn-danger' : 'btn-primary'}`}
+                    disabled={!dirty || status === 'saving'}
                     onClick={save}>{str('editor_save')}</button>
             </div>
         </section>

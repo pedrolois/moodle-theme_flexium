@@ -200,6 +200,9 @@ export const isLightColour = (hex: string): boolean => {
     return (light + 0.05) / 0.05 > 1.05 / (light + 0.05);
 };
 
+/** Dark layer over uploaded pictures: the white text keeps a 4.5:1 contrast (WCAG 2 AA) even on a white picture. */
+const PICTURE_SHADE = 'linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55))';
+
 export interface BandBackground {
     style: CSSProperties;
     /** Light colour: the band shows dark text. */
@@ -223,7 +226,12 @@ export const bandBackground = (value: string, palette: Palette): BandBackground 
         return {style: {backgroundImage: gradientCss(gradient)}, light: (average + 0.05) / 0.05 > 1.05 / (average + 0.05)};
     }
     const image = palette[value];
-    return {style: image ? {backgroundImage: `url("${image}")`} : {}, light: false};
+    if (!image) {
+        return {style: {}, light: false};
+    }
+    // The default headers (1 to 6) are drawn for white text; uploaded pictures can be anything.
+    const shade = /^[1-6]$/.test(value) ? '' : `${PICTURE_SHADE}, `;
+    return {style: {backgroundImage: `${shade}url("${image}")`}, light: false};
 };
 
 interface BackgroundPickerProps {

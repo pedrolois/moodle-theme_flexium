@@ -671,6 +671,33 @@ h6,
     font-size: $font-size-sm;
 }
 
+// Unsaved changes: the notice, Discard and Save stand out in red, also over the shade of the spotlight.
+.flexium-savebar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+
+    &.is-dirty {
+        padding: .4rem .6rem;
+        border-radius: var(--bs-border-radius);
+        background: var(--bs-body-bg);
+        box-shadow: 0 0 0 .3rem rgba($danger, .3);
+        outline: 2px solid var(--bs-danger);
+    }
+}
+
+body:has(.flexium-spotlight) .flexium-savebar.is-dirty {
+    position: relative;
+    z-index: $zindex-fixed + 6;
+}
+
+.flexium-savebar.is-dirty .flexium-editor__status,
+.flexium-marginspanel__actions.is-dirty .flexium-marginspanel__status {
+    color: var(--bs-danger);
+    font-weight: $font-weight-bold;
+}
+
 .flexium-editor__subtitle {
     font-size: $font-size-base;
     font-weight: $font-weight-bold;
@@ -1006,7 +1033,7 @@ h6,
 // Catalogue header.
 .flexium-banner {
     margin-bottom: 1.5rem;
-    padding: 2.5rem 2rem;
+    padding: 2rem 1.25rem;
     border-radius: var(--bs-border-radius-lg);
     background-color: var(--bs-primary);
     background-position: center;
@@ -2075,6 +2102,26 @@ h6,
     }
 }
 
+.flexium-editpanel__group + .flexium-editpanel__group {
+    margin-top: 1.25rem;
+}
+
+.flexium-editpanel__grouptitle {
+    margin: 0 0 .5rem;
+    color: var(--bs-secondary-color);
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+}
+
+.flexium-editpanel__note {
+    margin: 0 0 .75rem;
+    padding: .5rem .75rem;
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-info-bg-subtle);
+    color: var(--bs-info-text-emphasis);
+    font-size: $font-size-sm;
+}
+
 .flexium-editpanel__sectionheading {
     margin: 0;
     font-size: $font-size-base;
@@ -2359,7 +2406,7 @@ body.pagelayout-frontpage:has(.flexium-home) {
 .flexium-hero {
     display: flex;
     align-items: center;
-    padding: 3rem 2rem;
+    padding: 2rem 1.25rem;
     border-radius: var(--bs-border-radius-lg);
     background-color: var(--bs-primary);
     background-position: center;
@@ -2387,6 +2434,7 @@ body.pagelayout-frontpage:has(.flexium-home) {
     justify-content: center;
     text-align: center;
 
+    .flexium-hero__text,
     .flexium-hero__buttons,
     .flexium-hero__search {
         justify-content: center;
@@ -2395,26 +2443,33 @@ body.pagelayout-frontpage:has(.flexium-home) {
     }
 }
 
+// The content takes a share of the band on wide screens, and all of it on small ones.
 .flexium-hero__content {
-    max-width: 44rem;
+    min-width: 0;
+    max-width: #{"clamp(44rem, 85%, 60rem)"};
 }
 
 .flexium-hero__title {
     margin: 0 0 .75rem;
-    font-size: calc(1.8rem + 1.6vw);
+    // Grows with the window, from phones (1.5rem) to large screens (3.25rem).
+    // Interpolated: the SCSS compiler of Moodle rejects mixed units in clamp().
+    font-size: #{"clamp(1.5rem, .9rem + 2.2vw, 3.25rem)"};
     font-weight: $font-weight-bold;
-    line-height: 1.1;
+    line-height: 1.15;
+    overflow-wrap: break-word;
     text-shadow: 0 2px 12px rgba(0, 0, 0, .18);
-
-    @include media-breakpoint-up(xl) {
-        font-size: 3.25rem;
-    }
 }
 
 .flexium-hero__text {
+    max-width: 44rem;
     margin: 0 0 1.5rem;
-    font-size: $font-size-lg;
+    font-size: $font-size-base;
+    overflow-wrap: break-word;
     opacity: .95;
+
+    @include media-breakpoint-up(md) {
+        font-size: $font-size-lg;
+    }
 }
 
 .flexium-hero__buttons {
@@ -2441,6 +2496,21 @@ body.pagelayout-frontpage:has(.flexium-home) {
     .form-control {
         padding-left: 2.6rem;
         border: 0;
+    }
+
+    // Phones: the button goes under the box, which takes the full width.
+    @include media-breakpoint-down(sm) {
+        flex-direction: column;
+
+        .fa {
+            top: calc(#{$input-height-lg} / 2);
+        }
+
+        .form-control {
+            padding-right: .5rem;
+            font-size: $font-size-base;
+            min-height: $input-height-lg;
+        }
     }
 }
 
@@ -2792,12 +2862,16 @@ body.pagelayout-frontpage:has(.flexium-home) {
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 2.5rem;
+    padding: 2rem 1.25rem;
     border-radius: var(--bs-border-radius-lg);
     background-color: var(--bs-primary);
     background-position: center;
     background-size: cover;
     color: #fff;
+
+    @include media-breakpoint-up(md) {
+        padding: 2.5rem;
+    }
 }
 
 .flexium-home__ctatitle {
@@ -3108,13 +3182,16 @@ body.pagelayout-frontpage:has(.flexium-home) {
 }
 
 // Settings form of a section.
+// Columns that can shrink: long titles are cut, they do not widen the panel.
 .flexium-homeform {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: .9rem;
 }
 
 .flexium-homeform__field {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: .3rem;
     margin: 0;
 
@@ -3126,6 +3203,7 @@ body.pagelayout-frontpage:has(.flexium-home) {
 
 .flexium-homeform__items {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: .4rem;
 }
 
@@ -3159,6 +3237,7 @@ body.pagelayout-frontpage:has(.flexium-home) {
 
 .flexium-homeform__itembody {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: .6rem;
     padding: .25rem .6rem .75rem;
 }
@@ -3673,6 +3752,13 @@ body.pagelayout-frontpage:has(.flexium-home) {
     align-items: center;
     border-radius: var(--bs-border-radius-pill);
     box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .2);
+}
+
+// Phones: only the icons, so the wands cover less of the page.
+.flexium-marginswand__label {
+    @include media-breakpoint-down(sm) {
+        @include visually-hidden();
+    }
 }
 
 // Background styles wand: just above the page margins wand.
