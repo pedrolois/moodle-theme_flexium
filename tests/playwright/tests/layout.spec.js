@@ -20,7 +20,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 const { test, expect } = require('@playwright/test');
-const { getSettings, setEditMode, visitorPage, snapshotSettings, restoreSettings } = require('./helpers');
+const { getSettings, setEditMode, marginsWand, visitorPage, snapshotSettings, restoreSettings, hasHome } = require('./helpers');
 
 test.describe('Layout', () => {
     test.afterAll(async ({ browser }) => {
@@ -31,7 +31,7 @@ test.describe('Layout', () => {
 
     test('the blocks drawer never covers the site home sections', async ({ page }) => {
         await setEditMode(page, true, '?redirect=0');
-        test.skip(await page.locator('.flexium-home').count() === 0, 'Home page builder switched off');
+        test.skip(!await hasHome(page), 'Home page builder switched off');
         const drawer = page.locator('#theme_boost-drawers-blocks');
         if (!await drawer.evaluate(element => element.classList.contains('show'))) {
             await page.locator('.drawer-right-toggle button').first().click();
@@ -53,7 +53,7 @@ test.describe('Layout', () => {
         const inner = page.locator('#page .main-inner');
         const padding = () => inner.evaluate(element => parseFloat(getComputedStyle(element).paddingLeft));
 
-        await page.locator('.flexium-marginswand').click();
+        await marginsWand(page).click();
         const panel = page.locator('.flexium-marginspanel');
         await expect(panel).toBeVisible();
         // Scope "Course catalogue" (the options depend on the page: whole site, and this kind of page).
@@ -74,12 +74,12 @@ test.describe('Layout', () => {
         snapshotSettings('margins-save');
         try {
             await setEditMode(page, true, 'course/index.php');
-            await page.locator('.flexium-marginswand').click();
+            await marginsWand(page).click();
             const panel = page.locator('.flexium-marginspanel');
             await panel.locator('.flexium-marginspanel__scopes input[id$="-scope-catalog"]').check();
             // Both sides linked: 160px each (under the 12vw cap of a 1600px window).
             await panel.locator('input[type="range"]').first().fill('160');
-            await panel.locator('.btn-primary').click();
+            await panel.locator('.flexium-marginspanel__actions .btn').last().click();
             await expect.poll(() => JSON.parse(getSettings(['pagemargins']).pagemargins || '{}').catalog?.left)
                 .toBe(160);
 

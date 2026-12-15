@@ -75,6 +75,16 @@ const ZONES = {
   banner: { features: ["banner", "bannertitle", "bannertext", "bannerstyle"] },
   coursepage: { features: ["coursepage"] }
 };
+const ZONE_GROUPS = {
+  header: ["breadcrumbs", "heading", "banner"],
+  filters: ["filtertoggle", "filters", "quickfilters"],
+  results: ["toolbar", "views"],
+  cards: ["image", "text", "badges", "footer"],
+  other: ["blocktoggle", "coursepage"]
+};
+const DRAWER_ZONES = ["filters", "quickfilters"];
+const FILTERS_DRAWER = "theme_boost-drawers-courseindex";
+const WIDE = "(min-width: 992px)";
 const EditZonesContext = createContext(null);
 const EditZonesProvider = EditZonesContext.Provider;
 const useEditZones = /* @__PURE__ */ __name(() => useContext(EditZonesContext), "useEditZones");
@@ -93,7 +103,7 @@ function Wand({ zone, edit }) {
       onClick: () => edit.setActive(active ? "" : zone),
       children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-wand-magic-sparkles", "aria-hidden": "true" }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-        lineNumber: 109,
+        lineNumber: 127,
         columnNumber: 13
       }, this)
     },
@@ -101,7 +111,7 @@ function Wand({ zone, edit }) {
     false,
     {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 106,
+      lineNumber: 124,
       columnNumber: 9
     },
     this
@@ -125,7 +135,7 @@ function ExternalZone({ zone, selector }) {
   }, [element, active]);
   return edit && element ? createPortal(/* @__PURE__ */ jsxDEV(Wand, { zone, edit }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-    lineNumber: 136,
+    lineNumber: 154,
     columnNumber: 43
   }, this), element) : null;
 }
@@ -135,7 +145,7 @@ function EditZone({ zone, children, enabled = true, className = "" }) {
   if (!edit || !enabled) {
     return /* @__PURE__ */ jsxDEV(Fragment, { children }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 146,
+      lineNumber: 164,
       columnNumber: 16
     }, this);
   }
@@ -144,12 +154,12 @@ function EditZone({ zone, children, enabled = true, className = "" }) {
     children,
     /* @__PURE__ */ jsxDEV(Wand, { zone, edit }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 152,
+      lineNumber: 170,
       columnNumber: 13
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-    lineNumber: 150,
+    lineNumber: 168,
     columnNumber: 9
   }, this);
 }
@@ -168,7 +178,7 @@ function CardControl({ setting, edit }) {
       /* @__PURE__ */ jsxDEV("div", { className: "flexium-feature flexium-feature--wide", "data-feature": "card-badges", children: [
         /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__label mb-1", children: str(strings, "cardbadges") }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-          lineNumber: 175,
+          lineNumber: 193,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV(
@@ -202,7 +212,7 @@ function CardControl({ setting, edit }) {
                     false,
                     {
                       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-                      lineNumber: 183,
+                      lineNumber: 201,
                       columnNumber: 37
                     },
                     this
@@ -212,7 +222,7 @@ function CardControl({ setting, edit }) {
                 false,
                 {
                   fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-                  lineNumber: 180,
+                  lineNumber: 198,
                   columnNumber: 29
                 },
                 this
@@ -223,14 +233,14 @@ function CardControl({ setting, edit }) {
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-            lineNumber: 176,
+            lineNumber: 194,
             columnNumber: 21
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-        lineNumber: 174,
+        lineNumber: 192,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "flexium-feature", "data-feature": "card-badgerows", children: [
@@ -249,34 +259,34 @@ function CardControl({ setting, edit }) {
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-              lineNumber: 193,
+              lineNumber: 211,
               columnNumber: 25
             },
             this
           ),
           /* @__PURE__ */ jsxDEV("label", { htmlFor: id, className: "form-check-label flexium-feature__label", children: str(strings, "cardbadgerows") }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-            lineNumber: 195,
+            lineNumber: 213,
             columnNumber: 25
           }, this)
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-          lineNumber: 192,
+          lineNumber: 210,
           columnNumber: 21
         }, this),
         /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__help", children: str(strings, "cardbadgerows_desc") }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-          lineNumber: 199,
+          lineNumber: 217,
           columnNumber: 21
         }, this)
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-        lineNumber: 191,
+        lineNumber: 209,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 173,
+      lineNumber: 191,
       columnNumber: 13
     }, this);
   }
@@ -284,7 +294,7 @@ function CardControl({ setting, edit }) {
     return /* @__PURE__ */ jsxDEV("div", { className: "flexium-feature flexium-feature--wide", "data-feature": "card-footer", children: [
       /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__label mb-1", children: str(strings, "cardfooter") }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-        lineNumber: 207,
+        lineNumber: 225,
         columnNumber: 17
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -300,14 +310,14 @@ function CardControl({ setting, edit }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-          lineNumber: 208,
+          lineNumber: 226,
           columnNumber: 17
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 206,
+      lineNumber: 224,
       columnNumber: 13
     }, this);
   }
@@ -330,23 +340,23 @@ function CardControl({ setting, edit }) {
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-        lineNumber: 220,
+        lineNumber: 238,
         columnNumber: 17
       },
       this
     ),
     /* @__PURE__ */ jsxDEV("label", { htmlFor: id, className: "form-check-label flexium-feature__label", children: str(strings, key) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 222,
+      lineNumber: 240,
       columnNumber: 17
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-    lineNumber: 219,
+    lineNumber: 237,
     columnNumber: 13
   }, this) }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-    lineNumber: 218,
+    lineNumber: 236,
     columnNumber: 9
   }, this);
 }
@@ -368,23 +378,23 @@ function OptionControl({ edit }) {
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-        lineNumber: 239,
+        lineNumber: 257,
         columnNumber: 17
       },
       this
     ),
     /* @__PURE__ */ jsxDEV("label", { htmlFor: id, className: "form-check-label flexium-feature__label", children: str(edit.editor.strings, "editor_filtersdraweropen") }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 242,
+      lineNumber: 260,
       columnNumber: 17
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-    lineNumber: 238,
+    lineNumber: 256,
     columnNumber: 13
   }, this) }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-    lineNumber: 237,
+    lineNumber: 255,
     columnNumber: 9
   }, this);
 }
@@ -407,18 +417,18 @@ function QuickLabels({ edit }) {
   return /* @__PURE__ */ jsxDEV("div", { className: "flexium-feature", "data-feature": "quicklabels", children: [
     /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__label mb-1", children: str(strings, "feature_quicklabels") }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 273,
+      lineNumber: 291,
       columnNumber: 13
     }, this),
     /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__help", children: str(strings, "feature_quicklabels_desc") }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 274,
+      lineNumber: 292,
       columnNumber: 13
     }, this),
     keys.map((key) => /* @__PURE__ */ jsxDEV("div", { className: "mt-2", children: [
       /* @__PURE__ */ jsxDEV("label", { htmlFor: `${id}-${key}`, className: "visually-hidden", children: str(strings, `quick_${key}`) }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-        lineNumber: 277,
+        lineNumber: 295,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -437,19 +447,19 @@ function QuickLabels({ edit }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-          lineNumber: 278,
+          lineNumber: 296,
           columnNumber: 21
         },
         this
       )
     ] }, key, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 276,
+      lineNumber: 294,
       columnNumber: 17
     }, this))
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-    lineNumber: 272,
+    lineNumber: 290,
     columnNumber: 9
   }, this);
 }
@@ -459,17 +469,17 @@ function ZoneControls({ zone, edit }) {
   return /* @__PURE__ */ jsxDEV("div", { className: "flexium-editpanel__controls", children: [
     definition.card?.map((setting) => /* @__PURE__ */ jsxDEV(CardControl, { setting, edit }, setting, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 298,
+      lineNumber: 316,
       columnNumber: 46
     }, this)),
     definition.options?.map((option) => /* @__PURE__ */ jsxDEV(OptionControl, { edit }, option, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 299,
+      lineNumber: 317,
       columnNumber: 48
     }, this)),
     (zone === "filters" || zone === "quickfilters") && /* @__PURE__ */ jsxDEV(QuickLabels, { edit }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 300,
+      lineNumber: 318,
       columnNumber: 65
     }, this),
     definition.features.map((key) => {
@@ -490,7 +500,7 @@ function ZoneControls({ zone, edit }) {
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-          lineNumber: 304,
+          lineNumber: 322,
           columnNumber: 21
         },
         this
@@ -498,20 +508,38 @@ function ZoneControls({ zone, edit }) {
     })
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-    lineNumber: 297,
+    lineNumber: 315,
     columnNumber: 9
   }, this);
 }
 __name(ZoneControls, "ZoneControls");
+const highlightedElement = /* @__PURE__ */ __name((zone) => {
+  const element = document.querySelector(".flexium-editzone--active");
+  const part = zone === "filters" && element?.closest(`#${FILTERS_DRAWER}`) || element;
+  const rect = part?.getBoundingClientRect();
+  return part && rect && rect.width > 0 && rect.right > 0 && rect.left < window.innerWidth ? part : null;
+}, "highlightedElement");
+const useFiltersDrawer = /* @__PURE__ */ __name((needed) => {
+  useEffect(() => {
+    const drawer = document.getElementById(FILTERS_DRAWER);
+    if (!needed || !drawer || drawer.classList.contains("show") || !window.matchMedia(WIDE).matches) {
+      return void 0;
+    }
+    document.querySelector(`[data-toggler="drawers"][data-action="toggle"][data-target="${FILTERS_DRAWER}"]`)?.click();
+    return () => {
+      if (drawer.classList.contains("show")) {
+        drawer.querySelector('[data-action="closedrawer"]')?.click();
+      }
+    };
+  }, [needed]);
+}, "useFiltersDrawer");
 function Spotlight({ zone }) {
   const [rect, setRect] = useState(null);
   useEffect(() => {
     const measure = /* @__PURE__ */ __name(() => {
-      const element2 = document.querySelector(".flexium-editzone--active");
-      setRect(element2 ? element2.getBoundingClientRect() : null);
+      setRect(highlightedElement(zone)?.getBoundingClientRect() ?? null);
     }, "measure");
-    const element = document.querySelector(".flexium-editzone--active");
-    element?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    highlightedElement(zone)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     measure();
     const timer = window.setInterval(measure, 250);
     window.addEventListener("scroll", measure, true);
@@ -533,79 +561,117 @@ function Spotlight({ zone }) {
     height: rect.height + 2 * margin
   } }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-    lineNumber: 345,
+    lineNumber: 395,
     columnNumber: 9
   }, this);
 }
 __name(Spotlight, "Spotlight");
+function HiddenZoneNote({ zone, edit }) {
+  const [hidden, setHidden] = useState(zone === "coursepage");
+  useEffect(() => {
+    const timer = window.setInterval(() => setHidden(!highlightedElement(zone)), 600);
+    return () => window.clearInterval(timer);
+  }, [zone]);
+  return hidden ? /* @__PURE__ */ jsxDEV("p", { className: "flexium-editpanel__note", role: "status", children: [
+    /* @__PURE__ */ jsxDEV("i", { className: "fa fa-circle-info me-2", "aria-hidden": "true" }, void 0, false, {
+      fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
+      lineNumber: 422,
+      columnNumber: 13
+    }, this),
+    str(edit.editor.strings, zone === "coursepage" ? "editzone_otherpage" : "editzone_notshown")
+  ] }, void 0, true, {
+    fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
+    lineNumber: 421,
+    columnNumber: 9
+  }, this) : null;
+}
+__name(HiddenZoneNote, "HiddenZoneNote");
 function Accordion({ edit }) {
   const id = useId();
   const strings = edit.editor.strings;
-  return /* @__PURE__ */ jsxDEV("div", { className: "flexium-editpanel__accordion", children: Object.keys(ZONES).map((zone) => {
-    const open = edit.focus === zone;
-    return /* @__PURE__ */ jsxDEV("section", { className: `flexium-editpanel__section${open ? " is-open" : ""}`, "data-zone": zone, children: [
-      /* @__PURE__ */ jsxDEV("h3", { className: "flexium-editpanel__sectionheading", children: /* @__PURE__ */ jsxDEV(
-        "button",
-        {
-          type: "button",
-          id: `${id}-${zone}`,
-          "aria-expanded": open,
-          "aria-controls": `${id}-${zone}-body`,
-          className: "flexium-editpanel__sectiontoggle",
-          onClick: () => edit.setFocus(open ? "" : zone),
-          children: [
-            str(strings, `editzone_${zone}`),
-            /* @__PURE__ */ jsxDEV("i", { className: `fa fa-chevron-${open ? "up" : "down"}`, "aria-hidden": "true" }, void 0, false, {
-              fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-              lineNumber: 374,
-              columnNumber: 33
-            }, this)
-          ]
-        },
-        void 0,
-        true,
-        {
-          fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-          lineNumber: 371,
-          columnNumber: 29
-        },
-        this
-      ) }, void 0, false, {
-        fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-        lineNumber: 370,
-        columnNumber: 25
-      }, this),
-      /* @__PURE__ */ jsxDEV(
-        "div",
-        {
-          id: `${id}-${zone}-body`,
-          className: "flexium-editpanel__sectionbody",
-          hidden: !open,
-          role: "region",
-          "aria-labelledby": `${id}-${zone}`,
-          children: open && /* @__PURE__ */ jsxDEV(ZoneControls, { zone, edit }, void 0, false, {
-            fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-            lineNumber: 379,
-            columnNumber: 38
-          }, this)
-        },
-        void 0,
-        false,
-        {
-          fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-          lineNumber: 377,
-          columnNumber: 25
-        },
-        this
-      )
-    ] }, zone, true, {
+  return /* @__PURE__ */ jsxDEV("div", { className: "flexium-editpanel__accordion", children: Object.entries(ZONE_GROUPS).map(([group, zones]) => /* @__PURE__ */ jsxDEV("div", { className: "flexium-editpanel__group", role: "group", "aria-labelledby": `${id}-group-${group}`, children: [
+    /* @__PURE__ */ jsxDEV("h3", { id: `${id}-group-${group}`, className: "flexium-editpanel__grouptitle", children: str(strings, `editgroup_${group}`) }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 369,
-      columnNumber: 21
-    }, this);
-  }) }, void 0, false, {
+      lineNumber: 442,
+      columnNumber: 13
+    }, this),
+    zones.map((zone) => {
+      const open = edit.focus === zone;
+      return /* @__PURE__ */ jsxDEV("section", { className: `flexium-editpanel__section${open ? " is-open" : ""}`, "data-zone": zone, children: [
+        /* @__PURE__ */ jsxDEV("h4", { className: "flexium-editpanel__sectionheading", children: /* @__PURE__ */ jsxDEV(
+          "button",
+          {
+            type: "button",
+            id: `${id}-${zone}`,
+            "aria-expanded": open,
+            "aria-controls": `${id}-${zone}-body`,
+            className: "flexium-editpanel__sectiontoggle",
+            onClick: () => edit.setFocus(open ? "" : zone),
+            children: [
+              str(strings, `editzone_${zone}`),
+              /* @__PURE__ */ jsxDEV("i", { className: `fa fa-chevron-${open ? "up" : "down"}`, "aria-hidden": "true" }, void 0, false, {
+                fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
+                lineNumber: 451,
+                columnNumber: 33
+              }, this)
+            ]
+          },
+          void 0,
+          true,
+          {
+            fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
+            lineNumber: 448,
+            columnNumber: 29
+          },
+          this
+        ) }, void 0, false, {
+          fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
+          lineNumber: 447,
+          columnNumber: 25
+        }, this),
+        /* @__PURE__ */ jsxDEV(
+          "div",
+          {
+            id: `${id}-${zone}-body`,
+            className: "flexium-editpanel__sectionbody",
+            hidden: !open,
+            role: "region",
+            "aria-labelledby": `${id}-${zone}`,
+            children: [
+              open && /* @__PURE__ */ jsxDEV(HiddenZoneNote, { zone, edit }, void 0, false, {
+                fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
+                lineNumber: 456,
+                columnNumber: 38
+              }, this),
+              open && /* @__PURE__ */ jsxDEV(ZoneControls, { zone, edit }, void 0, false, {
+                fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
+                lineNumber: 457,
+                columnNumber: 38
+              }, this)
+            ]
+          },
+          void 0,
+          true,
+          {
+            fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
+            lineNumber: 454,
+            columnNumber: 25
+          },
+          this
+        )
+      ] }, zone, true, {
+        fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
+        lineNumber: 446,
+        columnNumber: 21
+      }, this);
+    })
+  ] }, group, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-    lineNumber: 365,
+    lineNumber: 441,
+    columnNumber: 13
+  }, this)) }, void 0, false, {
+    fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
+    lineNumber: 439,
     columnNumber: 9
   }, this);
 }
@@ -615,6 +681,8 @@ function EditSidePanel() {
   const id = useId();
   const active = edit?.active ?? "";
   const close = edit?.setActive;
+  const highlighted = active === "all" ? edit?.focus ?? "" : active;
+  useFiltersDrawer(DRAWER_ZONES.includes(highlighted));
   useEffect(() => {
     if (!active || !close) {
       return void 0;
@@ -627,11 +695,10 @@ function EditSidePanel() {
     return null;
   }
   const strings = edit.editor.strings;
-  const highlighted = active === "all" ? edit.focus : active;
   return /* @__PURE__ */ jsxDEV(Fragment, { children: [
     highlighted && /* @__PURE__ */ jsxDEV(Spotlight, { zone: highlighted }, void 0, false, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 413,
+      lineNumber: 494,
       columnNumber: 25
     }, this),
     /* @__PURE__ */ jsxDEV("aside", { className: "flexium-editpanel", "aria-labelledby": `${id}-title`, children: [
@@ -639,13 +706,13 @@ function EditSidePanel() {
         /* @__PURE__ */ jsxDEV("h2", { id: `${id}-title`, className: "flexium-editpanel__title", children: [
           /* @__PURE__ */ jsxDEV("i", { className: "fa fa-wand-magic-sparkles me-2", "aria-hidden": "true" }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-            lineNumber: 417,
+            lineNumber: 498,
             columnNumber: 21
           }, this),
           str(strings, `editzone_${active}`)
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-          lineNumber: 416,
+          lineNumber: 497,
           columnNumber: 17
         }, this),
         /* @__PURE__ */ jsxDEV(
@@ -660,44 +727,44 @@ function EditSidePanel() {
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-            lineNumber: 420,
+            lineNumber: 501,
             columnNumber: 17
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-        lineNumber: 415,
+        lineNumber: 496,
         columnNumber: 13
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "flexium-editpanel__body", children: [
         /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__help mb-3", children: str(strings, "editor_aftersave") }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-          lineNumber: 424,
+          lineNumber: 505,
           columnNumber: 17
         }, this),
         active === "all" ? /* @__PURE__ */ jsxDEV(Accordion, { edit }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-          lineNumber: 425,
+          lineNumber: 506,
           columnNumber: 37
         }, this) : /* @__PURE__ */ jsxDEV(ZoneControls, { zone: active, edit }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-          lineNumber: 425,
+          lineNumber: 506,
           columnNumber: 65
         }, this)
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-        lineNumber: 423,
+        lineNumber: 504,
         columnNumber: 13
       }, this)
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-      lineNumber: 414,
+      lineNumber: 495,
       columnNumber: 9
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/catalog/EditZones.tsx",
-    lineNumber: 412,
+    lineNumber: 493,
     columnNumber: 9
   }, this);
 }

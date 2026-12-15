@@ -64,66 +64,72 @@ function EditorPanel({ editor, dirty, status, onSave, onReset, onAllSettings }) 
       columnNumber: 17
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "flexium-editor__actions", children: [
-      /* @__PURE__ */ jsxDEV("span", { className: "flexium-editor__status", role: "status", children: [
-        status === "saving" && str(strings, "editor_saving"),
-        status === "saved" && !dirty && str(strings, "editor_saved"),
-        status === "error" && str(strings, "editor_error"),
-        status !== "saving" && dirty && str(strings, "editor_unsaved")
-      ] }, void 0, true, {
-        fileName: "public/theme/flexium/js/esm/src/catalog/EditorPanel.tsx",
-        lineNumber: 61,
-        columnNumber: 21
-      }, this),
       /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-outline-primary", "data-action": "allsettings", onClick: onAllSettings, children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fa fa-sliders me-2", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/catalog/EditorPanel.tsx",
-          lineNumber: 68,
+          lineNumber: 62,
           columnNumber: 25
         }, this),
         str(strings, "editzone_all")
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/catalog/EditorPanel.tsx",
-        lineNumber: 67,
+        lineNumber: 61,
         columnNumber: 21
       }, this),
-      /* @__PURE__ */ jsxDEV(
-        "button",
-        {
-          type: "button",
-          className: "btn btn-outline-secondary",
-          "data-action": "discard",
-          disabled: !dirty || status === "saving",
-          onClick: onReset,
-          children: str(strings, "editor_reset")
-        },
-        void 0,
-        false,
-        {
+      /* @__PURE__ */ jsxDEV("div", { className: `flexium-savebar${dirty ? " is-dirty" : ""}`, children: [
+        /* @__PURE__ */ jsxDEV("span", { className: "flexium-editor__status", role: "status", children: [
+          status === "saving" && str(strings, "editor_saving"),
+          status === "saved" && !dirty && str(strings, "editor_saved"),
+          status === "error" && str(strings, "editor_error"),
+          status !== "saving" && dirty && str(strings, "editor_unsaved")
+        ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/catalog/EditorPanel.tsx",
-          lineNumber: 71,
-          columnNumber: 21
-        },
-        this
-      ),
-      /* @__PURE__ */ jsxDEV(
-        "button",
-        {
-          type: "button",
-          className: "btn btn-primary",
-          "data-action": "save",
-          disabled: !dirty || status === "saving",
-          onClick: onSave,
-          children: str(strings, "editor_save")
-        },
-        void 0,
-        false,
-        {
-          fileName: "public/theme/flexium/js/esm/src/catalog/EditorPanel.tsx",
-          lineNumber: 75,
-          columnNumber: 21
-        },
-        this
-      )
+          lineNumber: 66,
+          columnNumber: 25
+        }, this),
+        /* @__PURE__ */ jsxDEV(
+          "button",
+          {
+            type: "button",
+            className: "btn btn-outline-secondary",
+            "data-action": "discard",
+            disabled: !dirty || status === "saving",
+            onClick: onReset,
+            children: str(strings, "editor_reset")
+          },
+          void 0,
+          false,
+          {
+            fileName: "public/theme/flexium/js/esm/src/catalog/EditorPanel.tsx",
+            lineNumber: 72,
+            columnNumber: 25
+          },
+          this
+        ),
+        /* @__PURE__ */ jsxDEV(
+          "button",
+          {
+            type: "button",
+            className: `btn ${dirty ? "btn-danger" : "btn-primary"}`,
+            "data-action": "save",
+            disabled: !dirty || status === "saving",
+            onClick: onSave,
+            children: str(strings, "editor_save")
+          },
+          void 0,
+          false,
+          {
+            fileName: "public/theme/flexium/js/esm/src/catalog/EditorPanel.tsx",
+            lineNumber: 76,
+            columnNumber: 25
+          },
+          this
+        )
+      ] }, void 0, true, {
+        fileName: "public/theme/flexium/js/esm/src/catalog/EditorPanel.tsx",
+        lineNumber: 65,
+        columnNumber: 21
+      }, this)
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/catalog/EditorPanel.tsx",
       lineNumber: 60,

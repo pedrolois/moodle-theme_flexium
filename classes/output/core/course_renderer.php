@@ -249,7 +249,8 @@ class course_renderer extends \core_course_renderer {
             'cardbadgerows_desc', 'cardbadgecolour', 'editzone_heading', 'editzone_breadcrumbs', 'editzone_filtertoggle',
             'editzone_blocktoggle',
             'editor_leaveunsaved', 'feature_quicklabels', 'feature_quicklabels_desc',
-            'filtereditor_name', 'editzone_views',
+            'filtereditor_name', 'editzone_views', 'editzone_notshown', 'editzone_otherpage', 'editgroup_header',
+            'editgroup_filters', 'editgroup_results', 'editgroup_cards', 'editgroup_other',
         ];
         foreach ($keys as $key) {
             $strings[$key] = get_string($key, 'theme_flexium', '{$a}');

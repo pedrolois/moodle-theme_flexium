@@ -240,16 +240,6 @@ function FooterEditBar({ strings, status, dirty, canaddcolumn, onStyle, onAddCol
       lineNumber: 246,
       columnNumber: 13
     }, this),
-    /* @__PURE__ */ jsxDEV("span", { className: "flexium-editor__status", role: "status", children: [
-      status === "saving" && str(strings, "editor_saving"),
-      status === "saved" && !dirty && str(strings, "editor_saved"),
-      status === "error" && str(strings, "editor_error"),
-      status !== "saving" && dirty && str(strings, "editor_unsaved")
-    ] }, void 0, true, {
-      fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-      lineNumber: 247,
-      columnNumber: 13
-    }, this),
     /* @__PURE__ */ jsxDEV(
       "button",
       {
@@ -261,7 +251,7 @@ function FooterEditBar({ strings, status, dirty, canaddcolumn, onStyle, onAddCol
         title: str(strings, "editor_wand", style),
         children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-wand-magic-sparkles", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-          lineNumber: 255,
+          lineNumber: 249,
           columnNumber: 17
         }, this)
       },
@@ -269,7 +259,7 @@ function FooterEditBar({ strings, status, dirty, canaddcolumn, onStyle, onAddCol
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-        lineNumber: 253,
+        lineNumber: 247,
         columnNumber: 13
       },
       this
@@ -285,7 +275,7 @@ function FooterEditBar({ strings, status, dirty, canaddcolumn, onStyle, onAddCol
         children: [
           /* @__PURE__ */ jsxDEV("i", { className: "fa fa-table-columns me-1", "aria-hidden": "true" }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-            lineNumber: 259,
+            lineNumber: 253,
             columnNumber: 17
           }, this),
           str(strings, "footer_addcolumn")
@@ -295,49 +285,65 @@ function FooterEditBar({ strings, status, dirty, canaddcolumn, onStyle, onAddCol
       true,
       {
         fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-        lineNumber: 257,
+        lineNumber: 251,
         columnNumber: 13
       },
       this
     ),
-    /* @__PURE__ */ jsxDEV(
-      "button",
-      {
-        type: "button",
-        className: "btn btn-sm btn-outline-light",
-        "data-action": "discard",
-        disabled: !dirty || status === "saving",
-        onClick: onReset,
-        children: str(strings, "editor_reset")
-      },
-      void 0,
-      false,
-      {
+    /* @__PURE__ */ jsxDEV("div", { className: `flexium-savebar${dirty ? " is-dirty" : ""}`, children: [
+      /* @__PURE__ */ jsxDEV("span", { className: "flexium-editor__status", role: "status", children: [
+        status === "saving" && str(strings, "editor_saving"),
+        status === "saved" && !dirty && str(strings, "editor_saved"),
+        status === "error" && str(strings, "editor_error"),
+        status !== "saving" && dirty && str(strings, "editor_unsaved")
+      ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-        lineNumber: 261,
-        columnNumber: 13
-      },
-      this
-    ),
-    /* @__PURE__ */ jsxDEV(
-      "button",
-      {
-        type: "button",
-        className: "btn btn-sm btn-light",
-        "data-action": "save",
-        disabled: !dirty || status === "saving",
-        onClick: onSave,
-        children: str(strings, "editor_save")
-      },
-      void 0,
-      false,
-      {
-        fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-        lineNumber: 263,
-        columnNumber: 13
-      },
-      this
-    )
+        lineNumber: 256,
+        columnNumber: 17
+      }, this),
+      /* @__PURE__ */ jsxDEV(
+        "button",
+        {
+          type: "button",
+          "data-action": "discard",
+          className: `btn btn-sm ${dirty ? "btn-outline-secondary" : "btn-outline-light"}`,
+          disabled: !dirty || status === "saving",
+          onClick: onReset,
+          children: str(strings, "editor_reset")
+        },
+        void 0,
+        false,
+        {
+          fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
+          lineNumber: 262,
+          columnNumber: 17
+        },
+        this
+      ),
+      /* @__PURE__ */ jsxDEV(
+        "button",
+        {
+          type: "button",
+          className: `btn btn-sm ${dirty ? "btn-danger" : "btn-light"}`,
+          "data-action": "save",
+          disabled: !dirty || status === "saving",
+          onClick: onSave,
+          children: str(strings, "editor_save")
+        },
+        void 0,
+        false,
+        {
+          fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
+          lineNumber: 265,
+          columnNumber: 17
+        },
+        this
+      )
+    ] }, void 0, true, {
+      fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
+      lineNumber: 255,
+      columnNumber: 13
+    }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
     lineNumber: 242,
@@ -363,13 +369,13 @@ function FooterPanel({ panel, layout, editor, strings, palette, onClose, onChang
       /* @__PURE__ */ jsxDEV("h2", { id: `${id}-title`, className: "flexium-editpanel__title", children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fa fa-wand-magic-sparkles me-2", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-          lineNumber: 300,
+          lineNumber: 303,
           columnNumber: 33
         }, this),
         paneltitle
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-        lineNumber: 299,
+        lineNumber: 302,
         columnNumber: 29
       }, this),
       /* @__PURE__ */ jsxDEV(
@@ -384,14 +390,14 @@ function FooterPanel({ panel, layout, editor, strings, palette, onClose, onChang
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-          lineNumber: 302,
+          lineNumber: 305,
           columnNumber: 29
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-      lineNumber: 298,
+      lineNumber: 301,
       columnNumber: 25
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "flexium-editpanel__body", children: [
@@ -410,7 +416,7 @@ function FooterPanel({ panel, layout, editor, strings, palette, onClose, onChang
         false,
         {
           fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-          lineNumber: 307,
+          lineNumber: 310,
           columnNumber: 33
         },
         this
@@ -418,7 +424,7 @@ function FooterPanel({ panel, layout, editor, strings, palette, onClose, onChang
       block && panelblock && /* @__PURE__ */ jsxDEV(Fragment, { children: [
         /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__help mb-3", children: str(strings, `footer_type_${block.type}_desc`) }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-          lineNumber: 312,
+          lineNumber: 315,
           columnNumber: 37
         }, this),
         /* @__PURE__ */ jsxDEV(
@@ -440,14 +446,14 @@ function FooterPanel({ panel, layout, editor, strings, palette, onClose, onChang
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-            lineNumber: 315,
+            lineNumber: 318,
             columnNumber: 37
           },
           this
         )
       ] }, void 0, true, {
         fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-        lineNumber: 311,
+        lineNumber: 314,
         columnNumber: 33
       }, this),
       panel.kind === "add" && /* @__PURE__ */ jsxDEV("ul", { className: "flexium-homepicker", children: editor.types.map((type) => /* @__PURE__ */ jsxDEV("li", { children: /* @__PURE__ */ jsxDEV(
@@ -460,12 +466,12 @@ function FooterPanel({ panel, layout, editor, strings, palette, onClose, onChang
           children: [
             /* @__PURE__ */ jsxDEV("strong", { children: str(strings, `footer_type_${type}`) }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-              lineNumber: 328,
+              lineNumber: 331,
               columnNumber: 49
             }, this),
             /* @__PURE__ */ jsxDEV("span", { children: str(strings, `footer_type_${type}_desc`) }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-              lineNumber: 329,
+              lineNumber: 332,
               columnNumber: 49
             }, this)
           ]
@@ -474,27 +480,27 @@ function FooterPanel({ panel, layout, editor, strings, palette, onClose, onChang
         true,
         {
           fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-          lineNumber: 326,
+          lineNumber: 329,
           columnNumber: 45
         },
         this
       ) }, type, false, {
         fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-        lineNumber: 325,
+        lineNumber: 328,
         columnNumber: 41
       }, this)) }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-        lineNumber: 323,
+        lineNumber: 326,
         columnNumber: 33
       }, this)
     ] }, void 0, true, {
       fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-      lineNumber: 305,
+      lineNumber: 308,
       columnNumber: 25
     }, this)
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-    lineNumber: 297,
+    lineNumber: 300,
     columnNumber: 21
   }, this);
 }
@@ -632,7 +638,7 @@ function SiteFooter({
       onDragOver: (event) => overBlock(event, target, index),
       children: /* @__PURE__ */ jsxDEV(BlockView, { block: shown(block), context }, void 0, false, {
         fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-        lineNumber: 477,
+        lineNumber: 480,
         columnNumber: 13
       }, this)
     },
@@ -640,17 +646,17 @@ function SiteFooter({
     false,
     {
       fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-      lineNumber: 463,
+      lineNumber: 466,
       columnNumber: 9
     },
     this
   ) : !isEmptyBlock(block) && /* @__PURE__ */ jsxDEV("div", { className: "flexium-footer__block", children: /* @__PURE__ */ jsxDEV(BlockView, { block, context }, void 0, false, {
     fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-    lineNumber: 480,
+    lineNumber: 483,
     columnNumber: 63
   }, this) }, block.id, false, {
     fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-    lineNumber: 480,
+    lineNumber: 483,
     columnNumber: 9
   }, this)), "renderBlocks");
   const container = /* @__PURE__ */ __name((target, className, extra) => /* @__PURE__ */ jsxDEV(
@@ -672,7 +678,7 @@ function SiteFooter({
             children: [
               /* @__PURE__ */ jsxDEV("i", { className: "fa fa-plus me-1", "aria-hidden": "true" }, void 0, false, {
                 fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-                lineNumber: 492,
+                lineNumber: 495,
                 columnNumber: 21
               }, this),
               str(strings, "footer_addblock")
@@ -682,7 +688,7 @@ function SiteFooter({
           true,
           {
             fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-            lineNumber: 490,
+            lineNumber: 493,
             columnNumber: 17
           },
           this
@@ -693,7 +699,7 @@ function SiteFooter({
     true,
     {
       fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-      lineNumber: 484,
+      lineNumber: 487,
       columnNumber: 9
     },
     this
@@ -720,7 +726,7 @@ function SiteFooter({
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-            lineNumber: 503,
+            lineNumber: 506,
             columnNumber: 17
           },
           this
@@ -733,7 +739,7 @@ function SiteFooter({
             children: layout.columns.map((column, index) => container(column.id, "flexium-footer__column", editing ? /* @__PURE__ */ jsxDEV("div", { className: "flexium-footer__columnbar", children: [
               /* @__PURE__ */ jsxDEV("span", { children: str(strings, "footer_column", index + 1) }, void 0, false, {
                 fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-                lineNumber: 512,
+                lineNumber: 515,
                 columnNumber: 25
               }, this),
               /* @__PURE__ */ jsxDEV(
@@ -750,7 +756,7 @@ function SiteFooter({
                   },
                   children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-arrow-left", "aria-hidden": "true" }, void 0, false, {
                     fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-                    lineNumber: 519,
+                    lineNumber: 522,
                     columnNumber: 29
                   }, this)
                 },
@@ -758,7 +764,7 @@ function SiteFooter({
                 false,
                 {
                   fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-                  lineNumber: 513,
+                  lineNumber: 516,
                   columnNumber: 25
                 },
                 this
@@ -777,7 +783,7 @@ function SiteFooter({
                   },
                   children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-arrow-right", "aria-hidden": "true" }, void 0, false, {
                     fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-                    lineNumber: 527,
+                    lineNumber: 530,
                     columnNumber: 29
                   }, this)
                 },
@@ -785,7 +791,7 @@ function SiteFooter({
                 false,
                 {
                   fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-                  lineNumber: 521,
+                  lineNumber: 524,
                   columnNumber: 25
                 },
                 this
@@ -803,7 +809,7 @@ function SiteFooter({
                   },
                   children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-trash-can", "aria-hidden": "true" }, void 0, false, {
                     fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-                    lineNumber: 536,
+                    lineNumber: 539,
                     columnNumber: 29
                   }, this)
                 },
@@ -811,14 +817,14 @@ function SiteFooter({
                 false,
                 {
                   fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-                  lineNumber: 529,
+                  lineNumber: 532,
                   columnNumber: 25
                 },
                 this
               )
             ] }, void 0, true, {
               fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-              lineNumber: 511,
+              lineNumber: 514,
               columnNumber: 21
             }, this) : void 0))
           },
@@ -826,24 +832,24 @@ function SiteFooter({
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-            lineNumber: 508,
+            lineNumber: 511,
             columnNumber: 13
           },
           this
         ),
         (layout.style.bottombar !== false || editing) && container("bottom", "flexium-footer__bottom", editing ? /* @__PURE__ */ jsxDEV("span", { className: "flexium-footer__columnbar", children: /* @__PURE__ */ jsxDEV("span", { children: str(strings, "footer_bottom") }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-          lineNumber: 542,
+          lineNumber: 545,
           columnNumber: 63
         }, this) }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-          lineNumber: 542,
+          lineNumber: 545,
           columnNumber: 19
         }, this) : void 0),
         editing && editor && panel && /* @__PURE__ */ jsxDEV(Fragment, { children: [
           activeid && /* @__PURE__ */ jsxDEV(Spotlight, { zone: activeid }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-            lineNumber: 546,
+            lineNumber: 549,
             columnNumber: 34
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -862,14 +868,14 @@ function SiteFooter({
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-              lineNumber: 547,
+              lineNumber: 550,
               columnNumber: 21
             },
             this
           )
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-          lineNumber: 545,
+          lineNumber: 548,
           columnNumber: 17
         }, this)
       ]
@@ -878,7 +884,7 @@ function SiteFooter({
     true,
     {
       fileName: "public/theme/flexium/js/esm/src/footer/SiteFooter.tsx",
-      lineNumber: 499,
+      lineNumber: 502,
       columnNumber: 9
     },
     this

@@ -61,6 +61,7 @@ function BackgroundWand({
   const [scope, setScope] = useState(() => startScope(backgrounds, pagescope));
   const [status, setStatus] = useState("idle");
   const dirty = JSON.stringify(saved) !== JSON.stringify(draft);
+  const classes = dirty ? { actions: " is-dirty", save: "btn-danger" } : { actions: "", save: "btn-primary" };
   const value = draft[scope] ?? "";
   const overridden = scope === "site" && pagescope !== "" && Boolean(draft[pagescope]);
   const preview = open && overridden ? { ...draft, [pagescope]: draft.site } : draft;
@@ -108,22 +109,26 @@ function BackgroundWand({
       children: [
         /* @__PURE__ */ jsxDEV("i", { className: "fa fa-wand-magic-sparkles me-2", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-          lineNumber: 155,
+          lineNumber: 157,
           columnNumber: 13
         }, this),
         /* @__PURE__ */ jsxDEV("i", { className: "fa fa-fill-drip me-2", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-          lineNumber: 156,
+          lineNumber: 158,
           columnNumber: 13
         }, this),
-        str("pagebg_title")
+        /* @__PURE__ */ jsxDEV("span", { className: "flexium-marginswand__label", children: str("pagebg_title") }, void 0, false, {
+          fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
+          lineNumber: 159,
+          columnNumber: 13
+        }, this)
       ]
     },
     void 0,
     true,
     {
       fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-      lineNumber: 153,
+      lineNumber: 155,
       columnNumber: 9
     },
     this
@@ -139,13 +144,13 @@ function BackgroundWand({
           /* @__PURE__ */ jsxDEV("h2", { id: `${id}-title`, className: "h6 m-0", children: [
             /* @__PURE__ */ jsxDEV("i", { className: "fa fa-fill-drip me-2", "aria-hidden": "true" }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-              lineNumber: 166,
+              lineNumber: 168,
               columnNumber: 21
             }, this),
             str("pagebg_title")
           ] }, void 0, true, {
             fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-            lineNumber: 165,
+            lineNumber: 167,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -160,25 +165,25 @@ function BackgroundWand({
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-              lineNumber: 168,
+              lineNumber: 170,
               columnNumber: 17
             },
             this
           )
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-          lineNumber: 164,
+          lineNumber: 166,
           columnNumber: 13
         }, this),
         /* @__PURE__ */ jsxDEV("p", { className: "flexium-marginspanel__help", children: str("pagebg_help") }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-          lineNumber: 171,
+          lineNumber: 173,
           columnNumber: 13
         }, this),
         scopes.length > 1 && /* @__PURE__ */ jsxDEV("fieldset", { className: "flexium-marginspanel__scopes", children: [
           /* @__PURE__ */ jsxDEV("legend", { className: "flexium-marginspanel__label", children: str("pagebg_scope") }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-            lineNumber: 175,
+            lineNumber: 177,
             columnNumber: 21
           }, this),
           scopes.map((key) => /* @__PURE__ */ jsxDEV("div", { className: "form-check form-check-inline", children: [
@@ -196,24 +201,24 @@ function BackgroundWand({
               false,
               {
                 fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-                lineNumber: 178,
+                lineNumber: 180,
                 columnNumber: 29
               },
               this
             ),
             /* @__PURE__ */ jsxDEV("label", { htmlFor: `${id}-scope-${key}`, className: "form-check-label", children: str(`pagebg_scope_${key}`) }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-              lineNumber: 180,
+              lineNumber: 182,
               columnNumber: 29
             }, this)
           ] }, key, true, {
             fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-            lineNumber: 177,
+            lineNumber: 179,
             columnNumber: 25
           }, this))
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-          lineNumber: 174,
+          lineNumber: 176,
           columnNumber: 17
         }, this),
         /* @__PURE__ */ jsxDEV(
@@ -233,31 +238,31 @@ function BackgroundWand({
           false,
           {
             fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-            lineNumber: 188,
+            lineNumber: 190,
             columnNumber: 13
           },
           this
         ),
         value === "" ? /* @__PURE__ */ jsxDEV("p", { className: "flexium-feature__help mt-2", children: str("pagebg_isdefault") }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-          lineNumber: 192,
+          lineNumber: 194,
           columnNumber: 19
         }, this) : /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-link btn-sm p-0 mt-2", onClick: () => choose(""), children: [
           /* @__PURE__ */ jsxDEV("i", { className: "fa fa-rotate-left me-1", "aria-hidden": "true" }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-            lineNumber: 195,
+            lineNumber: 197,
             columnNumber: 25
           }, this),
           str("pagebg_default")
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-          lineNumber: 194,
+          lineNumber: 196,
           columnNumber: 21
         }, this),
         overridden && /* @__PURE__ */ jsxDEV("div", { className: "flexium-marginspanel__note", children: [
           /* @__PURE__ */ jsxDEV("p", { className: "mb-1", children: str("pagebg_override") }, void 0, false, {
             fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-            lineNumber: 201,
+            lineNumber: 203,
             columnNumber: 21
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -272,7 +277,7 @@ function BackgroundWand({
               children: [
                 /* @__PURE__ */ jsxDEV("i", { className: "fa fa-eraser me-1", "aria-hidden": "true" }, void 0, false, {
                   fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-                  lineNumber: 207,
+                  lineNumber: 209,
                   columnNumber: 25
                 }, this),
                 str("pagebg_useall")
@@ -282,17 +287,17 @@ function BackgroundWand({
             true,
             {
               fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-              lineNumber: 202,
+              lineNumber: 204,
               columnNumber: 21
             },
             this
           )
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-          lineNumber: 200,
+          lineNumber: 202,
           columnNumber: 17
         }, this),
-        /* @__PURE__ */ jsxDEV("div", { className: "flexium-marginspanel__actions", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: `flexium-marginspanel__actions${classes.actions}`, children: [
           /* @__PURE__ */ jsxDEV("span", { role: "status", className: "flexium-marginspanel__status", children: [
             status === "saving" && str("editor_saving"),
             status === "saved" && !dirty && str("editor_saved"),
@@ -300,7 +305,7 @@ function BackgroundWand({
             status !== "saving" && dirty && str("editor_unsaved")
           ] }, void 0, true, {
             fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-            lineNumber: 213,
+            lineNumber: 215,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -319,7 +324,7 @@ function BackgroundWand({
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-              lineNumber: 219,
+              lineNumber: 221,
               columnNumber: 17
             },
             this
@@ -328,7 +333,7 @@ function BackgroundWand({
             "button",
             {
               type: "button",
-              className: "btn btn-sm btn-primary",
+              className: `btn btn-sm ${classes.save}`,
               disabled: !dirty || status === "saving",
               onClick: save,
               children: str("editor_save")
@@ -337,14 +342,14 @@ function BackgroundWand({
             false,
             {
               fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-              lineNumber: 224,
+              lineNumber: 226,
               columnNumber: 17
             },
             this
           )
         ] }, void 0, true, {
           fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-          lineNumber: 212,
+          lineNumber: 214,
           columnNumber: 13
         }, this)
       ]
@@ -353,7 +358,7 @@ function BackgroundWand({
     true,
     {
       fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-      lineNumber: 162,
+      lineNumber: 164,
       columnNumber: 9
     },
     this
@@ -363,7 +368,7 @@ function BackgroundWand({
     panel
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/margins/BackgroundWand.tsx",
-    lineNumber: 231,
+    lineNumber: 234,
     columnNumber: 9
   }, this);
 }

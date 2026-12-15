@@ -128,6 +128,13 @@ const wand = (page, zone) => page.locator(`.flexium-editzone__wand[data-zone="${
 /** A setting in the open side panel (features, card settings "card-<name>", "quicklabels", "option-<name>"). */
 const control = (page, key) => page.locator(`.flexium-editpanel [data-feature="${key}"]`);
 
+/** Whether the home page builder is on: waits for the page to be drawn (React), so a slow one is not taken for off. */
+const hasHome = page => page.locator('.flexium-home').first().waitFor({ timeout: 15000 }).then(() => true, () => false);
+
+/** The "Page margins" button: the page backgrounds and help buttons share its base class. */
+const marginsWand = page => page.locator(
+    '.flexium-marginswand:not(.flexium-marginswand--background, .flexium-marginswand--helpbutton)');
+
 /** Open the side panel of a wand. */
 async function openWand(page, zone) {
     // click() scrolls to the wand itself; the parts re-render while the page settles, so no separate scroll.
@@ -258,6 +265,7 @@ async function visitorPage(browser) {
 
 module.exports = {
     fixture, KEYWORD, getSettings, setSettings, waitForResults, openCatalogue, search, cardTitles, catalogueError,
-    setEditMode, menuLink, activeMenuLinks, snapshotSettings, restoreSettings, wand, control, openWand, closePanel,
+    hasHome, setEditMode, menuLink, activeMenuLinks, snapshotSettings, restoreSettings, wand, marginsWand,
+    control, openWand, closePanel,
     discard, save, visitorPage, closeDrawers, VIEWPORTS, expectNoHorizontalScroll, expectInsideWindow, columnCount,
 };

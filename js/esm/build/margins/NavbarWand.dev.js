@@ -325,7 +325,7 @@ function NavbarWand({
           lineNumber: 221,
           columnNumber: 13
         }, this),
-        /* @__PURE__ */ jsxDEV("div", { className: "flexium-marginspanel__actions", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: `flexium-marginspanel__actions${dirty ? " is-dirty" : ""}`, children: [
           /* @__PURE__ */ jsxDEV("span", { role: "status", className: "flexium-marginspanel__status", children: [
             status === "saving" && str("editor_saving"),
             status === "saved" && !dirty && str("editor_saved"),
@@ -361,7 +361,7 @@ function NavbarWand({
             "button",
             {
               type: "button",
-              className: "btn btn-sm btn-primary",
+              className: `btn btn-sm ${dirty ? "btn-danger" : "btn-primary"}`,
               disabled: !dirty || status === "saving",
               onClick: save,
               children: str("editor_save")
@@ -405,7 +405,7 @@ function NavbarWand({
           children: [
             /* @__PURE__ */ jsxDEV("i", { className: "fa fa-wand-magic-sparkles me-1", "aria-hidden": "true" }, void 0, false, {
               fileName: "public/theme/flexium/js/esm/src/margins/NavbarWand.tsx",
-              lineNumber: 256,
+              lineNumber: 257,
               columnNumber: 21
             }, this),
             str("navbar_wand")
@@ -415,7 +415,7 @@ function NavbarWand({
         true,
         {
           fileName: "public/theme/flexium/js/esm/src/margins/NavbarWand.tsx",
-          lineNumber: 253,
+          lineNumber: 254,
           columnNumber: 17
         },
         this
@@ -425,7 +425,7 @@ function NavbarWand({
     panel
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/margins/NavbarWand.tsx",
-    lineNumber: 251,
+    lineNumber: 252,
     columnNumber: 9
   }, this);
 }

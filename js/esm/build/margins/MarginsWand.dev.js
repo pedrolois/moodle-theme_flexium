@@ -136,7 +136,11 @@ function MarginsWand({ margins, pagescope, max, strings }) {
           lineNumber: 157,
           columnNumber: 13
         }, this),
-        str("margins_title")
+        /* @__PURE__ */ jsxDEV("span", { className: "flexium-marginswand__label", children: str("margins_title") }, void 0, false, {
+          fileName: "public/theme/flexium/js/esm/src/margins/MarginsWand.tsx",
+          lineNumber: 158,
+          columnNumber: 13
+        }, this)
       ]
     },
     void 0,
@@ -370,7 +374,7 @@ function MarginsWand({ margins, pagescope, max, strings }) {
       lineNumber: 223,
       columnNumber: 28
     }, this),
-    /* @__PURE__ */ jsxDEV("div", { className: "flexium-marginspanel__actions", children: [
+    /* @__PURE__ */ jsxDEV("div", { className: `flexium-marginspanel__actions${dirty ? " is-dirty" : ""}`, children: [
       /* @__PURE__ */ jsxDEV("span", { role: "status", className: "flexium-marginspanel__status", children: [
         status === "saving" && str("editor_saving"),
         status === "saved" && !dirty && str("editor_saved"),
@@ -406,7 +410,7 @@ function MarginsWand({ margins, pagescope, max, strings }) {
         "button",
         {
           type: "button",
-          className: "btn btn-sm btn-primary",
+          className: `btn btn-sm ${dirty ? "btn-danger" : "btn-primary"}`,
           disabled: !dirty || status === "saving",
           onClick: save,
           children: str("editor_save")
@@ -435,7 +439,7 @@ function MarginsWand({ margins, pagescope, max, strings }) {
     panel
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/margins/MarginsWand.tsx",
-    lineNumber: 244,
+    lineNumber: 245,
     columnNumber: 9
   }, this);
 }

@@ -261,6 +261,27 @@ test.describe('Magic wands: live preview and discard', () => {
         }
         await closePanel(page);
     });
+
+    test('"All settings" opens the filters drawer to show its parts, and says when a part is not on the page', async ({ page }) => {
+        const drawer = page.locator('#theme_boost-drawers-courseindex');
+        await expect(drawer).not.toHaveClass(/show/);
+        await page.locator('.flexium-editor [data-action="allsettings"]').click();
+        const section = zone => page.locator(`.flexium-editpanel__section[data-zone="${zone}"]`);
+        const unfold = zone => section(zone).locator('.flexium-editpanel__sectiontoggle').click();
+
+        await unfold('filters');
+        await expect(drawer).toHaveClass(/show/);
+        await expect(page.locator('.flexium-spotlight')).toBeVisible();
+        await unfold('quickfilters');
+        await expect(drawer).toHaveClass(/show/);
+        await expect(section('quickfilters').locator('.flexium-editpanel__note')).toHaveCount(0);
+
+        await unfold('coursepage');
+        await expect(drawer).not.toHaveClass(/show/);
+        await expect(section('coursepage').locator('.flexium-editpanel__note')).toBeVisible();
+        await expect(page.locator('.flexium-spotlight')).toHaveCount(0);
+        await closePanel(page);
+    });
 });
 
 test.describe('Magic wands: saved for everybody', () => {

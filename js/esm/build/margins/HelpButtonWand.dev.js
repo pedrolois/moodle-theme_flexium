@@ -209,7 +209,7 @@ function HelpButtonWand({ show, background, colour, strings }) {
           lineNumber: 154,
           columnNumber: 17
         }, this),
-        /* @__PURE__ */ jsxDEV("div", { className: "flexium-marginspanel__actions", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: `flexium-marginspanel__actions${dirty ? " is-dirty" : ""}`, children: [
           /* @__PURE__ */ jsxDEV("span", { role: "status", className: "flexium-marginspanel__status", children: [
             status === "saving" && str("editor_saving"),
             status === "saved" && !dirty && str("editor_saved"),
@@ -245,7 +245,7 @@ function HelpButtonWand({ show, background, colour, strings }) {
             "button",
             {
               type: "button",
-              className: "btn btn-sm btn-primary",
+              className: `btn btn-sm ${dirty ? "btn-danger" : "btn-primary"}`,
               disabled: !dirty || status === "saving",
               onClick: save,
               children: str("editor_save")
@@ -288,7 +288,7 @@ function HelpButtonWand({ show, background, colour, strings }) {
         onClick: () => setOpen(!open),
         children: /* @__PURE__ */ jsxDEV("i", { className: "fa fa-wand-magic-sparkles", "aria-hidden": "true" }, void 0, false, {
           fileName: "public/theme/flexium/js/esm/src/margins/HelpButtonWand.tsx",
-          lineNumber: 182,
+          lineNumber: 183,
           columnNumber: 17
         }, this)
       },
@@ -296,7 +296,7 @@ function HelpButtonWand({ show, background, colour, strings }) {
       false,
       {
         fileName: "public/theme/flexium/js/esm/src/margins/HelpButtonWand.tsx",
-        lineNumber: 179,
+        lineNumber: 180,
         columnNumber: 13
       },
       this
@@ -304,7 +304,7 @@ function HelpButtonWand({ show, background, colour, strings }) {
     panel
   ] }, void 0, true, {
     fileName: "public/theme/flexium/js/esm/src/margins/HelpButtonWand.tsx",
-    lineNumber: 178,
+    lineNumber: 179,
     columnNumber: 9
   }, this);
 }

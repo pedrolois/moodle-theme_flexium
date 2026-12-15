@@ -21,7 +21,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 const { test, expect } = require('@playwright/test');
-const { setEditMode, openWand, closePanel, discard, save, visitorPage, snapshotSettings, restoreSettings } =
+const { setEditMode, openWand, closePanel, discard, save, visitorPage, snapshotSettings, restoreSettings, hasHome } =
     require('./helpers');
 
 const BAR = '.flexium-homeeditor';
@@ -43,7 +43,7 @@ test.describe('Home page builder', () => {
         snapshotSettings(`home-${testInfo.testId}`);
         page.on('dialog', dialog => dialog.accept());
         await setEditMode(page, true, '?redirect=0');
-        test.skip(await page.locator('.flexium-home').count() === 0, 'Home page builder switched off');
+        test.skip(!await hasHome(page), 'Home page builder switched off');
         await expect(sections(page).first()).toBeVisible();
     });
 

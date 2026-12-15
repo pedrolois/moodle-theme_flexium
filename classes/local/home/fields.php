@@ -40,7 +40,12 @@ class fields {
         'globe' => 'fa-solid fa-globe', 'certificate' => 'fa-solid fa-certificate', 'chart' => 'fa-solid fa-chart-line',
         'bulb' => 'fa-regular fa-lightbulb', 'mobile' => 'fa-solid fa-mobile-screen', 'shield' => 'fa-solid fa-shield-halved',
         'rocket' => 'fa-solid fa-rocket', 'heart' => 'fa-regular fa-heart', 'star' => 'fa-regular fa-star',
-        'comments' => 'fa-regular fa-comments',
+        'comments' => 'fa-regular fa-comments', 'graduation' => 'fa-solid fa-graduation-cap', 'school' => 'fa-solid fa-school',
+        'design' => 'fa-solid fa-pen-ruler', 'calendar' => 'fa-solid fa-calendar-days', 'video' => 'fa-solid fa-video',
+        'audio' => 'fa-solid fa-headphones', 'language' => 'fa-solid fa-language', 'handshake' => 'fa-solid fa-handshake',
+        'science' => 'fa-solid fa-flask', 'code' => 'fa-solid fa-code', 'briefcase' => 'fa-solid fa-briefcase',
+        'leaf' => 'fa-solid fa-leaf', 'trophy' => 'fa-solid fa-trophy', 'check' => 'fa-solid fa-circle-check',
+        'puzzle' => 'fa-solid fa-puzzle-piece', 'law' => 'fa-solid fa-scale-balanced',
     ];
 
     /**

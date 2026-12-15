@@ -58,6 +58,24 @@ export const ZONES: Record<string, {features: string[]; card?: (keyof CardSettin
     coursepage: {features: ['coursepage']},
 };
 
+/** "All settings": the zones by where they are on the page. */
+const ZONE_GROUPS: Record<string, string[]> = {
+    header: ['breadcrumbs', 'heading', 'banner'],
+    filters: ['filtertoggle', 'filters', 'quickfilters'],
+    results: ['toolbar', 'views'],
+    cards: ['image', 'text', 'badges', 'footer'],
+    other: ['blocktoggle', 'coursepage'],
+};
+
+/** Zones inside the filters drawer, which may be closed. */
+const DRAWER_ZONES = ['filters', 'quickfilters'];
+
+/** Id of Moodle's left drawer, where the catalogue layout puts the filters. */
+const FILTERS_DRAWER = 'theme_boost-drawers-courseindex';
+
+/** From this width the filters drawer, the page and the side panel fit side by side. */
+const WIDE = '(min-width: 992px)';
+
 export interface EditZonesValue {
     editor: EditorProps;
     card: CardSettings;
@@ -312,6 +330,40 @@ function ZoneControls({zone, edit}: {zone: string; edit: EditZonesValue}) {
 }
 
 /**
+ * The highlighted part of the page, null when it is not on the page or not in the window's width (closed drawer).
+ *
+ * @param zone
+ */
+const highlightedElement = (zone: string): Element | null => {
+    const element = document.querySelector('.flexium-editzone--active');
+    // The options of the filters panel change all of it, not only the title that carries the wand.
+    const part = (zone === 'filters' && element?.closest(`#${FILTERS_DRAWER}`)) || element;
+    const rect = part?.getBoundingClientRect();
+    return part && rect && rect.width > 0 && rect.right > 0 && rect.left < window.innerWidth ? part : null;
+};
+
+/**
+ * Open the filters drawer while one of its parts is edited, and close it again afterwards if it was closed.
+ *
+ * @param needed whether the part being edited is in the drawer
+ */
+const useFiltersDrawer = (needed: boolean): void => {
+    useEffect(() => {
+        const drawer = document.getElementById(FILTERS_DRAWER);
+        if (!needed || !drawer || drawer.classList.contains('show') || !window.matchMedia(WIDE).matches) {
+            return undefined;
+        }
+        document.querySelector<HTMLElement>(`[data-toggler="drawers"][data-action="toggle"][data-target="${FILTERS_DRAWER}"]`)
+            ?.click();
+        return () => {
+            if (drawer.classList.contains('show')) {
+                drawer.querySelector<HTMLElement>('[data-action="closedrawer"]')?.click();
+            }
+        };
+    }, [needed]);
+};
+
+/**
  * Spotlight on the highlighted part of the page: everything else is shaded, as the theme does elsewhere.
  * Follows the part on scroll and resize; clicks go through (the shade does not block the page).
  */
@@ -320,11 +372,9 @@ export function Spotlight({zone}: {zone: string}) {
 
     useEffect(() => {
         const measure = () => {
-            const element = document.querySelector('.flexium-editzone--active');
-            setRect(element ? element.getBoundingClientRect() : null);
+            setRect(highlightedElement(zone)?.getBoundingClientRect() ?? null);
         };
-        const element = document.querySelector('.flexium-editzone--active');
-        element?.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+        highlightedElement(zone)?.scrollIntoView({behavior: 'smooth', block: 'nearest'});
         measure();
         // Again once the scroll and the layout settle.
         const timer = window.setInterval(measure, 250);
@@ -351,6 +401,30 @@ export function Spotlight({zone}: {zone: string}) {
     );
 }
 
+/**
+ * Says why nothing is highlighted: the part belongs to another page, or is not shown on this one now.
+ *
+ * @param props
+ * @param props.zone
+ * @param props.edit
+ */
+function HiddenZoneNote({zone, edit}: {zone: string; edit: EditZonesValue}) {
+    const [hidden, setHidden] = useState(zone === 'coursepage');
+
+    useEffect(() => {
+        // Not at once: the filters drawer may be opening.
+        const timer = window.setInterval(() => setHidden(!highlightedElement(zone)), 600);
+        return () => window.clearInterval(timer);
+    }, [zone]);
+
+    return hidden ? (
+        <p className="flexium-editpanel__note" role="status">
+            <i className="fa fa-circle-info me-2" aria-hidden="true"></i>
+            {str(edit.editor.strings, zone === 'coursepage' ? 'editzone_otherpage' : 'editzone_notshown')}
+        </p>
+    ) : null;
+}
+
 interface AccordionProps {
     edit: EditZonesValue;
 }
@@ -363,24 +437,30 @@ function Accordion({edit}: AccordionProps) {
     const strings = edit.editor.strings;
     return (
         <div className="flexium-editpanel__accordion">
-            {Object.keys(ZONES).map(zone => {
+            {Object.entries(ZONE_GROUPS).map(([group, zones]) => (
+            <div key={group} className="flexium-editpanel__group" role="group" aria-labelledby={`${id}-group-${group}`}>
+            <h3 id={`${id}-group-${group}`} className="flexium-editpanel__grouptitle">{str(strings, `editgroup_${group}`)}</h3>
+            {zones.map(zone => {
                 const open = edit.focus === zone;
                 return (
                     <section key={zone} className={`flexium-editpanel__section${open ? ' is-open' : ''}`} data-zone={zone}>
-                        <h3 className="flexium-editpanel__sectionheading">
+                        <h4 className="flexium-editpanel__sectionheading">
                             <button type="button" id={`${id}-${zone}`} aria-expanded={open} aria-controls={`${id}-${zone}-body`}
                                 className="flexium-editpanel__sectiontoggle" onClick={() => edit.setFocus(open ? '' : zone)}>
                                 {str(strings, `editzone_${zone}`)}
                                 <i className={`fa fa-chevron-${open ? 'up' : 'down'}`} aria-hidden="true"></i>
                             </button>
-                        </h3>
+                        </h4>
                         <div id={`${id}-${zone}-body`} className="flexium-editpanel__sectionbody" hidden={!open}
                             role="region" aria-labelledby={`${id}-${zone}`}>
+                            {open && <HiddenZoneNote zone={zone} edit={edit} />}
                             {open && <ZoneControls zone={zone} edit={edit} />}
                         </div>
                     </section>
                 );
             })}
+            </div>
+            ))}
         </div>
     );
 }
@@ -393,6 +473,8 @@ export function EditSidePanel() {
     const id = useId();
     const active = edit?.active ?? '';
     const close = edit?.setActive;
+    const highlighted = active === 'all' ? edit?.focus ?? '' : active;
+    useFiltersDrawer(DRAWER_ZONES.includes(highlighted));
 
     useEffect(() => {
         if (!active || !close) {
@@ -407,7 +489,6 @@ export function EditSidePanel() {
         return null;
     }
     const strings = edit.editor.strings;
-    const highlighted = active === 'all' ? edit.focus : active;
     return (
         <>
         {highlighted && <Spotlight zone={highlighted} />}
