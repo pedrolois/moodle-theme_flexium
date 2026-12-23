@@ -74,7 +74,7 @@ End-to-end browser tests (Playwright) are in `tests/playwright`; see `tests/play
 
 ## Feedback
 
-Using Flexium? [Tell us how](https://docs.google.com/forms/d/e/1FAIpQLScTZxxhANkGX6ImJ7y808P434QQT_9mBooRq5pz6pG3Y6MS2Q/viewform): a two-minute form that helps decide what comes next. Questions, ideas and bugs
+Using Flexium? [Tell us how](https://docs.google.com/forms/d/e/1FAIpQLScTZxxhANkGX6ImJ7y808P434QQT_9mBooRq5pz6pG3Y6MS2Q/viewform): a one-minute form that helps decide what comes next. Questions, ideas and bugs
 are welcome as [GitHub issues](https://github.com/pedrolois/moodle-theme_flexium/issues).
 
 ## License
