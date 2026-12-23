@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 (unreleased)
+
+- A small "Made with Flexium by Pedro Luis García Leiva" line under the site footer, with links to Flexium in the
+  Moodle plugins directory and on GitHub. It can be switched off in the Footer settings (*Show the Flexium credit*).
+- *Help and feedback* at the top of the Flexium settings: a link to open an issue on GitHub. The page sends nothing.
+- Child themes of Flexium work as Flexium does: the Flexium settings (colours, raw SCSS, background picture) also reach
+  Boost's SCSS callbacks in a child theme, and the catalogue link and the page head styles are added on its pages.
+- For add-ons and child themes (such as Flexium Pro): every Flexium setting is now read and saved in one place
+  (`\theme_flexium\local\config`), with two hooks: `\theme_flexium\hook\design_config` puts other values on top for
+  the current user (a design), and `\theme_flexium\hook\before_config_save` lets an add-on save a wand's value
+  elsewhere. Without add-ons nothing changes.
+
 ## 1.1.1 (2026-12-15)
 
 - Fixed: the hero of the home page did not adapt to small screens (#6). Its title now grows with the window, from

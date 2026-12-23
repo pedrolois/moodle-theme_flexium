@@ -80,8 +80,8 @@ class save_navbar_style extends external_api {
         require_capability('moodle/site:config', $context);
 
         // Colours from the settings page the wand cannot edit (e.g. with transparency) stay as they are when unchanged.
-        $oldbg = (string) get_config('theme_flexium', 'navbarbg');
-        $oldtext = (string) get_config('theme_flexium', 'navbartext');
+        $oldbg = (string) \theme_flexium\local\config::get('navbarbg');
+        $oldtext = (string) \theme_flexium\local\config::get('navbartext');
         $keepbg = $params['background'] !== '' && $params['background'] === $oldbg;
         $background = $keepbg ? $oldbg : backgrounds::clean(backgrounds::clean_colour($params['background'])
             ?: $params['background'], '');
@@ -95,9 +95,9 @@ class save_navbar_style extends external_api {
             'navbaractivetext' => backgrounds::clean_colour($params['activetext']),
         ];
         foreach ($values as $name => $value) {
-            $old = get_config('theme_flexium', $name);
+            $old = \theme_flexium\local\config::get($name);
             if ((string) $old !== $value) {
-                set_config($name, $value, 'theme_flexium');
+                \theme_flexium\local\config::set($name, $value);
                 add_to_config_log($name, $old === false ? null : $old, $value, 'theme_flexium');
             }
         }

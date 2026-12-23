@@ -39,7 +39,7 @@ class preview {
         if (self::$config !== null && array_key_exists($name, self::$config)) {
             return self::$config[$name];
         }
-        return get_config('theme_flexium', $name);
+        return \theme_flexium\local\config::get($name);
     }
 
     /**
@@ -48,7 +48,7 @@ class preview {
      * @return array name => value
      */
     public static function get_all(): array {
-        return (self::$config ?? []) + (array) get_config('theme_flexium');
+        return (self::$config ?? []) + (array) \theme_flexium\local\config::all();
     }
 
     /**

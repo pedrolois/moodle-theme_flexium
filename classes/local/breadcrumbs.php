@@ -66,7 +66,7 @@ class breadcrumbs {
      * @return array
      */
     public static function get_config(): array {
-        $config = (array) get_config('theme_flexium');
+        $config = (array) \theme_flexium\local\config::all();
         $values = [];
         foreach (self::definitions() as $key => $definition) {
             $value = (string) ($config[self::PREFIX . $key] ?? $definition['default']);
@@ -115,9 +115,9 @@ class breadcrumbs {
                 'list' => implode(',', array_values(array_intersect(explode(',', $value), $definition['choices']))),
                 default => in_array($value, $definition['choices'], true) ? $value : $definition['default'],
             };
-            $old = get_config('theme_flexium', $name);
+            $old = \theme_flexium\local\config::get($name);
             if ($old !== $value) {
-                set_config($name, $value, 'theme_flexium');
+                \theme_flexium\local\config::set($name, $value);
                 add_to_config_log($name, $old === false ? null : $old, $value, 'theme_flexium');
             }
         }

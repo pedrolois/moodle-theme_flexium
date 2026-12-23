@@ -25,6 +25,15 @@ namespace theme_flexium\output;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class core_renderer extends \theme_boost\output\core_renderer {
+    /** @var string Flexium in the Moodle plugins directory, linked from the footer credit. */
+    public const CREDIT_MARKETPLACE = 'https://moodle.org/plugins/theme_flexium';
+
+    /** @var string The author's GitHub profile, linked from the footer credit. */
+    public const CREDIT_AUTHOR = 'https://github.com/pedrolois';
+
+    /** @var string The Flexium source code, linked from the footer credit. */
+    public const CREDIT_GITHUB = 'https://github.com/pedrolois/moodle-theme_flexium';
+
     /** @var string[] Social networks offered in the footer: setting name => Font Awesome brand icon. */
     public const SOCIAL_NETWORKS = [
         'linkedin' => 'fa-brands fa-linkedin',
@@ -138,8 +147,28 @@ class core_renderer extends \theme_boost\output\core_renderer {
                 'types' => $footer::TYPES,
             ] : null,
         ]);
-        return $html . ($editing ? $this->navbar_wand() . $this->background_wand() . $this->helpbutton_wand()
-            . $this->margins_wand() : '');
+        $wands = $editing ? $this->navbar_wand() . $this->background_wand() . $this->helpbutton_wand()
+            . $this->margins_wand() : '';
+        return $html . $this->flexium_credit() . $wands;
+    }
+
+    /**
+     * The small "Made with Flexium" line under the site footer, unless switched off (Footer settings).
+     *
+     * @return string HTML
+     */
+    public function flexium_credit(): string {
+        if (\theme_flexium\local\config::get('showcredit') === '0') {
+            return '';
+        }
+        $link = fn(string $url, string $text) => \core\output\html_writer::link($url, $text, ['target' => '_blank',
+            'rel' => 'noopener']);
+        $text = get_string('credit', 'theme_flexium', [
+            'flexium' => $link(self::CREDIT_MARKETPLACE, 'Flexium'),
+            'author' => $link(self::CREDIT_AUTHOR, 'Pedro Luis García Leiva'),
+            'github' => $link(self::CREDIT_GITHUB, 'GitHub'),
+        ]);
+        return \core\output\html_writer::div($text, 'flexium-credit');
     }
 
     /**
@@ -163,7 +192,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
         foreach ($keys as $key) {
             $strings[$key] = get_string($key, 'theme_flexium', '{$a}');
         }
-        $config = get_config('theme_flexium');
+        $config = \theme_flexium\local\config::all();
         return \core\output\html_writer::react_component('@moodle/lms/theme_flexium/margins/NavbarWand', [
             // Colours of the settings page in full (#rgb); others the wand cannot edit (#rrggbbaa) as they are.
             'background' => (string) (($config->navbarbackground ?? '') ?: (\theme_flexium\local\backgrounds::clean_colour(

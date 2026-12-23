@@ -31,13 +31,13 @@ defined('MOODLE_INTERNAL') || die();
 require_once($CFG->libdir . '/behat/lib.php');
 require_once($CFG->dirroot . '/course/lib.php');
 
-$catalog = get_config('theme_flexium', 'enablecatalog') && str_starts_with($PAGE->pagetype, 'course-index');
+$catalog = \theme_flexium\local\config::get('enablecatalog') && str_starts_with($PAGE->pagetype, 'course-index');
 
 $addblockbutton = $OUTPUT->addblockbutton();
 
 // Whether the filters drawer starts open, chosen in the catalogue edit mode: it applies to visitors and to users who
 // have not opened or closed the drawer themselves (Boost then remembers their choice).
-$filtersopen = get_config('theme_flexium', 'filtersdraweropen');
+$filtersopen = \theme_flexium\local\config::get('filtersdraweropen');
 $filtersopen = ($filtersopen === false) ? true : (bool) $filtersopen;
 
 if (isloggedin()) {

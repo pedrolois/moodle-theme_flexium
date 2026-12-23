@@ -71,4 +71,25 @@ final class core_renderer_test extends \advanced_testcase {
         $this->assertContains('limitedwidth', $this->body_classes('coursecategory'));
         $this->assertContains('limitedwidth', $this->body_classes('standard'));
     }
+
+    /**
+     * The "Made with Flexium" line: shown by default, switched off in the footer settings.
+     */
+    public function test_credit(): void {
+        $this->resetAfterTest();
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $page->set_context(\core\context\system::instance());
+        $page->force_theme('flexium');
+        $renderer = $page->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+
+        $html = $renderer->flexium_credit();
+        $this->assertStringContainsString('flexium-credit', $html);
+        $this->assertStringContainsString(core_renderer::CREDIT_MARKETPLACE, $html);
+        $this->assertStringContainsString(core_renderer::CREDIT_GITHUB, $html);
+        $this->assertStringContainsString('Pedro Luis', $html);
+
+        set_config('showcredit', 0, 'theme_flexium');
+        $this->assertSame('', $renderer->flexium_credit());
+    }
 }
