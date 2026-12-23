@@ -43,7 +43,10 @@ if ($ADMIN->fulltree) {
     $page->add(new admin_setting_heading(
         'theme_flexium/feedback',
         $str('feedback'),
-        get_string('feedback_desc', 'theme_flexium', 'https://github.com/pedrolois/moodle-theme_flexium/issues/new')
+        get_string('feedback_desc', 'theme_flexium', [
+            'form' => 'https://docs.google.com/forms/d/e/1FAIpQLScTZxxhANkGX6ImJ7y808P434QQT_9mBooRq5pz6pG3Y6MS2Q/viewform',
+            'issues' => 'https://github.com/pedrolois/moodle-theme_flexium/issues/new',
+        ])
     ));
 
     $page->add(new admin_setting_heading('theme_flexium/themecolours', $str('themecolours'), $str('themecolours_desc')));

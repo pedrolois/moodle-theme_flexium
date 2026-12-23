@@ -376,7 +376,7 @@ $string['featuregroup_results'] = 'Results and course cards';
 $string['featuresettings'] = 'Catalogue features';
 $string['featuresettings_desc'] = 'Optional parts of the course catalogue. They can also be switched on and off from the catalogue itself, with edit mode on.';
 $string['feedback'] = 'Help and feedback';
-$string['feedback_desc'] = 'Questions, ideas or something that does not work? Tell us on GitHub: <a href="{$a}" target="_blank" rel="noopener">open an issue</a>. Please mention your Moodle and Flexium versions.';
+$string['feedback_desc'] = 'Using Flexium? <a href="{$a->form}" target="_blank" rel="noopener">Tell us how</a> in a two-minute form. Questions, ideas or something that does not work? Tell us on GitHub: <a href="{$a->issues}" target="_blank" rel="noopener">open an issue</a>. Please mention your Moodle and Flexium versions.';
 $string['filtereditor_add'] = 'Add {$a}';
 $string['filtereditor_available'] = 'Available filters';
 $string['filtereditor_drag'] = 'Drag to reorder {$a}';

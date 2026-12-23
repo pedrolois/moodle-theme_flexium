@@ -4,7 +4,8 @@
 
 - A small "Made with Flexium by Pedro Luis García Leiva" line under the site footer, with links to Flexium in the
   Moodle plugins directory and on GitHub. It can be switched off in the Footer settings (*Show the Flexium credit*).
-- *Help and feedback* at the top of the Flexium settings: a link to open an issue on GitHub. The page sends nothing.
+- *Help and feedback* at the top of the Flexium settings: links to a short "Using Flexium?" form and to open an issue
+  on GitHub. The page sends nothing.
 - Child themes of Flexium work as Flexium does: the Flexium settings (colours, raw SCSS, background picture) also reach
   Boost's SCSS callbacks in a child theme, and the catalogue link and the page head styles are added on its pages.
 - For add-ons and child themes (such as Flexium Pro): every Flexium setting is now read and saved in one place
