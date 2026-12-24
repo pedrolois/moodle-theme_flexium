@@ -87,6 +87,8 @@ final class core_renderer_test extends \advanced_testcase {
         $this->assertStringContainsString('flexium-credit', $html);
         $this->assertStringContainsString(core_renderer::CREDIT_MARKETPLACE, $html);
         $this->assertStringContainsString(core_renderer::CREDIT_GITHUB, $html);
+        $this->assertStringContainsString(core_renderer::CREDIT_AUTHOR, $html);
+        $this->assertStringContainsString('linkedin.com/in/', $html);
         $this->assertStringContainsString('Pedro Luis', $html);
 
         set_config('showcredit', 0, 'theme_flexium');

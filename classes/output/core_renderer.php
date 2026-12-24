@@ -28,8 +28,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
     /** @var string Flexium in the Moodle plugins directory, linked from the footer credit. */
     public const CREDIT_MARKETPLACE = 'https://moodle.org/plugins/theme_flexium';
 
-    /** @var string The author's GitHub profile, linked from the footer credit. */
-    public const CREDIT_AUTHOR = 'https://github.com/pedrolois';
+    /** @var string The author's LinkedIn profile, linked from his name in the footer credit. */
+    public const CREDIT_AUTHOR = 'https://www.linkedin.com/in/pedro-luis-garcia-leiva-03054348';
 
     /** @var string The Flexium source code, linked from the footer credit. */
     public const CREDIT_GITHUB = 'https://github.com/pedrolois/moodle-theme_flexium';
@@ -161,14 +161,23 @@ class core_renderer extends \theme_boost\output\core_renderer {
         if (\theme_flexium\local\config::get('showcredit') === '0') {
             return '';
         }
+        return \core\output\html_writer::div(self::credit_text(), 'flexium-credit');
+    }
+
+    /**
+     * "Made with Flexium by Pedro Luis García Leiva · GitHub", with its links (Moodle plugins directory, LinkedIn,
+     * GitHub): the footer credit, and the line next to the tabs of Flexium Pro.
+     *
+     * @return string HTML
+     */
+    public static function credit_text(): string {
         $link = fn(string $url, string $text) => \core\output\html_writer::link($url, $text, ['target' => '_blank',
             'rel' => 'noopener']);
-        $text = get_string('credit', 'theme_flexium', [
+        return get_string('credit', 'theme_flexium', [
             'flexium' => $link(self::CREDIT_MARKETPLACE, 'Flexium'),
             'author' => $link(self::CREDIT_AUTHOR, 'Pedro Luis García Leiva'),
             'github' => $link(self::CREDIT_GITHUB, 'GitHub'),
         ]);
-        return \core\output\html_writer::div($text, 'flexium-credit');
     }
 
     /**
