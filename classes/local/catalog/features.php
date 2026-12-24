@@ -287,9 +287,9 @@ class features {
             }
             $name = self::PREFIX . $key;
             $value = self::clean($key, (string) $value);
-            $old = get_config('theme_flexium', $name);
+            $old = \theme_flexium\local\config::get($name);
             if ($old !== $value) {
-                set_config($name, $value, 'theme_flexium');
+                \theme_flexium\local\config::set($name, $value);
                 add_to_config_log($name, $old === false ? null : $old, $value, 'theme_flexium');
             }
         }
@@ -446,7 +446,7 @@ class features {
      * @return string|null
      */
     public static function custom_image_url(): ?string {
-        $filepath = (string) get_config('theme_flexium', 'defaultcourseimage');
+        $filepath = (string) \theme_flexium\local\config::get('defaultcourseimage');
         if ($filepath === '') {
             return null;
         }

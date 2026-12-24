@@ -39,6 +39,16 @@ if ($ADMIN->fulltree) {
     // Branding: colours.
     $page = new admin_settingpage('theme_flexium_branding', $str('brandingsettings'));
 
+    // Help and feedback: a link only, the page sends nothing by itself.
+    $page->add(new admin_setting_heading(
+        'theme_flexium/feedback',
+        $str('feedback'),
+        get_string('feedback_desc', 'theme_flexium', [
+            'form' => 'https://docs.google.com/forms/d/e/1FAIpQLScTZxxhANkGX6ImJ7y808P434QQT_9mBooRq5pz6pG3Y6MS2Q/viewform',
+            'issues' => 'https://github.com/pedrolois/moodle-theme_flexium/issues/new',
+        ])
+    ));
+
     $page->add(new admin_setting_heading('theme_flexium/themecolours', $str('themecolours'), $str('themecolours_desc')));
     $defaults = ['brandcolor' => '', 'secondarycolor' => '', 'successcolor' => '', 'infocolor' => '', 'warningcolor' => '',
         'dangercolor' => ''];
@@ -181,6 +191,12 @@ if ($ADMIN->fulltree) {
         $str('footercontent'),
         $str('footercontent_desc'),
         ''
+    ));
+    $page->add(new admin_setting_configcheckbox(
+        'theme_flexium/showcredit',
+        $str('showcredit'),
+        $str('showcredit_desc'),
+        1
     ));
     $page->add(new admin_setting_configtext('theme_flexium/contactemail', $str('contactemail'), '', '', PARAM_EMAIL));
     $page->add(new admin_setting_configtext('theme_flexium/contactphone', $str('contactphone'), '', '', PARAM_TEXT));

@@ -55,7 +55,7 @@ class home {
      * @return bool
      */
     public static function enabled(): bool {
-        $value = get_config('theme_flexium', 'enablehome');
+        $value = \theme_flexium\local\config::get('enablehome');
         return $value === false || !empty($value);
     }
 
@@ -65,7 +65,7 @@ class home {
      * @return array ['template' => key, 'sections' => list of ['id', 'type', 'settings']]
      */
     public static function get_page(): array {
-        $raw = get_config('theme_flexium', 'homepage');
+        $raw = \theme_flexium\local\config::get('homepage');
         $page = $raw ? json_decode($raw, true) : null;
         if (!is_array($page) || !isset($page['sections'])) {
             $templates = templates::get_all();
@@ -86,9 +86,9 @@ class home {
         if (strlen($json) > self::MAX_SIZE) {
             throw new \moodle_exception('home_toolarge', 'theme_flexium');
         }
-        $old = get_config('theme_flexium', 'homepage');
+        $old = \theme_flexium\local\config::get('homepage');
         if ($old !== $json) {
-            set_config('homepage', $json, 'theme_flexium');
+            \theme_flexium\local\config::set('homepage', $json);
             add_to_config_log('homepage', $old === false ? null : $old, $json, 'theme_flexium');
         }
         return $page;
