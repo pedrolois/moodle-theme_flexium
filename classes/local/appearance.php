@@ -96,6 +96,7 @@ class appearance {
         global $CFG;
         require_once($CFG->dirroot . '/theme/boost/lib.php');
 
+        $theme = self::with_flexium_settings($theme);
         $scss = '';
         foreach (self::SCSS_COLOURS as $setting => $variable) {
             $value = $theme->settings->{$setting} ?? '';
@@ -107,12 +108,48 @@ class appearance {
     }
 
     /**
+     * Whether a theme is Flexium or a child theme of it (Flexium Pro, a site's own child theme).
+     *
+     * @param \theme_config $theme
+     * @return bool
+     */
+    public static function is_flexium_theme(\theme_config $theme): bool {
+        return $theme->name === 'flexium' || in_array('flexium', $theme->parents ?? [], true);
+    }
+
+    /**
+     * The theme with the Flexium settings, for Boost's SCSS callbacks, which read the settings of the theme they get.
+     *
+     * In a child theme those are the child's own settings: the Flexium ones (colours, raw SCSS, background picture) are
+     * used instead, with the child's own non-empty values on top. Flexium itself is returned as it is.
+     *
+     * @param \theme_config $theme
+     * @return \theme_config
+     */
+    public static function with_flexium_settings(\theme_config $theme): \theme_config {
+        if ($theme->name === 'flexium') {
+            return $theme;
+        }
+        $flexium = clone $theme;
+        $settings = (array) get_config('theme_flexium');
+        foreach ((array) ($theme->settings ?? []) as $name => $value) {
+            if ($value !== '' && $value !== null) {
+                $settings[$name] = $value;
+            }
+        }
+        $flexium->settings = (object) $settings;
+        // Setting files (Boost's background image) are Flexium's.
+        $flexium->name = 'flexium';
+        return $flexium;
+    }
+
+    /**
      * Font links and runtime CSS for the page head.
      *
      * @return string HTML
      */
     public static function get_head_html(): string {
-        $config = get_config('theme_flexium');
+        $config = \theme_flexium\local\config::all();
         $html = self::get_font_links($config);
         // One element per part: the wands switch off theirs while they preview the whole of it.
         foreach (self::runtime_css_parts($config) as $id => $css) {

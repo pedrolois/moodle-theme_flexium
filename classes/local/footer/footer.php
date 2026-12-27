@@ -57,7 +57,7 @@ class footer {
      * @return array ['style' => settings, 'columns' => list of ['id', 'blocks'], 'bottom' => list of blocks]
      */
     public static function get_layout(): array {
-        $raw = get_config('theme_flexium', 'footerlayout');
+        $raw = \theme_flexium\local\config::get('footerlayout');
         $layout = $raw ? json_decode($raw, true) : null;
         return self::clean(is_array($layout) ? $layout : self::default_layout());
     }
@@ -95,9 +95,9 @@ class footer {
         if (strlen($json) > self::MAX_SIZE) {
             throw new \moodle_exception('home_toolarge', 'theme_flexium');
         }
-        $old = get_config('theme_flexium', 'footerlayout');
+        $old = \theme_flexium\local\config::get('footerlayout');
         if ($old !== $json) {
-            set_config('footerlayout', $json, 'theme_flexium');
+            \theme_flexium\local\config::set('footerlayout', $json);
             add_to_config_log('footerlayout', $old === false ? null : $old, $json, 'theme_flexium');
         }
         return $layout;
@@ -159,7 +159,7 @@ class footer {
     public static function default_layout(): array {
         global $CFG;
 
-        $config = get_config('theme_flexium');
+        $config = \theme_flexium\local\config::all();
         $social = [];
         foreach (array_keys(\theme_flexium\output\core_renderer::SOCIAL_NETWORKS) as $network) {
             $url = clean_param($config->{'social_' . $network} ?? '', PARAM_URL);

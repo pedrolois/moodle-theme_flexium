@@ -37,7 +37,7 @@ class pagebackgrounds {
      * @return array scope (margins::SCOPES) => background value, '' for the theme's
      */
     public static function get(): array {
-        $raw = json_decode((string) get_config('theme_flexium', 'pagebackgrounds'), true);
+        $raw = json_decode((string) \theme_flexium\local\config::get('pagebackgrounds'), true);
         return self::clean(is_array($raw) ? $raw : []);
     }
 
@@ -64,10 +64,10 @@ class pagebackgrounds {
      */
     public static function save(array $values): array {
         $clean = self::clean($values);
-        $old = get_config('theme_flexium', 'pagebackgrounds');
+        $old = \theme_flexium\local\config::get('pagebackgrounds');
         $new = json_encode($clean);
         if ($old !== $new) {
-            set_config('pagebackgrounds', $new, 'theme_flexium');
+            \theme_flexium\local\config::set('pagebackgrounds', $new);
             add_to_config_log('pagebackgrounds', $old === false ? null : $old, $new, 'theme_flexium');
         }
         return $clean;

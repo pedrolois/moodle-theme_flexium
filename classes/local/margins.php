@@ -52,7 +52,7 @@ class margins {
      *         'footer' => bool, 'navbar' => bool (whether the site footer / top navigation bar take them too)]
      */
     public static function get(): array {
-        $raw = json_decode((string) get_config('theme_flexium', 'pagemargins'), true);
+        $raw = json_decode((string) \theme_flexium\local\config::get('pagemargins'), true);
         return self::clean(is_array($raw) ? $raw : []);
     }
 
@@ -119,7 +119,7 @@ class margins {
         if ($page->pagetype === 'site-index') {
             return 'home';
         }
-        if (str_starts_with($page->pagetype, 'course-index') && get_config('theme_flexium', 'enablecatalog')) {
+        if (str_starts_with($page->pagetype, 'course-index') && \theme_flexium\local\config::get('enablecatalog')) {
             return 'catalog';
         }
         return '';

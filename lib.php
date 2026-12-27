@@ -52,6 +52,19 @@ function theme_flexium_get_pre_scss($theme): string {
 }
 
 /**
+ * SCSS appended to the theme SCSS: Boost's (raw SCSS and background picture settings), with the Flexium settings
+ * also in child themes of Flexium.
+ *
+ * @param theme_config $theme The theme config object.
+ * @return string
+ */
+function theme_flexium_get_extra_scss($theme): string {
+    global $CFG;
+    require_once($CFG->dirroot . '/theme/boost/lib.php');
+    return theme_boost_get_extra_scss(\theme_flexium\local\appearance::with_flexium_settings($theme));
+}
+
+/**
  * Serve the files of the theme settings (login and site background images, default course header) and the uploaded
  * background pictures.
  *

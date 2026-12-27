@@ -40,7 +40,7 @@ $THEME->scss = function ($theme) {
     return theme_flexium_get_main_scss_content($theme);
 };
 $THEME->prescsscallback = 'theme_flexium_get_pre_scss';
-$THEME->extrascsscallback = 'theme_boost_get_extra_scss';
+$THEME->extrascsscallback = 'theme_flexium_get_extra_scss';
 $THEME->precompiledcsscallback = 'theme_boost_get_precompiled_css';
 // Every layout comes from Boost, except the course index: its left drawer holds the catalogue filters.
 $THEME->layouts = [

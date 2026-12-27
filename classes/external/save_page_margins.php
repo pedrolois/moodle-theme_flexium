@@ -68,9 +68,9 @@ class save_page_margins extends external_api {
         }
         $clean = margins::clean($byscope);
         $value = json_encode($clean);
-        $old = get_config('theme_flexium', 'pagemargins');
+        $old = \theme_flexium\local\config::get('pagemargins');
         if ($old !== $value) {
-            set_config('pagemargins', $value, 'theme_flexium');
+            \theme_flexium\local\config::set('pagemargins', $value);
             add_to_config_log('pagemargins', $old === false ? null : $old, $value, 'theme_flexium');
         }
 

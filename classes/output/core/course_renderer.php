@@ -51,7 +51,7 @@ class course_renderer extends \core_course_renderer {
      * @return string
      */
     public function course_category($category) {
-        if (!get_config('theme_flexium', 'enablecatalog')) {
+        if (!\theme_flexium\local\config::get('enablecatalog')) {
             return parent::course_category($category);
         }
 
@@ -63,10 +63,10 @@ class course_renderer extends \core_course_renderer {
         );
 
         $editor = self::editor_props();
-        $perpage = (int) get_config('theme_flexium', 'perpage');
+        $perpage = (int) \theme_flexium\local\config::get('perpage');
         $props = [
             'perpage' => in_array($perpage, catalog::PERPAGE_OPTIONS, true) ? $perpage : catalog::PERPAGE_OPTIONS[0],
-            'userperpage' => (bool) get_config('theme_flexium', 'userperpage'),
+            'userperpage' => (bool) \theme_flexium\local\config::get('userperpage'),
             'perpageoptions' => catalog::PERPAGE_OPTIONS,
             'initialcategory' => ($categoryid && $hascategoryfilter) ? (string) $categoryid : '',
             'sorts' => array_map(fn($sort) => [
@@ -88,7 +88,7 @@ class course_renderer extends \core_course_renderer {
             'blockicons' => features::BLOCK_TOGGLE_ICONS,
             'badgestyle' => [
                 'colours' => (object) card_config::get_badge_colours(),
-                'rows' => (bool) get_config('theme_flexium', 'cardbadgerows'),
+                'rows' => (bool) \theme_flexium\local\config::get('cardbadgerows'),
             ],
             'canedit' => !$this->page->user_is_editing()
                 && has_capability('moodle/site:config', \core\context\system::instance()),
@@ -264,11 +264,11 @@ class course_renderer extends \core_course_renderer {
             'sources' => $sources,
             'card' => card_config::get_settings($layout),
             'options' => [
-                'perpage' => in_array((int) get_config('theme_flexium', 'perpage'), catalog::PERPAGE_OPTIONS, true)
-                    ? (int) get_config('theme_flexium', 'perpage') : catalog::PERPAGE_OPTIONS[0],
-                'userperpage' => (bool) get_config('theme_flexium', 'userperpage'),
+                'perpage' => in_array((int) \theme_flexium\local\config::get('perpage'), catalog::PERPAGE_OPTIONS, true)
+                    ? (int) \theme_flexium\local\config::get('perpage') : catalog::PERPAGE_OPTIONS[0],
+                'userperpage' => (bool) \theme_flexium\local\config::get('userperpage'),
                 // Unset means open (default of the setting, read by layout/catalog.php).
-                'filtersdraweropen' => get_config('theme_flexium', 'filtersdraweropen') !== '0',
+                'filtersdraweropen' => \theme_flexium\local\config::get('filtersdraweropen') !== '0',
             ],
             // Breadcrumb settings are edited from the catalogue too ("bc_<setting>").
             'features' => features::get_raw() + \theme_flexium\local\breadcrumbs::get_raw(),

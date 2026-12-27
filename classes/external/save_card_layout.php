@@ -112,9 +112,9 @@ class save_card_layout extends external_api {
             'cardbadgerows' => $params['badgerows'] ? '1' : '0',
         ];
         foreach ($values as $name => $value) {
-            $old = get_config('theme_flexium', $name);
+            $old = \theme_flexium\local\config::get($name);
             if ($old !== $value) {
-                set_config($name, $value, 'theme_flexium');
+                \theme_flexium\local\config::set($name, $value);
                 add_to_config_log($name, $old === false ? null : $old, $value, 'theme_flexium');
             }
         }

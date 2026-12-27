@@ -84,9 +84,9 @@ class save_default_image extends external_api {
         ], $draft);
         $fs->delete_area_files($usercontext->id, 'user', 'draft', $params['draftitemid']);
 
-        $old = get_config('theme_flexium', 'defaultcourseimage');
+        $old = \theme_flexium\local\config::get('defaultcourseimage');
         $value = '/' . $draft->get_filename();
-        set_config('defaultcourseimage', $value, 'theme_flexium');
+        \theme_flexium\local\config::set('defaultcourseimage', $value);
         add_to_config_log('defaultcourseimage', $old === false ? null : $old, $value, 'theme_flexium');
 
         return ['url' => (string) features::custom_image_url()];

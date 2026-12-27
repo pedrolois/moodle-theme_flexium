@@ -39,7 +39,7 @@ class hook_callbacks {
     public static function before_standard_head_html_generation(before_standard_head_html_generation $hook): void {
         global $PAGE;
 
-        if (during_initial_install() || $PAGE->theme->name !== 'flexium') {
+        if (during_initial_install() || !appearance::is_flexium_theme($PAGE->theme)) {
             return;
         }
         $hook->add_html(appearance::get_head_html());
@@ -56,7 +56,7 @@ class hook_callbacks {
         global $PAGE;
 
         if (
-            during_initial_install() || $PAGE->theme->name !== 'flexium' || !features::get('navlink')
+            during_initial_install() || !appearance::is_flexium_theme($PAGE->theme) || !features::get('navlink')
                 || self::custom_menu_has_catalogue()
         ) {
             return;

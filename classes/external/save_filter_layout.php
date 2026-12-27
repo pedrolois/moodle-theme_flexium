@@ -61,9 +61,9 @@ class save_filter_layout extends external_api {
 
         $clean = filter_config::clean_layout($params['layout']);
         $value = json_encode($clean);
-        $old = get_config('theme_flexium', 'catalogfilters');
+        $old = \theme_flexium\local\config::get('catalogfilters');
         if ($old !== $value) {
-            set_config('catalogfilters', $value, 'theme_flexium');
+            \theme_flexium\local\config::set('catalogfilters', $value);
             add_to_config_log('catalogfilters', $old === false ? null : $old, $value, 'theme_flexium');
         }
 

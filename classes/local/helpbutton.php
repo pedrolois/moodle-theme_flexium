@@ -40,8 +40,8 @@ class helpbutton {
         $layout = footer::get_layout();
         return [
             'show' => ($layout['style']['moodlebutton'] ?? true) !== false,
-            'background' => backgrounds::clean_colour((string) get_config('theme_flexium', 'helpbuttonbg')),
-            'colour' => backgrounds::clean_colour((string) get_config('theme_flexium', 'helpbuttoncolour')),
+            'background' => backgrounds::clean_colour((string) \theme_flexium\local\config::get('helpbuttonbg')),
+            'colour' => backgrounds::clean_colour((string) \theme_flexium\local\config::get('helpbuttoncolour')),
         ];
     }
 
@@ -64,9 +64,9 @@ class helpbutton {
             'helpbuttoncolour' => backgrounds::clean_colour($colour),
         ];
         foreach ($values as $name => $value) {
-            $old = get_config('theme_flexium', $name);
+            $old = \theme_flexium\local\config::get($name);
             if ((string) $old !== $value) {
-                set_config($name, $value, 'theme_flexium');
+                \theme_flexium\local\config::set($name, $value);
                 add_to_config_log($name, $old === false ? null : $old, $value, 'theme_flexium');
             }
         }
@@ -93,8 +93,8 @@ class helpbutton {
      */
     public static function page_css(): string {
         return self::css(
-            (string) get_config('theme_flexium', 'helpbuttonbg'),
-            (string) get_config('theme_flexium', 'helpbuttoncolour')
+            (string) \theme_flexium\local\config::get('helpbuttonbg'),
+            (string) \theme_flexium\local\config::get('helpbuttoncolour')
         );
     }
 }

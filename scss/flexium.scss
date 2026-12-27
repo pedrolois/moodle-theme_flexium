@@ -3900,3 +3900,21 @@ body.flexium-margins-editing #page-wrapper #page .main-inner {
     color: var(--bs-secondary-color);
     font-size: .8125rem;
 }
+// The "Made with Flexium" line under the site footer (Footer settings, Show the Flexium credit).
+.flexium-credit {
+    padding: .5rem 1rem;
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-secondary-color);
+    font-size: .8125rem;
+    text-align: center;
+
+    a {
+        color: inherit;
+        text-decoration: underline;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--bs-body-color);
+        }
+    }
+}
